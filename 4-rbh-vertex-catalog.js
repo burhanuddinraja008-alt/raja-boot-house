@@ -1579,13 +1579,22 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
     }
     if (revCache[it.n]) { renderList(revCache[it.n]); }
     if (!db) { body.textContent = 'Reviews need internet - please try again online.'; return; }
+    var timeout = setTimeout(function () {
+      if (!revCache[it.n] && body.isConnected && body.textContent === 'Loading reviews...') {
+        body.textContent = 'Could not load reviews right now. Check your connection, then reopen this product to retry.';
+      }
+    }, 12000);
     db.collection('reviews').where('itemN', '==', it.n).limit(30).get().then(function (snap) {
       var docs = snap.docs.slice().sort(function (a, b) {
         var ta = a.data().createdAt, tb = b.data().createdAt;
         return (tb && tb.seconds || 0) - (ta && ta.seconds || 0);
       });
+      clearTimeout(timeout);
       revCache[it.n] = docs; renderList(docs);
-    }).catch(function () { if (!revCache[it.n]) body.textContent = 'Could not load reviews right now.'; });
+    }).catch(function () {
+      clearTimeout(timeout);
+      if (!revCache[it.n]) body.textContent = 'Could not load reviews right now. Check your connection, then reopen this product to retry.';
+    });
   }
 
   /* --- review write modal --- */
