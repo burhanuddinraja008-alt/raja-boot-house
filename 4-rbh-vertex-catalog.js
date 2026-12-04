@@ -1519,7 +1519,7 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
       '\nPrice: ' + (it.offer ? it.offer.replace('₹', 'Rs ') : 'please share') + '\nLink: ' + (window.RBHProductLink ? window.RBHProductLink(it.n) : '') + '\n\nThank you!';
     return WA(encodeURIComponent(t));
   }
-  var revCache = {};
+  var revCache = {}, revRequest = {};
   function decoratePdp(it) {
     if (!pdpBadges) buildPdpExtras();
     /* badges: NEW + real low stock */
@@ -1553,9 +1553,12 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
     loadPdpReviews(it);
   }
   function loadPdpReviews(it) {
+    var requestId = (revRequest[it.n] || 0) + 1;
+    revRequest[it.n] = requestId;
     pdpRev.innerHTML = '';
     var head = h('div', 'pdp-label', '⭐ Reviews'); pdpRev.appendChild(head);
     var body = h('div', 'rev-body', 'Loading reviews...'); pdpRev.appendChild(body);
+    function current() { return revRequest[it.n] === requestId && body.isConnected; }
     function renderList(docs) {
       body.innerHTML = '';
       var vis = docs.filter(function (d) { var v = d.data ? d.data() : d; return !v.hidden; });
@@ -1577,26 +1580,33 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
       wr.addEventListener('click', function () { openRevModal(it); });
       body.appendChild(wr);
     }
-    if (revCache[it.n]) { renderList(revCache[it.n]); }
+    function showRetry() {
+      if (!current()) return;
+      body.innerHTML = '';
+      body.appendChild(h('p', 'rev-none', 'Could not load reviews right now. Check your connection, then try again.'));
+      var retry = h('button', 'btn btn-rev', 'Retry loading reviews');
+      retry.type = 'button'; retry.setAttribute('aria-label', 'Retry loading reviews');
+      retry.addEventListener('click', function () { loadPdpReviews(it); });
+      body.appendChild(retry);
+    }
+    if (revCache[it.n]) renderList(revCache[it.n]);
     if (!db) { body.textContent = 'Reviews need internet - please try again online.'; return; }
     var timeout = setTimeout(function () {
-      if (!revCache[it.n] && body.isConnected && body.textContent === 'Loading reviews...') {
-        body.textContent = 'Could not load reviews right now. Check your connection, then reopen this product to retry.';
-      }
+      if (current() && !revCache[it.n] && body.textContent === 'Loading reviews...') showRetry();
     }, 12000);
     db.collection('reviews').where('itemN', '==', it.n).limit(30).get().then(function (snap) {
+      clearTimeout(timeout);
+      if (!current()) return;
       var docs = snap.docs.slice().sort(function (a, b) {
         var ta = a.data().createdAt, tb = b.data().createdAt;
         return (tb && tb.seconds || 0) - (ta && ta.seconds || 0);
       });
-      clearTimeout(timeout);
       revCache[it.n] = docs; renderList(docs);
     }).catch(function () {
       clearTimeout(timeout);
-      if (!revCache[it.n]) body.textContent = 'Could not load reviews right now. Check your connection, then reopen this product to retry.';
+      if (current() && !revCache[it.n]) showRetry();
     });
   }
-
   /* --- review write modal --- */
   function openRevModal(it) {
     var m = document.getElementById('revmodal'); if (!m) return;
@@ -2544,27 +2554,32 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
   if (window.RBHCatalog && db) {
     var catalogSeed = items.map(function(p){ var seed=window.RBH_CATALOG_SEED.find(function(s){return s.n===p.n;});return Object.assign({},seed,p,{cat:p.cat||seed.cat,f:seed.f.slice(),c:seed.c,rank:seed.rank,hidden:false,revision:0}); });
     var catalogGeneration = 0;
+    function paintCatalog(all, visible) {
+      /* A complete static-seed paint is the first frame; Firestore only refines it later. */
+      all.forEach(function(p){if(!OVR[p.n])OVR[p.n]={};});
+      var shown = curIt && !pdp.hidden && curIt.n;
+      items.splice.apply(items,[0,items.length].concat(visible));
+      Object.keys(byN).forEach(function(k){delete byN[k];});
+      items.forEach(function(p){byN[p.n]=p;});
+      var grids=['grid-trending','grid-shoes','grid-sandals','grid-sliders','grid-flipflops','grid-shoes2','grid-school','grid-kids','grid-ladies','grid-limited','grid-newcoll'];
+      grids.forEach(function(id){var grid=document.getElementById(id);if(grid)grid.innerHTML='';});
+      ORD=0;
+      items.forEach(function(p){if(!window.RBHCatalog.CATS.includes(p.cat))p.cat='grid-sandals';fill(p.cat,[p]);});
+      var trend=pick([101,100,91,92,93,56,6,7]).filter(Boolean);fill('grid-trending',trend.map(function(p){return Object.assign({},p);}));
+      renderHomeRows();applyOverrides();applyFilter();applySort();syncWishUI();renderBag();
+      var nco=document.getElementById('sec-newcoll');if(nco)nco.hidden=!items.some(function(p){return p.cat==='grid-newcoll';});var limited=document.getElementById('sec-limited');if(limited)limited.hidden=!items.some(function(p){return p.cat==='grid-limited';});
+      if(shown){if(byN[shown])openPdp(byN[shown]);else{pdp.hidden=true;document.body.style.overflow='';curIt=null;}}window.dispatchEvent(new Event('rbh-catalog-updated'));
+    }
+    /* Paint every seed product synchronously, before waiting for Firestore listeners or photo hydration. */
+    paintCatalog(catalogSeed, catalogSeed.filter(function(p){return !p.hidden;}).map(function(p){return window.RBHCatalog.item(p);}));
     window.RBHCatalog.watch(db, catalogSeed, async function(all) {
       var gen = ++catalogGeneration;
       try {
         var visible = await Promise.all(all.filter(function(p){return !p.hidden;}).map(function(p){return window.RBHCatalog.hydrate(db,p);}));
         if(gen!==catalogGeneration)return;
-        /* Replace old override prices before the legacy code paints cards. */
-        all.forEach(function(p){if(!OVR[p.n])OVR[p.n]={};});
-        var shown = curIt && !pdp.hidden && curIt.n;
-        items.splice.apply(items,[0,items.length].concat(visible));
-        Object.keys(byN).forEach(function(k){delete byN[k];});
-        items.forEach(function(p){byN[p.n]=p;});
-        var grids=['grid-trending','grid-shoes','grid-sandals','grid-sliders','grid-flipflops','grid-shoes2','grid-school','grid-kids','grid-ladies','grid-limited','grid-newcoll'];
-        grids.forEach(function(id){var grid=document.getElementById(id);if(grid)grid.innerHTML='';});
-        ORD=0;
-        items.forEach(function(p){if(!window.RBHCatalog.CATS.includes(p.cat))p.cat='grid-sandals';fill(p.cat,[p]);});
-        var trend=pick([101,100,91,92,93,56,6,7]).filter(Boolean);fill('grid-trending',trend.map(function(p){return Object.assign({},p);}));
-        renderHomeRows();applyOverrides();applyFilter();applySort();syncWishUI();renderBag();
-        var nco=document.getElementById('sec-newcoll');if(nco)nco.hidden=!items.some(function(p){return p.cat==='grid-newcoll';});var limited=document.getElementById('sec-limited');if(limited)limited.hidden=!items.some(function(p){return p.cat==='grid-limited';});
-        if(shown){if(byN[shown])openPdp(byN[shown]);else{pdp.hidden=true;document.body.style.overflow='';curIt=null;}}window.dispatchEvent(new Event('rbh-catalog-updated'));
+        paintCatalog(all, visible);
       } catch(e) { console.warn('Live catalog unavailable; keeping last good catalog.'); }
-    }, function(){console.warn('Catalog connection unavailable; original catalog retained.');});
+    }, function(){console.warn('Catalog connection unavailable; seeded catalog retained.');});
     /* New products need a working link even without generated static share pages. */
     var legacyShare=shareProduct;
     shareProduct=function(p,image){if(catalogSeed.some(function(s){return s.n===p.n;}))return legacyShare(p,image);var link=SITE+'#p'+p.n;var data={title:p.name,text:p.name+' - '+(p.offer||'Price on WhatsApp')+' at Raja Boot House',url:link};if(navigator.share)return navigator.share(data);window.open('https://wa.me/?text='+encodeURIComponent(data.text+' '+link),'_blank','noopener');return Promise.resolve();};
