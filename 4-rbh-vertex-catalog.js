@@ -2552,7 +2552,7 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
   }
     /* RBH Owner catalog bridge. In-place arrays preserve bag/wishlist/rewards references. */
   if (window.RBHCatalog && db) {
-    var catalogSeed = items.map(function(p){ var seed=window.RBH_CATALOG_SEED.find(function(s){return s.n===p.n;});return Object.assign({},seed,p,{cat:p.cat||seed.cat,f:seed.f.slice(),c:seed.c,rank:seed.rank,hidden:false,revision:0}); });
+    var catalogSeed = window.RBH_CATALOG_SEED.map(function(seed){ var p=items.find(function(x){return x.n===seed.n;})||{};return Object.assign({},seed,p,{cat:seed.cat||p.cat,f:seed.f.slice(),c:seed.c,rank:seed.rank,hidden:false,revision:0}); });
     var catalogGeneration = 0;
     function paintCatalog(all, visible) {
       /* A complete static-seed paint is the first frame; Firestore only refines it later. */
