@@ -1595,18 +1595,52 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
     var timeout = setTimeout(function () {
       if (current() && !revCache[it.n] && body.textContent === 'Loading reviews...') showRetry();
     }, 20000);
-    db.collection('reviews').where('itemN', '==', it.n).limit(30).get().then(function (snap) {
+    /* Reviews are read two ways at once: a plain HTTPS REST query (fast, no streaming handshake) and the SDK (fallback). First good answer wins. */
+    var settled = false, failures = 0;
+    function onDocs(docs) {
+      if (settled) return; settled = true;
       clearTimeout(timeout);
       if (!current()) return;
-      var docs = snap.docs.slice().sort(function (a, b) {
-        var ta = a.data().createdAt, tb = b.data().createdAt;
+      docs = docs.slice().sort(function (a, b) {
+        var ta = (a.data ? a.data() : a).createdAt, tb = (b.data ? b.data() : b).createdAt;
         return (tb && tb.seconds || 0) - (ta && ta.seconds || 0);
       });
       revCache[it.n] = docs; renderList(docs);
-    }).catch(function () {
+    }
+    function onFail() {
+      failures++;
+      if (settled || failures < 2) return;
       clearTimeout(timeout);
       if (current() && !revCache[it.n]) showRetry();
-    });
+    }
+    function fsVal(v) {
+      if (!v) return null;
+      if ('stringValue' in v) return v.stringValue;
+      if ('integerValue' in v) return +v.integerValue;
+      if ('doubleValue' in v) return v.doubleValue;
+      if ('booleanValue' in v) return v.booleanValue;
+      if ('timestampValue' in v) return { seconds: Math.floor(Date.parse(v.timestampValue) / 1000) || 0 };
+      return null;
+    }
+    try {
+      var ctl = window.AbortController ? new AbortController() : null;
+      var abortTimer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+      fetch('https://firestore.googleapis.com/v1/projects/' + FBCFG.projectId + '/databases/(default)/documents:runQuery?key=' + encodeURIComponent(FBCFG.apiKey), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined,
+        body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'reviews' }], where: { fieldFilter: { field: { fieldPath: 'itemN' }, op: 'EQUAL', value: { integerValue: String(it.n) } } }, limit: 30 } })
+      }).then(function (r) { if (!r.ok) throw new Error('rest ' + r.status); return r.json(); }).then(function (rows) {
+        clearTimeout(abortTimer);
+        if (!Array.isArray(rows)) throw new Error('rest shape');
+        onDocs(rows.filter(function (x) { return x && x.document; }).map(function (x) {
+          var f = x.document.fields || {}, o = {};
+          Object.keys(f).forEach(function (k) { o[k] = fsVal(f[k]); });
+          return o;
+        }));
+      }).catch(function () { clearTimeout(abortTimer); onFail(); });
+    } catch (e) { onFail(); }
+    db.collection('reviews').where('itemN', '==', it.n).limit(30).get().then(function (snap) {
+      onDocs(snap.docs);
+    }).catch(function () { onFail(); });
   }
   /* --- review write modal --- */
   function openRevModal(it) {
