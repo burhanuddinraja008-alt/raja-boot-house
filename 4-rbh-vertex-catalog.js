@@ -659,6 +659,7 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
     if (window.firebase) {
       firebase.initializeApp(FBCFG);
       db = firebase.firestore();
+      try { db.settings({ experimentalAutoDetectLongPolling: true, merge: true }); } catch (e) { window.__rbhLpErr = String(e && e.message || e).slice(0, 120); }
       if (window.RBHClub) window.RBHClub.connect({catalogue:items,openBag:openBag,bonusNotice:function(){var n=document.createElement('div');n.className='rbh-bonus-toast';n.setAttribute('role','status');n.textContent='53 welcome points added! View your progress in Cart.';document.body.appendChild(n);setTimeout(function(){n.remove();},6500);},refreshPdp:function(){if(curIt&&pdp&&!pdp.hidden)window.RBHClub.pdp(curIt,pdpSelectedSize,(OVR||{})[curIt.n]);}});
       loadRevs();
       if (firebase.auth) {
@@ -1593,7 +1594,7 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
     if (!db) { body.textContent = 'Reviews need internet - please try again online.'; return; }
     var timeout = setTimeout(function () {
       if (current() && !revCache[it.n] && body.textContent === 'Loading reviews...') showRetry();
-    }, 12000);
+    }, 20000);
     db.collection('reviews').where('itemN', '==', it.n).limit(30).get().then(function (snap) {
       clearTimeout(timeout);
       if (!current()) return;
