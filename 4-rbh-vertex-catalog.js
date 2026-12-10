@@ -92,7 +92,7 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
   items.push(window.RBH_CATALOG_SEED.find(p=>p.n===102));
   items.push(window.RBH_CATALOG_SEED.find(p=>p.n===103));
   items.push(window.RBH_CATALOG_SEED.find(p=>p.n===104));
-  [105,106,107,108,109,110,111,112,113,114,115,116].forEach(function(n){items.push(window.RBH_CATALOG_SEED.find(p=>p.n===n));});
+  [105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120].forEach(function(n){items.push(window.RBH_CATALOG_SEED.find(p=>p.n===n));});
   function offPct(it) {
     if (!it.mrp || !it.offer) return 0;
     var m = parseInt(it.mrp.replace(/[^0-9]/g, ''), 10), o = parseInt(it.offer.replace(/[^0-9]/g, ''), 10);
@@ -100,7 +100,7 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
     return Math.round((m - o) / m * 100);
   }
   function shareProduct(it, imageUrl) {
-    var base='https://burhanuddinraja008-alt.github.io/raja-boot-house/', url=(it.n>=68&&it.n<86)||it.n>114?base+'#p'+it.n:base+'p/'+it.n+'.html';
+    var base='https://burhanuddinraja008-alt.github.io/raja-boot-house/', url=(it.n>=68&&it.n<86)||it.n>120?base+'#p'+it.n:base+'p/'+it.n+'.html';
     var price=it.offer?' - '+it.offer:'', text='Check out '+it.name+(it.colour?' ('+it.colour+')':'')+price+' at Raja Boot House, Dharni: '+url;
     var photo=new URL(imageUrl||it.c,base).href;
     if(navigator.share){var data={title:it.name,text:text,url:url};return fetch(photo).then(function(r){if(!r.ok)throw Error('photo');return r.blob()}).then(function(blob){var file=new File([blob],(it.name||'product').replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.jpg',{type:blob.type||'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[file]}))data.files=[file];return navigator.share(data)}).catch(function(err){if(err&&err.name==='AbortError')return;if(err&&err.name==='NotAllowedError')return;return navigator.share(data)})}
@@ -234,16 +234,16 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
   /* --- Trending (front page top): user-picked offer posters as card photos --- */
   var TRENDIMG = { 6: '1-trending-power-olive.webp', 7: '2-trending-power-navy.webp', 56: '1-3-56-paragon-kolhapuri-poster.webp' };
   fill('grid-trending', pick([101,100,91,92,93,56, 6, 7]).map(function (it) { var t = Object.assign({}, it); if (TRENDIMG[t.n]) t.c = TRENDIMG[t.n]; return t; }));
-  fill('grid-shoes', pick([100, 94, 95, 96, 97, 1, 2, 3, 4]));
+  fill('grid-shoes', pick([117, 100, 94, 95, 96, 97, 1, 2, 3, 4]));
   fill('grid-sandals', pick([73,74,75,68,69,70,56, 6, 7, 22, 23, 32, 38]));
-  fill('grid-sliders', pick([91,92,5, 8, 9, 10, 11, 12, 13, 27, 28, 29, 40, 43]));
-  fill('grid-flipflops', pick([98,99,93,14, 15, 16, 17, 18, 19, 20, 21, 26, 39, 41, 42, 44]));
+  fill('grid-sliders', pick([119,120,91,92,5, 8, 9, 10, 11, 12, 13, 27, 28, 29, 40, 43]));
+  fill('grid-flipflops', pick([118,98,99,93,14, 15, 16, 17, 18, 19, 20, 21, 26, 39, 41, 42, 44]));
   fill('grid-shoes2', pick([24, 25, 30, 31, 36, 37, 45]));
   fill('grid-school', pick([33, 34]));
   fill('grid-kids', pick([53, 54, 55]));
   (function(){ if(!document.getElementById('sec-limited')){ var tr0=document.getElementById('sec-trending'); if(tr0){ var sl=document.createElement('section'); sl.id='sec-limited'; sl.innerHTML='<h2 class="sec-bar">Limited Sale</h2><div class="grid" id="grid-limited"></div>'; tr0.parentNode.insertBefore(sl,tr0); } } })();
   (function(){ if(!document.getElementById('sec-newcoll')){ var l0=document.getElementById('sec-limited'); if(l0){ var nc=document.createElement('section'); nc.id='sec-newcoll'; nc.innerHTML='<h2 class="sec-bar">New Collection</h2><div class="grid" id="grid-newcoll"></div>'; l0.parentNode.insertBefore(nc,l0); } } })();
-  fill('grid-newcoll', pick([115,116,91,79,80,81,82,83,84,85,86]));
+  fill('grid-newcoll', pick([117,118,119,120,115,116,91,79,80,81,82,83,84,85,86]));
   fill('grid-limited', pick([58, 59, 60, 61, 62, 63, 64, 65, 66, 67]));
   fill('grid-ladies', pick([76, 77, 78, 35, 46]));
 
@@ -481,7 +481,7 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
     if (talk && curIt) talk.href = talkLink(curIt, curCol, pdpSelectedSize, qty);
     var holdE = document.getElementById('pdp-hold');
     if (holdE && curIt) holdE.href = holdLink(curIt, pdpSelectedSize, curCol);
-    var gen = document.querySelector('#pdp .trust-row .trust'); if (gen && curIt) gen.style.display = ((curIt.n === 104 || curIt.n === 105 || curIt.n === 106 || (curIt.n >= 107 && curIt.n <= 116)) ? 'none' : '');
+    var gen = document.querySelector('#pdp .trust-row .trust'); if (gen && curIt) gen.style.display = ((curIt.n === 104 || curIt.n === 105 || curIt.n === 106 || (curIt.n >= 107 && curIt.n <= 120)) ? 'none' : '');
   }
 
   function chipRow(box, labels, onPick, active) {
