@@ -1,0 +1,189 @@
+/* RBH mono theme: pure black + pure white. Loaded last so it wins over the green/gold layers.
+   No colours beyond black, white and neutral greys. */
+:root{--green:#000;--deep:#000;--gold:#fff;--cream:#fff;--mint:#f5f5f5;--ink:#000;--pv-navy:#000;--pv-gold:#fff;--pv-bg:#fff;--pv-ink:#000}
+body,body.green-shell,#green-app,.green-full-catalogue .page{background:#fff!important;color:#000!important}
+#green-app{color:#000}
+
+/* ---------- Header ---------- */
+.green-top{background:#000!important;border-bottom:1px solid #1f1f1f!important;box-shadow:none!important}
+.green-top:after{display:none!important}
+.green-logo{background:#000!important}
+.green-location{color:#a3a3a3!important}
+.green-location b{color:#fff!important}
+.green-top h1,.green-top h1 span{color:#fff!important}
+.green-top p{color:#a3a3a3!important}
+.green-search{background:#fff!important;border:1px solid #e6e6e6!important;box-shadow:none!important}
+.green-search input{color:#000!important}
+.green-search input::placeholder{color:#8a8a8a!important}
+.icon-btn{color:#fff}
+
+/* ---------- New Arrival banner ---------- */
+.na-banner{background:#000;color:#fff;border-radius:20px;margin:6px 0 20px;padding:20px 0 14px;position:relative;overflow:hidden}
+.na-head{padding:0 18px 15px}
+.na-eyebrow{display:flex;align-items:center;gap:8px;margin:0 0 11px;font-size:9px;font-weight:800;letter-spacing:2.6px;color:#fff}
+.na-eyebrow:after{content:'';flex:1;height:1px;background:#2b2b2b}
+.na-head h2{margin:0;font:800 26px/1.02 Arial,Helvetica,sans-serif;letter-spacing:-.8px;color:#fff}
+.na-head h2 em{display:block;margin-top:7px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;font-size:18px;letter-spacing:0;color:#fff;opacity:.9}
+.na-sub{margin:11px 0 0;font-size:10.5px;letter-spacing:.2px;color:#9a9a9a}
+.na-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 18px 2px;margin:0;scroll-padding-left:18px}
+.na-rail::-webkit-scrollbar{display:none}
+.na-card{flex:0 0 46%;max-width:200px;scroll-snap-align:start;border:0;padding:0;border-radius:14px;overflow:hidden;background:#141414;color:#fff;text-align:left;display:flex;flex-direction:column;font-family:inherit}
+.na-shot{position:relative;display:block;background:#fff;aspect-ratio:4/5;overflow:hidden;padding:0}
+.na-shot img{display:block;width:100%;height:100%;object-fit:contain}
+.na-off{position:absolute;top:7px;left:7px;background:#000;color:#fff;font-size:8px;font-weight:800;letter-spacing:.4px;padding:4px 7px;border-radius:99px;font-style:normal}
+.na-txt{display:block;padding:9px 10px 11px}
+.na-txt strong{display:block;font-size:11px;line-height:1.35;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.na-txt small{display:block;font-size:9px;color:#9a9a9a;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.na-txt b{display:block;font-size:13px;font-weight:800;margin-top:7px;letter-spacing:-.2px}
+.na-txt s{font-size:9px;font-weight:400;color:#7d7d7d;margin-left:5px}
+.na-dots{display:flex;gap:5px;justify-content:center;padding:13px 0 0}
+.na-dots i{width:5px;height:5px;border-radius:99px;background:#3d3d3d;transition:width .25s ease,background .25s ease}
+.na-dots i.on{width:16px;background:#fff}
+@media(min-width:700px){.na-head{padding:0 26px 18px}.na-head h2{font-size:34px}.na-head h2 em{font-size:23px}.na-rail{padding:2px 26px}.na-card{flex-basis:200px}}
+
+/* ---------- Sections, cards, buttons ---------- */
+.eyebrow{color:#6f6f6f!important}
+.green-sectionhead h2{color:#000!important}
+.text-btn{color:#000!important}
+.green-card{border:1px solid #e9e9e9!important;box-shadow:none!important;background:#fff!important}
+.green-card h3{color:#000!important}
+.green-card small{color:#737373!important}
+.green-price{color:#000!important}
+.green-price s{color:#8a8a8a!important}
+.green-sale{background:#000!important;color:#fff!important;border-radius:99px!important}
+.green-cta{background:#000!important;color:#fff!important;border-radius:10px!important}
+.gold-btn{background:#000!important;color:#fff!important;border:1px solid #000!important}
+.green-wa-banner{background:#000!important;color:#fff!important}
+.green-wa-banner small{color:#9a9a9a!important}
+.green-wa-banner p{color:#c9c9c9!important}
+.green-wa-banner .gold-btn{background:#fff!important;color:#000!important;border-color:#fff!important}
+.green-status{background:#f5f5f5!important;color:#000!important}
+.green-note{background:#f5f5f5!important;color:#000!important}
+.green-muted{color:#6f6f6f!important}
+.green-quickcats button{background:#fff!important;border:1px solid #e9e9e9!important;color:#000!important}
+.green-quickcats small{color:#6f6f6f!important}
+.green-category,.green-category:nth-child(4n+2),.green-category:nth-child(4n+3),.green-category:nth-child(4n){background:#f5f5f5!important;color:#000!important}
+.green-category .category-arrow{background:#000!important;color:#fff!important}
+.green-chips button{background:#f5f5f5!important;color:#000!important}
+.green-chips button.on{background:#000!important;color:#fff!important}
+.green-brands button{background:#fff!important;border:1px solid #e6e6e6!important;color:#000!important}
+.green-promo{background:#f7f7f7!important;border:1px solid #e9e9e9!important}
+.green-promo h3,.green-promo b,.green-promo small{color:#000!important}
+.green-banner{background:#000!important;border-color:#262626!important;color:#fff!important}
+.green-banner h2{color:#fff!important}
+.green-account-card{background:#fff!important;border:1px solid #e9e9e9!important;color:#000!important}
+.green-account-card .ic{background:#f2f2f2!important}
+.green-account-card small{color:#737373!important}
+.green-welcome{background:#fafafa!important;border:1px solid #e9e9e9!important}
+.green-summary{border:1px solid #e9e9e9!important}
+.green-summary .green-total{color:#000!important}
+.green-line-price b{color:#000!important}
+.green-form{border:1px solid #e9e9e9!important}
+.green-form input,.green-form textarea{border:1px solid #dcdcdc!important;background:#fff!important;color:#000!important}
+.green-form input::placeholder,.green-form textarea::placeholder{color:#9a9a9a!important}
+.green-row{background:#fff!important;border:1px solid #e9e9e9!important}
+.green-row img{background:#f7f7f7!important}
+.green-row select{background:#f5f5f5!important;color:#000!important}
+.green-qty{border:1px solid #e6e6e6!important}
+.green-qty button{background:#f5f5f5!important;color:#000!important}
+.green-preview{background:#f5f5f5!important;color:#6f6f6f!important}
+.green-toast{background:#000!important;color:#fff!important}
+.green-posterrow img{border:1px solid #e9e9e9!important;background:#000!important}
+button:focus-visible,a:focus-visible{outline:2px solid #000!important;outline-offset:3px!important}
+.green-wa-banner button:focus-visible,.na-banner button:focus-visible{outline:2px solid #fff!important}
+
+/* ---------- Bottom nav ---------- */
+.green-nav{background:#fff!important;border-top:1px solid #e9e9e9!important;box-shadow:0 -6px 20px rgba(0,0,0,.05)!important}
+.green-nav button{color:#000!important}
+.green-nav button.on{background:#000!important;color:#fff!important}
+.green-badge{background:#000!important;color:#fff!important}
+.green-nav button.on .green-badge{background:#fff!important;color:#000!important}
+
+/* ---------- Product page ---------- */
+.pdp{background:#fff!important}
+.pdp .pdp-top,html body #pdp.pdp>.pdp-top,html body .pdp:not([hidden])>.pdp-top,body .pdp .pdp-top{background:#000!important;background-image:none!important;color:#fff!important;border-bottom:1px solid #1f1f1f!important}
+.pdp .pdp-toptitle,html body #pdp.pdp .pdp-top .pdp-toptitle{color:#fff!important}
+.pdp .pdp-close{color:#fff!important}
+.pdp-name{color:#000!important}
+.pdp-price{color:#000!important}
+.pdp .pdp-label{color:#000!important}
+.pdp .chip{background:#fff!important;border:1px solid #dcdcdc!important;color:#000!important}
+.pdp .chip.on{background:#000!important;color:#fff!important;border-color:#000!important}
+.pdp .pdp-cta,.pdp .btn{background:#000!important;color:#fff!important}
+.pdp .offpill{background:#f2f2f2!important;color:#000!important;border:0!important}
+.pdp-thumbs img{background:#f7f7f7!important}
+.ship-note,.avail-note{color:#6f6f6f!important}
+#admin .pdp-toptitle,#orders .pdp-toptitle{color:#fff!important}
+#admin .pdp-close,#orders .pdp-close{color:#fff!important}
+
+/* ---------- Splash ---------- */
+#rbh-diwali-splash{background:#000!important;box-shadow:none!important}
+#rbh-diwali-splash .splash-name{color:#fff!important}
+#rbh-diwali-splash .splash-sub{color:#9a9a9a!important}
+#rbh-diwali-splash .splash-tag{color:#9a9a9a!important}
+.splash img{border-color:#262626!important}
+
+/* ---------- Legacy "More from Raja Boot House" surfaces ---------- */
+.topbar{background:#000!important;color:#fff!important}
+.topbar *{color:#fff!important}
+#diwali-hero,.fest-promo{background:#000!important;background-image:none!important;border-color:#1f1f1f!important;color:#fff!important}
+#diwali-hero h1,#diwali-hero p,#diwali-hero .fest-kicker,.fest-kicker,.fest-promo h2,.fest-promo p{color:#fff!important}
+.fest-primary,.fest-secondary{background:#000!important;color:#fff!important;border:1px solid #000!important}
+.fest-promo .fest-secondary{background:#fff!important;color:#000!important;border-color:#fff!important}
+.sec-bar,.fest-eyebrow{color:#000!important}
+.fest-eyebrow{color:#6f6f6f!important}
+.sec-bar{border-bottom-color:#000!important}
+.fchip.on{background:#000!important;color:#fff!important;border-color:#000!important}
+.fchip{color:#000!important}
+.catrow a span{color:#000!important}
+.reviews a{color:#000!important}
+.sicon{background:#000!important;border-color:#000!important}
+.fest-store-status,.shop-hours{background:#f5f5f5!important;color:#000!important}
+.rbh-product-highlights{color:#000!important;border-color:#e9e9e9!important}
+.rbh-product-highlights h3{background:#000!important;color:#fff!important}
+.rbh-product-highlights li:before{color:#000!important}
+.rbh-product-highlights .hl-owner{background:#fafafa!important}
+.rbh-reels h2,.rbh-reels p{color:#000!important}
+.rbh-tag{background:#000!important;color:#fff!important}
+
+/* ---------- WhatsApp / viewer greens that must go ---------- */
+.btn-wa,.btn-talk{background:#000!important;color:#fff!important;border-color:#000!important}
+.av-hint{background:rgba(0,0,0,.86)!important;color:#fff!important}
+.av-dots i{background:#d4d4d4!important}
+.av-dots i.on{background:#000!important}
+.card .rbh-photo-arrow{background:rgba(255,255,255,.94)!important;color:#000!important;border-color:#dcdcdc!important}
+.card .rbh-photo-count{background:rgba(255,255,255,.94)!important;color:#000!important;border-color:#dcdcdc!important}
+.rbh-spark{display:none!important}
+.festive-lights,.diya{display:none!important}
+
+/* ---------- Legacy catalogue details ---------- */
+.card .offer,.card .rlink,.rev .rstars,.rev .rprod,.reels-h3,.flinks a,.shopinfo a,.prof-sec,.adm-sec h3,.visline,.mysz-note,.rev-avg,.rev-head,.hprice,.ord-total,.bagrow .bprice,.cs-total b,.relcard b,.topline,.hero .tag,.rev .rprod{color:#000!important}
+.card .offer,.bagrow .bprice,.cs-total b,.relcard b{color:#000!important}
+.catrow img,.socialrow .sicon,.prof-ava,.lpop-logo,.socialrow .sicon{border-color:#000!important}
+.card .gtag,.card .gtag2,.banner,.newpill,.newpill-card,.offpill-card,.offpill,.stockpill,.bestpill,.instock,.tb-badge,.pin-out.ok,.adm-mini-msg,.revstars button.on,.offers-box b{background:#000!important;color:#fff!important;border-color:#000!important}
+.stockpill{background:#fff!important;color:#000!important;border:1px solid #000!important}
+.steps li span{background:#000!important;color:#fff!important}
+.qchip{border-color:#000!important;color:#000!important;background:#fff!important}
+.qchip.big{background:#000!important;color:#fff!important}
+.wl-tab{border-color:#000!important;color:#000!important}
+.wl-tab.on{background:#000!important;color:#fff!important;border-color:#000!important}
+.find-opt{border-color:#000!important;color:#000!important}
+.btn-sg,.btn-rev,.btn-soc{border-color:#000!important;color:#000!important;background:#fff!important}
+.btn-danger{background:#000!important;color:#fff!important}
+.set-tog[aria-pressed="true"]{background:#000!important;border-color:#000!important}
+.set-tog{background:#ececec!important;border-color:#d4d4d4!important}
+.cdots i{background:#e2e2e2!important}
+.cdots i.on,.cdots i.on{background:#000!important}
+.fsel,.searchrow input,.revform input,.revform select,.revform textarea,.rin{border-color:#d4d4d4!important;background:#fff!important;color:#000!important}
+.offers-box{border-color:#000!important;background:#fff!important}
+.sizechart th{background:#000!important;color:#fff!important}
+.wish-heart svg{stroke:#000!important}
+.newpill,.newpill-card{background:#000!important}
+.lowpill,.stockpill.low-pill{background:#fff!important;color:#000!important;border:1px solid #000!important}
+
+/* ---------- PDP action buttons (scoped rules in green.css win otherwise) ---------- */
+html body #pdp #pdp-order.pdp-cta{background:#000!important;color:#fff!important;box-shadow:0 6px 16px rgba(0,0,0,.16)!important}
+html body #pdp .green-pdp-actions>button{background:#fff!important;color:#000!important;border:1.5px solid #000!important}
+html body #pdp .pdp-body .pdp-extra .btn{color:#000!important}
+.instock,.avail-note{background:transparent!important;color:#6f6f6f!important;border:0!important}
+.instock.low-txt,.instock.oos-txt{color:#000!important}
