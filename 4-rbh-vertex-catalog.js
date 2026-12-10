@@ -509,7 +509,7 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
     onote.textContent=it.offerNote||'';onote.hidden=!it.offerNote;
     let photoBadge=document.getElementById('rbh-pdp-photo-off');
     if(!photoBadge){photoBadge=document.createElement('span');photoBadge.id='rbh-pdp-photo-off';pdpImg.parentElement.style.position='relative';pdpImg.parentElement.appendChild(photoBadge);}
-    photoBadge.textContent=off+'% OFF';photoBadge.hidden=!off;photoBadge.style.cssText='position:absolute;top:12px;left:12px;background:#063e2d;color:white;border-radius:20px;padding:7px 12px;font-size:13px;font-weight:700;z-index:3;pointer-events:none';
+    photoBadge.textContent=off+'% OFF';photoBadge.hidden=!off;photoBadge.style.cssText='position:absolute;top:12px;left:12px;background:#000;color:white;border-radius:20px;padding:7px 12px;font-size:13px;font-weight:700;z-index:3;pointer-events:none';
     pdpStock.hidden = !!it.oos;
     pdpImg.src = it.f[0];
     pdpImg.alt = it.name;

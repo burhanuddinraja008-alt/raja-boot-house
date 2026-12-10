@@ -50,7 +50,7 @@ html body #pdp .green-pdp-actions>button{flex:1 1 0!important;width:auto!importa
 html body #pdp .green-pdp-actions>button .ic{width:16px;height:16px}
 html body #pdp .pdp-body .pdp-extra{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 14px;margin:10px 0 16px!important;padding:10px 0 0!important;border-top:1px solid #e7ece7}
 html body #pdp .pdp-body .pdp-extra .btn{display:inline-flex!important;width:auto!important;min-height:36px!important;margin:0!important;padding:6px 2px!important;background:none!important;border:0!important;box-shadow:none!important;color:#063b28!important;font-size:13px!important;font-weight:600!important;text-decoration:underline!important;text-underline-offset:3px}
-html body #pdp .pdp-body .pdp-extra .hold-note{flex-basis:100%;order:9;margin:0!important;font-size:11px!important;text-align:center;color:#5a6b60!important}
+html body #pdp .pdp-body .pdp-extra .hold-note{flex-basis:100%;order:9;margin:0!important;font-size:11px!important;text-align:center;color:#5f5f5f!important}
 html body #pdp .pdp-body .pdp-extra .mysz-note{flex-basis:100%;order:10}
 
 .green-posterstrip{margin:2px 0 4px}
