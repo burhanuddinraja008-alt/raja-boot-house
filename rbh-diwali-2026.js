@@ -12,7 +12,7 @@
   var after=cats;
   [search,suggest,chips,filters,document.getElementById('noresult'),document.getElementById('sec-new'),document.getElementById('sec-trending'),document.getElementById('sec-best'),document.getElementById('sec-value'),document.getElementById('fest-offer')].forEach(function(e){if(e){after.after(e);after=e;}});
   // The owner's actual offers and all legacy catalogue sections stay available below the featured rows.
-  var promo=document.getElementById('fest-offer'),banner=document.querySelector('.diya-row');if(banner)promo.after(banner);
+  var promo=document.getElementById('fest-offer'),banner=document.querySelector('.diya-row');if(promo&&banner)promo.after(banner);
   var carousel=document.querySelector('.carousel');if(carousel)carousel.setAttribute('aria-label','Current shop offer posters - swipe to browse');
   var share=document.getElementById('rbh-share-app'),app=document.getElementById('fest-app');if(share&&app)app.appendChild(share);
   var social=document.getElementById('reviews'),shop=document.querySelector('.shopinfo');if(social&&shop)shop.appendChild(social);if(shop&&page)page.appendChild(shop);

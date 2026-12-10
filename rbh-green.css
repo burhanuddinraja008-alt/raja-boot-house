@@ -58,3 +58,9 @@ html body #pdp .pdp-body .pdp-extra .mysz-note{flex-basis:100%;order:10}
 .green-posterrow::-webkit-scrollbar{display:none}
 .green-posterrow img{width:82%;min-width:0;flex:none;scroll-snap-align:center;aspect-ratio:9/16;object-fit:contain;background:#0e0f14;border-radius:16px;display:block;border:1px solid #e7e2d6;cursor:pointer}
 .green-posterstrip .text-btn{flex:none;white-space:nowrap}
+
+/* Full-catalogue mode ("More from Raja Boot House"): the hide rule body.green-shell>.page outranked
+   .green-full-catalogue .page, so the legacy shop page stayed display:none and the app looked blank.
+   Higher-specificity rule below wins and shows the real shop page. */
+body.green-shell.green-full-catalogue>.page{display:block!important;background:#fff!important}
+body.green-shell.green-full-catalogue>#green-app{display:none!important}
