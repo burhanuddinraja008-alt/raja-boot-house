@@ -19,8 +19,54 @@ function item(p){p={...p,szarr:(p.szarr?.length?p.szarr:['6','7','8','9','10']).
 function connect(){if(!firebase.apps.length)firebase.initializeApp(CONFIG);return{db:firebase.firestore(),auth:firebase.auth()};}
 async function photo(db,key){if(!key.startsWith('rbhphoto:'))return key;if(!photoCache.has(key))photoCache.set(key,db.collection('catalogPhotos').doc(key.slice(9)).get().then(s=>{if(!s.exists)throw Error('Photo unavailable');const d=s.data();if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d.data))throw Error('Invalid photo');return d.data;}).catch(e=>{photoCache.delete(key);throw e;}));return photoCache.get(key);}
 async function hydrate(db,p){const v=item(p);v.f=await Promise.all(v.f.map(u=>photo(db,u)));v.c=v.f[0];return v;}
-function watch(db,seed,onChange,onError){let overrides={},docs=[],meta={fromCache:true},seen=false;const send=()=>{if(!seen)return;onChange(merge(seed,docs).map(p=>{const o=overrides[p.n]||{};return{...p,offer:typeof o.offer==='string'?o.offer:p.offer,mrp:typeof o.mrp==='string'?o.mrp:p.mrp,oos:o.oos===true||o.stock===0||p.oos===true};}),meta);};const unsub=db.collection('catalogProducts').onSnapshot(s=>{docs=s.docs.map(d=>d.data());meta={fromCache:s.metadata.fromCache};seen=true;send();},onError);const unov=db.collection('overrides').onSnapshot(s=>{overrides={};s.forEach(d=>overrides[d.id]=d.data());send();},onError);return()=>{unsub();unov();};}
+function watch(db,seed,onChange,onError){let overrides={},docs=[],meta={fromCache:true},seen=false;const send=()=>{if(!seen)return;onChange(merge(seed,docs).map(p=>{const o=overrides[p.n]||{};return{...p,offer:typeof o.offer==='string'?o.offer:p.offer,mrp:typeof o.mrp==='string'?o.mrp:p.mrp,oos:o.oos===true||o.stock===0||p.oos===true};}),meta);};
+  const unsub=db.collection('catalogProducts').onSnapshot(s=>{docs=s.docs.map(d=>d.data());meta={fromCache:s.metadata.fromCache};seen=true;send();},onError);const unov=db.collection('overrides').onSnapshot(s=>{overrides={};s.forEach(d=>overrides[d.id]=d.data());send();},onError);return()=>{unsub();unov();};}
 async function compress(file){if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>20*1024*1024)throw Error('Choose a JPG, PNG or WebP photo (up to 20 MB).');const bitmap=await createImageBitmap(file);const canvas=document.createElement('canvas');const scale=Math.min(1,900/Math.max(bitmap.width,bitmap.height));canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();let data='';for(let q=.82;q>=.35;q-=.08){data=canvas.toDataURL('image/jpeg',q);if(data.length<=220000)break;}if(data.length>220000)throw Error('The photo is too large. Choose a smaller or cropped photo.');return data;}
 async function save(db,auth,p,uploads,expectedRevision){if(auth.currentUser?.uid!==OWNER)throw Error('Only the owner can save changes.');p=clean(p);if(!valid(p))throw Error('Check the product details.');return db.runTransaction(async tx=>{const ref=db.collection('catalogProducts').doc(String(p.n)),s=await tx.get(ref);if((s.data()?.revision||0)!==expectedRevision)throw Error('This product changed in another tab. Refresh before editing.');p.revision=expectedRevision+1;for(const u of uploads)tx.set(db.collection('catalogPhotos').doc(u.id),{data:u.data,productId:p.n,owner:OWNER,createdAt:firebase.firestore.FieldValue.serverTimestamp()});tx.set(ref,{...p,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),actor:OWNER});/* Keep legacy price overrides aligned, but leave verified-stock fields untouched. */tx.set(db.collection('overrides').doc(String(p.n)),{offer:p.offer,mrp:p.mrp,oos:p.oos===true},{merge:true});return p;});}
-root.RBHCatalog={OWNER,CONFIG,CATS,BASE,valid,clean,merge,item,safe,connect,watch,compress,hydrate,photo,save};
+
+/* ---- Single catalog document (catalog/live): 1 read per visit ---- */
+const DOC=()=>firebase.firestore().collection('catalog').doc('live');
+function docItems(data){const arr=(data&&Array.isArray(data.items))?data.items:[];return arr.filter(valid);}
+function watchDoc(db,seed,onChange,onError,onMissing){
+  let seen=false,done=false;
+  const unsub=db.collection('catalog').doc('live').onSnapshot(function(s){
+    if(done)return;
+    if(!s.exists){done=true;seen=true;if(onMissing)onMissing();return;}
+    const items=docItems(s.data());
+    if(!items.length){done=true;seen=true;if(onMissing)onMissing();return;}
+    seen=true;
+    onChange(merge(seed,items).map(p=>({...p})),{fromCache:s.metadata.fromCache});
+  },function(e){ if(!seen&&!done){done=true;if(onMissing)onMissing();} if(onError)onError(e); });
+  return unsub;
+}
+function buildDoc(db,products){
+  if(!db)return Promise.reject(Error('No connection.'));
+  const items=products.map(p=>clean(p)).filter(valid);
+  return db.collection('catalog').doc('live').set({v:1,revision:1,items:items,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:false}).then(()=>items.length);
+}
+function appendDocItem(db,product){
+  const ref=db.collection('catalog').doc('live');
+  return db.runTransaction(tx=>tx.get(ref).then(s=>{
+    if(!s.exists)throw Error('NO_DOC');
+    const d=s.data()||{};const items=(d.items||[]).slice();
+    if(items.some(p=>Number(p.n)===Number(product.n)))throw Error('EXISTS');
+    items.push(clean(product));
+    tx.set(ref,{items:items,revision:(d.revision||0)+1,v:1,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+    return product;
+  }));
+}
+function updateDocItem(db,product,patch){
+  const ref=db.collection('catalog').doc('live');
+  const n=Number(product&&product.n);
+  return db.runTransaction(tx=>tx.get(ref).then(s=>{
+    if(!s.exists)throw Error('NO_DOC');
+    const d=s.data()||{};const items=(d.items||[]).slice();
+    let i=items.findIndex(p=>Number(p.n)===n);
+    if(i<0){const fresh=Object.assign({},clean(product),patch);if(!valid(fresh))throw Error('NOT_FOUND');items.push(fresh);i=items.length-1;}
+    else items[i]=Object.assign({},items[i],patch);
+    tx.set(ref,{items:items,revision:(d.revision||0)+1,v:1,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+    return items[i];
+  }));
+}
+root.RBHCatalog={OWNER,CONFIG,CATS,BASE,valid,clean,merge,item,safe,connect,watch,watchDoc,buildDoc,appendDocItem,updateDocItem,compress,hydrate,photo,save};
 })(window);
