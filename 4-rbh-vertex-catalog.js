@@ -671,7 +671,7 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
   } catch (e) { db = null; }
 
   if (revSubmit) revSubmit.addEventListener('click', function () {
-    if (revHp.value) { revMsg.textContent = 'Shukriya!'; return; }
+    if (revHp.value) { revMsg.textContent = 'Thank you!'; return; }
     var name = revName.value.trim(), text = revText.value.trim(), prod = revProd.value;
     if (name.length < 2) { revMsg.textContent = 'Enter your name.'; return; }
     if (!rating) { revMsg.textContent = 'Stars chunein (1 to 5).'; return; }
@@ -1680,7 +1680,7 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
         rating: m._rating, hidden: false, uid: curUser ? curUser.uid : null,
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       }).then(function () {
-        msg.textContent = 'Shukriya! Aapka review add ho gaya.';
+        msg.textContent = 'Thank you! Your review has been added.';
         delete revCache[it.n];
         document.getElementById('revm-text').value = '';
         setTimeout(function () { m.hidden = true; loadPdpReviews(it); }, 900);
@@ -1708,7 +1708,7 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
       });
     sr.parentNode.insertBefore(sug, sr.nextSibling);
     noresEl = h('div', 'noresult'); noresEl.id = 'noresult'; noresEl.hidden = true;
-    noresEl.innerHTML = '<p>Product nahi mila? 💬</p>';
+    noresEl.innerHTML = '<p>Product not found? 💬</p>';
     var waB = h('a', 'btn btn-wa btn-talk', 'Ask RBH on WhatsApp'); waB.target = '_blank'; waB.rel = 'noopener';
     waB.href = WA(encodeURIComponent('Hi Raja Boot House! I searched your app but could not find what I want. Please help:'));
     noresEl.appendChild(waB);
@@ -2149,7 +2149,7 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
       var blocked = (CFG.blockedPins || []).map(String);
       if (blocked.indexOf(v) !== -1) {
         out.className = 'pin-out no';
-        out.textContent = 'Dharni mein delivery? Arre bhai, shop pe aao na! 😎👟';
+        out.textContent = 'Delivery in Dharni? Just come to the shop! 😎👟';
         return;
       }
       if (!pins.length) {
