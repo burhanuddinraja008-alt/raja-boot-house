@@ -2514,6 +2514,7 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
     pSearch.addEventListener('input', function () { drawProds(pSearch.value.trim().toLowerCase()); });
     drawProds('');
     if(window.RBHBulkEdit)window.RBHBulkEdit.mount(sProd,{products:function(){return items;},overrides:function(){return OVR;},db:db,auth:auth,owner:OWNER_UID,secureStock:function(){return !!(window.RBHClub&&window.RBHClub.backendReady());},refresh:function(){applyOverrides();renderHomeRows();drawProds(pSearch.value.trim().toLowerCase());}});
+    if(window.RBHAddCatalog)window.RBHAddCatalog.mount(sProd,{products:function(){return items;},overrides:function(){return OVR;},db:db,auth:auth,owner:OWNER_UID,secureStock:function(){return !!(window.RBHClub&&window.RBHClub.backendReady());},refresh:function(){applyOverrides();renderHomeRows();drawProds(pSearch.value.trim().toLowerCase());}});
     adminBody.appendChild(sProd);
 
     /* FAQ editor */
@@ -2602,6 +2603,9 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
       ORD=0;
       items.forEach(function(p){if(!window.RBHCatalog.CATS.includes(p.cat))p.cat='grid-sandals';fill(p.cat,[p]);});
       var trend=pick([101,100,91,92,93,56,6,7]).filter(Boolean);fill('grid-trending',trend.map(function(p){return Object.assign({},p);}));
+      /* Products added from the owner panel also sit at the top of New Collection. */
+      var ncg=document.getElementById('grid-newcoll');
+      if(ncg){items.filter(function(p){return Number(p.n)>120&&/new collection/i.test(p.tag2||'')&&p.cat!=='grid-newcoll';}).reverse().forEach(function(p){var c=card(p);ncg.insertBefore(c,ncg.firstChild);});}
       renderHomeRows();applyOverrides();applyFilter();applySort();syncWishUI();renderBag();
       var nco=document.getElementById('sec-newcoll');if(nco)nco.hidden=!items.some(function(p){return p.cat==='grid-newcoll';});var limited=document.getElementById('sec-limited');if(limited)limited.hidden=!items.some(function(p){return p.cat==='grid-limited';});
       if(shown){if(byN[shown])openPdp(byN[shown]);else{pdp.hidden=true;document.body.style.overflow='';curIt=null;}}window.dispatchEvent(new Event('rbh-catalog-updated'));
