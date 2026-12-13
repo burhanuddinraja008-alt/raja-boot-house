@@ -30,7 +30,10 @@ function watch(db,seed,onChange,onError){
   const send=()=>{if(!seen)return;paint(docs,overrides,meta);};
   const useCache=()=>{const c=cRead();if(!c)return false;paint(c.docs,c.overrides||{},{fromCache:true});return true;};
   timer=setTimeout(()=>{if(!seen){seen=true;useCache();}},4000);
-  const unsub=db.collection('catalogProducts').onSnapshot(s=>{docs=s.docs.map(d=>d.data());meta={fromCache:s.metadata.fromCache};seen=true;clearTimeout(timer);send();cWrite(docs,overrides);},e=>{if(!seen){seen=true;clearTimeout(timer);if(!useCache()&&onError)onError(e);}else if(onError)onError(e);});
+  const unsub=db.collection('catalogProducts').onSnapshot(s=>{docs=s.docs.map(d=>d.data());meta={fromCache:s.metadata.fromCache};seen=true;clearTimeout(timer);
+    /* A device-cached snapshot can be missing the newest product; fill the gaps from the last good read. */
+    if(meta.fromCache){const c=cRead();if(c&&c.docs&&c.docs.length){const m=new Map(c.docs.map(d=>[d.n,d]));docs.forEach(d=>m.set(d.n,d));docs=Array.from(m.values());}}
+    send();cWrite(docs,overrides);},e=>{if(!seen){seen=true;clearTimeout(timer);if(!useCache()&&onError)onError(e);}else if(onError)onError(e);});
   const unov=db.collection('overrides').onSnapshot(s=>{overrides={};s.forEach(d=>overrides[d.id]=d.data());send();cWrite(docs,overrides);},function(){});
   return()=>{clearTimeout(timer);unsub();unov();};
 }
