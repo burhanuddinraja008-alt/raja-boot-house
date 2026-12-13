@@ -2399,6 +2399,7 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
   /* --- Admin dashboard extras --- */
   function adminSec(title) {
     var s = h('div', 'adm-sec');
+    s.setAttribute('data-title', title);
     s.appendChild(h('h3', null, title));
     return s;
   }
@@ -2579,13 +2580,15 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
   function organizeOwnerPanel(){
     if(!curUser||curUser.uid!==OWNER_UID||!adminBody)return;
     var sections=Array.from(adminBody.children).filter(e=>e.classList.contains('adm-sec'));
+    /* A module can insert its own heading inside a section, so read the title we stored at creation. */
+    function secTitle(e){return e.getAttribute('data-title')||(e.querySelector('h3')||{}).textContent||'';}
     var home=h('div','owner-home');var kicker=h('p','owner-kicker','PRIVATE OWNER PANEL');var title=h('h1',null,'Your shop controls');var subtitle=h('p','owner-subtitle','Choose what you want to change. Your customers cannot see this panel.');
     var note=h('div','owner-intro');note.append(h('b',null,'Orders stay on WhatsApp'),h('p',null,'Discuss size, payment and delivery directly with the customer. No checkout or payment cards here.'));
     var grid=h('div','owner-grid');home.append(kicker,title,subtitle,note,grid);adminBody.insertBefore(home,adminBody.firstChild);
     var back=h('button','owner-back','‹ All shop controls');back.type='button';back.hidden=true;adminBody.insertBefore(back,home.nextSibling);
     var groups=[['Products','Price, MRP and availability',/Products/],['Store settings','Banner and delivery PINs',/Store settings/],['Shop hours','Opening hours and holidays',/Shop hours/],['Customers','Signed-in customer list',/Customers/],['Visitors','Today and daily counts',/summary|Visitors/],['Reviews','Approve or remove reviews',/Reviews/],['FAQs','Edit your shop answers',/FAQs/]];
     sections.forEach(e=>e.hidden=true);
-    groups.forEach(function(g,i){var b=h('button','owner-block');b.type='button';b.append(h('span','owner-number',('0'+(i+1)).slice(-2)),h('b',null,g[0]),h('small',null,g[1]));b.addEventListener('click',function(){home.hidden=true;back.hidden=false;sections.forEach(e=>e.hidden=!g[2].test(e.querySelector('h3')?.textContent||''));adminBody.scrollTop=0;});grid.append(b);});
+    groups.forEach(function(g,i){var b=h('button','owner-block');b.type='button';b.append(h('span','owner-number',('0'+(i+1)).slice(-2)),h('b',null,g[0]),h('small',null,g[1]));b.addEventListener('click',function(){home.hidden=true;back.hidden=false;sections.forEach(e=>e.hidden=!g[2].test(secTitle(e)));adminBody.scrollTop=0;});grid.append(b);});
     back.onclick=function(){sections.forEach(e=>e.hidden=true);home.hidden=false;back.hidden=true;adminBody.scrollTop=0;};
   }
     /* RBH Owner catalog bridge. In-place arrays preserve bag/wishlist/rewards references. */
