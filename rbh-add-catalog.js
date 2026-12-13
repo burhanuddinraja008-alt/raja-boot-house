@@ -57,42 +57,42 @@
   function bodyHTML() {
     return '' +
       '<section class="ac-card" data-step="photos">' +
-        '<div class="ac-step"><span class="ac-num">1</span><b>Photo daalo</b><small>' + MAX_PHOTOS + ' tak ek saath</small></div>' +
+        '<div class="ac-step"><span class="ac-num">1</span><b>Photos</b><small>' + MAX_PHOTOS + ' at once</small></div>' +
         '<label class="ac-drop"><input type="file" accept="image/jpeg,image/png,image/webp" multiple>' +
-          '<span class="ac-cam">&#128247;</span><b>Photo chuno</b><small>Gallery se ya camera se - ek saath ' + MAX_PHOTOS + ' tak</small></label>' +
+          '<span class="ac-cam">&#128247;</span><b>Choose photos</b><small>From gallery or camera - up to ' + MAX_PHOTOS + ' at once</small></label>' +
         '<div class="ac-thumbs"></div>' +
         '<p class="ac-count"></p>' +
       '</section>' +
       '<section class="ac-card" data-step="detail">' +
-        '<div class="ac-step"><span class="ac-num">2</span><b>Maal ki detail</b></div>' +
-        '<label class="ac-f">Article ka naam</label>' +
-        '<input class="ac-in" data-f="name" type="text" maxlength="100" placeholder="Jaise: Campus White Running Shoe" autocomplete="off">' +
+        '<div class="ac-step"><span class="ac-num">2</span><b>Product details</b></div>' +
+        '<label class="ac-f">Product name</label>' +
+        '<input class="ac-in" data-f="name" type="text" maxlength="100" placeholder="e.g. Campus White Running Shoe" autocomplete="off">' +
         '<label class="ac-f">Category</label>' +
         '<div class="ac-chips" data-f="cat">' + CATS.map(function (c) {
           return '<button type="button" class="ac-chip' + (c[0] === 'grid-shoes' ? ' on' : '') + '" data-cat="' + c[0] + '">' + c[1] + '</button>';
         }).join('') + '</div>' +
-        '<div class="ac-toggle" style="margin-bottom:11px"><div><b>New Collection me bhi dikhao</b><small>Home ke New Collection me sabse upar</small></div>' +
-          '<button type="button" class="ac-sw on" data-newcoll role="switch" aria-checked="true" aria-label="New Collection me dikhao"><i></i></button></div>' +
+        '<div class="ac-toggle" style="margin-bottom:11px"><div><b>Also show in New Collection</b><small>Top of New Collection on Home</small></div>' +
+          '<button type="button" class="ac-sw on" data-newcoll role="switch" aria-checked="true" aria-label="Show in New Collection"><i></i></button></div>' +
         '<label class="ac-f">Colour (optional)</label>' +
-        '<input class="ac-in" data-f="colour" type="text" maxlength="40" placeholder="Jaise: White / Grey" autocomplete="off">' +
+        '<input class="ac-in" data-f="colour" type="text" maxlength="40" placeholder="e.g. White / Grey" autocomplete="off">' +
         '<label class="ac-f">Size</label>' +
         '<div class="ac-chips ac-sizes">' + SIZES.map(function (s) {
           return '<button type="button" class="ac-chip" data-size="' + s + '">' + s + '</button>';
         }).join('') + '</div>' +
-        '<p class="ac-hint">App me dikhega: <b class="ac-range">size chuno</b></p>' +
+        '<p class="ac-hint">Shows as: <b class="ac-range">choose size</b></p>' +
       '</section>' +
       '<section class="ac-card" data-step="price">' +
-        '<div class="ac-step"><span class="ac-num">3</span><b>Daam</b><small>% OFF khud lag jayega</small></div>' +
+        '<div class="ac-step"><span class="ac-num">3</span><b>Price</b><small>% OFF is automatic</small></div>' +
         '<div class="ac-row2">' +
           '<div><label class="ac-f">MRP</label><div class="ac-rs"><span>&#8377;</span><input class="ac-in" data-f="mrp" type="number" inputmode="numeric" min="1" placeholder="1600"></div></div>' +
           '<div><label class="ac-f">Offer price</label><div class="ac-rs"><span>&#8377;</span><input class="ac-in" data-f="offer" type="number" inputmode="numeric" min="1" placeholder="900"></div></div>' +
         '</div>' +
         '<p class="ac-off" hidden></p>' +
-        '<div class="ac-toggle"><div><b>Stock khatam hai?</b><small>Sold out badge lag jayega</small></div>' +
-          '<button type="button" class="ac-sw" role="switch" aria-checked="false" aria-label="Stock khatam hai"><i></i></button></div>' +
+        '<div class="ac-toggle"><div><b>Out of stock?</b><small>Shows a Sold out badge</small></div>' +
+          '<button type="button" class="ac-sw" role="switch" aria-checked="false" aria-label="Out of stock"><i></i></button></div>' +
       '</section>' +
       '<section class="ac-card" data-step="preview">' +
-        '<div class="ac-step"><span class="ac-num">4</span><b>Preview</b><small>customer ko aise dikhega</small></div>' +
+        '<div class="ac-step"><span class="ac-num">4</span><b>Preview</b><small>how customers see it</small></div>' +
         '<div class="ac-preview"></div>' +
       '</section>' +
       '<p class="ac-error" role="alert"></p>';
@@ -106,22 +106,22 @@
     var launch = doc.createElement('button');
     launch.type = 'button';
     launch.className = 'ac-launch';
-    launch.innerHTML = '<span class="ac-launch-plus">+</span><span><b>Naya maal add karo</b><small>Photo, size, price - publish karte hi live</small></span>';
+    launch.innerHTML = '<span class="ac-launch-plus">+</span><span><b>Add product</b><small>Photos, size, price - publish to go live</small></span>';
     host.prepend(launch);
 
     var sheet = doc.createElement('div');
     sheet.className = 'ac-sheet';
     sheet.setAttribute('role', 'dialog');
     sheet.setAttribute('aria-modal', 'true');
-    sheet.setAttribute('aria-label', 'Naya maal add karo');
+    sheet.setAttribute('aria-label', 'Add product');
     sheet.hidden = true;
     sheet.innerHTML =
-      '<div class="ac-head"><button type="button" class="ac-back" aria-label="Band karo">&#8249;</button>' +
-      '<div><h2>Naya Maal Add Karo</h2><p>Photo, size, price - 1 minute me live</p></div>' +
-      '<span class="ac-owner">SIRF OWNER</span></div>' +
+      '<div class="ac-head"><button type="button" class="ac-back" aria-label="Close">&#8249;</button>' +
+      '<div><h2>Add Product</h2><p>Photos, size, price - live in a minute</p></div>' +
+      '<span class="ac-owner">OWNER ONLY</span></div>' +
       '<div class="ac-body">' + bodyHTML() + '</div>' +
-      '<div class="ac-foot"><button type="button" class="ac-pub">Publish karo - turant live</button>' +
-      '<small>Photo apne aap compress hogi. Galat ho to baad me badal sakte ho.</small></div>';
+      '<div class="ac-foot"><button type="button" class="ac-pub">Publish - go live</button>' +
+      '<small>Photos are compressed automatically. You can edit later.</small></div>';
     doc.body.appendChild(sheet);
 
     function q(sel) { return sheet.querySelector(sel); }
@@ -133,11 +133,11 @@
       if (!thumbs) return;
       thumbs.innerHTML = state.photos.map(function (p, i) {
         return '<div class="ac-th" data-i="' + i + '"><img src="' + p.data + '" alt="Photo ' + (i + 1) + '">' +
-          '<button type="button" class="ac-x" data-rm="' + i + '" aria-label="Photo hatao">&times;</button>' +
+          '<button type="button" class="ac-x" data-rm="' + i + '" aria-label="Remove photo">&times;</button>' +
           (i === 0 ? '<span class="ac-cov">COVER</span>' : '<span class="ac-mkcov">cover</span>') + '</div>';
       }).join('') + (state.photos.length < MAX_PHOTOS ? '<label class="ac-th ac-add"><input type="file" accept="image/jpeg,image/png,image/webp" multiple><span>+</span></label>' : '');
       count.textContent = state.photos.length
-        ? state.photos.length + ' photo lagi' + (state.photos.length > 1 ? ' - pehli photo cover hai (tap karke badlo)' : '')
+        ? state.photos.length + ' photos added' + (state.photos.length > 1 ? ' - first photo is the cover (tap to change)' : '')
         : '';
     }
 
@@ -146,19 +146,19 @@
       var errBox = q('.ac-error'), count = q('.ac-count');
       errBox.textContent = '';
       var room = MAX_PHOTOS - state.photos.length;
-      if (room <= 0) { errBox.textContent = 'Ek product me ' + MAX_PHOTOS + ' photo tak. Kuch hataye phir add karo.'; return; }
+      if (room <= 0) { errBox.textContent = 'Up to ' + MAX_PHOTOS + ' photos per product. Remove one first.'; return; }
       var take = Array.prototype.slice.call(files, 0, room);
-      if (files.length > room) errBox.textContent = 'Sirf ' + MAX_PHOTOS + ' photo ek product ke liye - pehli ' + room + ' li gayi hain.';
+      if (files.length > room) errBox.textContent = 'Only ' + MAX_PHOTOS + ' photos per product - added the first ' + room + '.';
       var i = 0;
       (function next() {
         if (i >= take.length) { drawThumbs(); drawPreview(); return; }
         var f = take[i++];
-        if (count) count.textContent = 'Photo compress ho rahi hai (' + i + '/' + take.length + ')...';
+        if (count) count.textContent = 'Compressing photo (' + i + '/' + take.length + ')...';
         C.compress(f).then(function (data) {
           state.photos.push({ data: data });
           next();
         }).catch(function (e) {
-          errBox.textContent = (f.name ? f.name + ': ' : '') + (e && e.message ? e.message : 'Photo nahi padh paya.');
+          errBox.textContent = (f.name ? f.name + ': ' : '') + (e && e.message ? e.message : 'Could not read this photo.');
           next();
         });
       })();
@@ -170,34 +170,34 @@
       if (!box) return;
       var offer = rupees(state.offer), mrp = rupees(state.mrp);
       var off = mrp > offer && offer > 0 ? Math.round((mrp - offer) * 100 / mrp) : 0;
-      if (offBox) { offBox.hidden = !off; offBox.innerHTML = off ? '&#127991; ' + off + '% OFF customer ko dikhega' : ''; }
-      if (rangeEl) rangeEl.textContent = rangeText(state.sizes) || 'size chuno';
-      var name = state.name.trim() || 'Article ka naam';
+      if (offBox) { offBox.hidden = !off; offBox.innerHTML = off ? '&#127991; ' + off + '% OFF shown to customers' : ''; }
+      if (rangeEl) rangeEl.textContent = rangeText(state.sizes) || 'choose size';
+      var name = state.name.trim() || 'Product name';
       var photo = state.photos.length ? state.photos[0].data : '';
       box.innerHTML =
         '<article class="ac-pcard">' +
           '<div class="ac-ph">' + (off ? '<span class="ac-sale">' + off + '% OFF</span>' : '') +
             (state.oos ? '<span class="ac-sale ac-oos">Sold out</span>' : '') +
-            (photo ? '<img src="' + photo + '" alt="">' : '<span class="ac-noph">Photo chuno</span>') + '</div>' +
+            (photo ? '<img src="' + photo + '" alt="">' : '<span class="ac-noph">Choose photos</span>') + '</div>' +
           '<div class="ac-info"><h3>' + esc(name) + '</h3>' +
             (state.colour.trim() ? '<div class="ac-col">' + esc(state.colour.trim()) + '</div>' : '') +
             '<div class="ac-prices">' + (offer ? '<b>' + fmt(offer) + '</b>' : '<b>Price</b>') + (mrp > offer ? '<s>' + fmt(mrp) + '</s>' : '') + '</div>' +
             '<div class="ac-szline">' + (rangeText(state.sizes) || 'Size: confirm on WhatsApp') + '</div>' +
             '<div class="ac-wabtn">Order on WhatsApp</div></div>' +
         '</article>' +
-        '<p class="ac-cap">Publish karte hi website aur app me aa jayega</p>';
+        '<p class="ac-cap">Goes live on the website and app as soon as you publish</p>';
     }
 
     /* ---------- publish ---------- */
     function validate() {
-      if (!state.photos.length) return 'Pehle ek photo daalo.';
-      if (!state.name.trim()) return 'Article ka naam likho.';
-      if (!state.sizes.length) return 'Kam se kam ek size chuno.';
+      if (!state.photos.length) return 'Add at least one photo.';
+      if (!state.name.trim()) return 'Enter the product name.';
+      if (!state.sizes.length) return 'Choose at least one size.';
       var offer = rupees(state.offer), mrp = rupees(state.mrp);
-      if (!offer) return 'Offer price likho.';
-      if (offer > 1000000) return 'Offer price bahut zyada hai.';
-      if (mrp && mrp < offer) return 'MRP offer price se kam nahi ho sakta.';
-      if (!C.CATS.includes(state.cat)) return 'Category chuno.';
+      if (!offer) return 'Enter the offer price.';
+      if (offer > 1000000) return 'Offer price is too high.';
+      if (mrp && mrp < offer) return 'MRP cannot be lower than the offer price.';
+      if (!C.CATS.includes(state.cat)) return 'Choose a category.';
       return '';
     }
 
@@ -206,13 +206,13 @@
       q('.ac-body').innerHTML =
         '<section class="ac-card ac-done">' +
           '<div class="ac-tick">&#10003;</div>' +
-          '<h3>' + (preview ? 'Preview - kuch live nahi hua' : 'Live ho gaya!') + '</h3>' +
-          '<p>' + (preview ? 'Asli publish me ye product turant app aur website me aa jayega.' : 'Customer ko abhi se dikh raha hai.') + '</p>' +
+          '<h3>' + (preview ? 'Preview - nothing went live' : 'Live!') + '</h3>' +
+          '<p>' + (preview ? 'Publishing adds it to the app and website right away.' : 'Customers can see it now.') + '</p>' +
           '<p class="ac-link">' + esc(link) + '</p>' +
           '<a class="ac-share" target="_blank" rel="noopener" href="https://wa.me/?text=' +
-            encodeURIComponent((product.name || 'Naya maal') + ' - ' + (product.offer || '') + ' at Raja Boot House ' + link) + '">WhatsApp par share karo</a>' +
-          '<button type="button" class="ac-again">Aur maal add karo</button>' +
-          '<button type="button" class="ac-close2">Band karo</button>' +
+            encodeURIComponent((product.name || 'New product') + ' - ' + (product.offer || '') + ' at Raja Boot House ' + link) + '">Share on WhatsApp</a>' +
+          '<button type="button" class="ac-again">Add another product</button>' +
+          '<button type="button" class="ac-close2">Close</button>' +
         '</section>';
       q('.ac-foot').hidden = true;
       q('.ac-body').scrollTop = 0;
@@ -232,14 +232,14 @@
       errBox.textContent = '';
       state.busy = true;
       pubBtn.disabled = true;
-      pubBtn.textContent = 'Publish ho raha hai...';
-      footNote.textContent = 'Internet band na karo. Photo upload ho rahi hain.';
+      pubBtn.textContent = 'Publishing...';
+      footNote.textContent = 'Keep the connection on. Uploading photos.';
 
       var u = (ctx.auth && ctx.auth.currentUser) || null;
       if (!ctx.preview && (!u || u.uid !== C.OWNER)) {
-        state.busy = false; pubBtn.disabled = false; pubBtn.textContent = 'Publish karo - turant live';
-        footNote.textContent = 'Photo apne aap compress hogi. Galat ho to baad me badal sakte ho.';
-        errBox.innerHTML = 'Sirf owner account se publish hota hai.<br>Abhi sign in: <b>' + esc(u ? (u.email || u.uid) : 'koi nahi') + '</b><br>Owner account: <b>bh4738255@gmail.com</b><br>Isi account se sign in karke phir publish karo.';
+        state.busy = false; pubBtn.disabled = false; pubBtn.textContent = 'Publish - go live';
+        footNote.textContent = 'Photos are compressed automatically. You can edit later.';
+        errBox.innerHTML = 'Only the owner account can publish.<br>Signed in as: <b>' + esc(u ? (u.email || u.uid) : 'nobody') + '</b><br>Owner account: <b>bh4738255@gmail.com</b><br>Sign in with that account and publish again.';
         errBox.scrollIntoView({ block: 'center' });
         return;
       }
@@ -274,8 +274,8 @@
       function finish(saved) {
         state.busy = false;
         pubBtn.disabled = false;
-        pubBtn.textContent = 'Publish karo - turant live';
-        footNote.textContent = 'Photo apne aap compress hogi. Galat ho to baad me badal sakte ho.';
+        pubBtn.textContent = 'Publish - go live';
+        footNote.textContent = 'Photos are compressed automatically. You can edit later.';
         showDone(saved || product, !!ctx.preview);
       }
       if (ctx.preview || !ctx.db) { finish(product); return; }
@@ -283,7 +283,7 @@
       var chain = Promise.resolve();
       uploads.forEach(function (u, i) {
         chain = chain.then(function () {
-          footNote.textContent = 'Photo ' + (i + 1) + '/' + uploads.length + ' upload ho rahi hai...';
+          footNote.textContent = 'Uploading photo ' + (i + 1) + '/' + uploads.length + '...';
           return ctx.db.collection('catalogPhotos').doc(u.id).set({
             data: u.data, productId: product.n, owner: C.OWNER,
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -291,19 +291,19 @@
         });
       });
       chain.then(function () {
-        footNote.textContent = 'Maal save ho raha hai...';
+        footNote.textContent = 'Saving product...';
         return C.save(ctx.db, ctx.auth, product, [], 0);
       }).then(finish).catch(function (e) {
         written.forEach(function (id) { try { ctx.db.collection('catalogPhotos').doc(id).delete(); } catch (x) {} });
         state.busy = false;
         pubBtn.disabled = false;
-        pubBtn.textContent = 'Publish karo - turant live';
-        footNote.textContent = 'Photo apne aap compress hogi. Galat ho to baad me badal sakte ho.';
+        pubBtn.textContent = 'Publish - go live';
+        footNote.textContent = 'Photos are compressed automatically. You can edit later.';
         var m = (e && e.message) || '';
         errBox.innerHTML = /permission|insufficient/i.test(m)
-          ? 'Publish nahi hua (permission denied).<br>Sign in: <b>' + esc((ctx.auth.currentUser && (ctx.auth.currentUser.email || ctx.auth.currentUser.uid)) || 'koi nahi') + '</b><br>Owner: <b>bh4738255@gmail.com</b><br>Rules ka jawab: ' + esc(m)
-          : /owner/i.test(m) ? 'Sirf owner account se publish ho sakta hai.'
-          : 'Publish nahi hua: ' + esc(m || 'internet check karke phir try karo.');
+          ? 'Publish failed (permission denied).<br>Signed in as: <b>' + esc((ctx.auth.currentUser && (ctx.auth.currentUser.email || ctx.auth.currentUser.uid)) || 'nobody') + '</b><br>Owner: <b>bh4738255@gmail.com</b><br>Rules said: ' + esc(m)
+          : /owner/i.test(m) ? 'Only the owner account can publish.'
+          : 'Publish failed: ' + esc(m || 'check the connection and try again.');
         errBox.scrollIntoView({ block: 'center' });
       });
     }
@@ -316,8 +316,8 @@
       q('.ac-foot').hidden = false;
       var pubBtn = q('.ac-pub');
       pubBtn.disabled = false;
-      pubBtn.textContent = 'Publish karo - turant live';
-      q('.ac-foot small').textContent = 'Photo apne aap compress hogi. Galat ho to baad me badal sakte ho.';
+      pubBtn.textContent = 'Publish - go live';
+      q('.ac-foot small').textContent = 'Photos are compressed automatically. You can edit later.';
       q('.ac-body').scrollTop = 0;
       if (state.last) {
         state.cat = state.last.cat || state.cat;
