@@ -292,7 +292,10 @@
       });
       chain.then(function () {
         footNote.textContent = 'Saving product...';
-        return C.save(ctx.db, ctx.auth, product, [], 0);
+        return C.appendDocItem(ctx.db, product).catch(function (e) {
+          if (!/NO_DOC/.test((e && e.message) || '')) throw e;
+          return C.save(ctx.db, ctx.auth, product, [], 0);
+        });
       }).then(finish).catch(function (e) {
         written.forEach(function (id) { try { ctx.db.collection('catalogPhotos').doc(id).delete(); } catch (x) {} });
         state.busy = false;
