@@ -2619,7 +2619,7 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
     window.RBHCatalog.watch(db, catalogSeed, async function(all) {
       var gen = ++catalogGeneration;
       try {
-        var visible = await Promise.all(all.filter(function(p){return !p.hidden;}).map(function(p){return window.RBHCatalog.withTimeout(window.RBHCatalog.hydrate(db,p),3500).catch(function(){return window.RBHCatalog.item(p);});}));
+        var visible = await Promise.all(all.filter(function(p){return !p.hidden;}).map(function(p){return window.RBHCatalog.withTimeout(window.RBHCatalog.hydrate(db,p),8000).catch(function(){return window.RBHCatalog.item(p);});}));
         if(gen!==catalogGeneration)return;
         paintCatalog(all, visible);
       } catch(e) { console.warn('Live catalog unavailable; keeping last good catalog.'); }
