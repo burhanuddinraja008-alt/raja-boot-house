@@ -209,11 +209,14 @@
           '<h3>' + (preview ? 'Preview - kuch live nahi hua' : 'Live ho gaya!') + '</h3>' +
           '<p>' + (preview ? 'Asli publish me ye product turant app aur website me aa jayega.' : 'Customer ko abhi se dikh raha hai.') + '</p>' +
           '<p class="ac-link">' + esc(link) + '</p>' +
+          '<a class="ac-share" target="_blank" rel="noopener" href="https://wa.me/?text=' +
+            encodeURIComponent((product.name || 'Naya maal') + ' - ' + (product.offer || '') + ' at Raja Boot House ' + link) + '">WhatsApp par share karo</a>' +
           '<button type="button" class="ac-again">Aur maal add karo</button>' +
           '<button type="button" class="ac-close2">Band karo</button>' +
         '</section>';
       q('.ac-foot').hidden = true;
       q('.ac-body').scrollTop = 0;
+      state.last = { cat: product.cat, mrp: product.mrp || '', offer: product.offer || '' };
       if (ctx.refresh) ctx.refresh();
     }
 
@@ -276,7 +279,22 @@
         showDone(saved || product, !!ctx.preview);
       }
       if (ctx.preview || !ctx.db) { finish(product); return; }
-      C.save(ctx.db, ctx.auth, product, uploads, 0).then(finish).catch(function (e) {
+      var written = [];
+      var chain = Promise.resolve();
+      uploads.forEach(function (u, i) {
+        chain = chain.then(function () {
+          footNote.textContent = 'Photo ' + (i + 1) + '/' + uploads.length + ' upload ho rahi hai...';
+          return ctx.db.collection('catalogPhotos').doc(u.id).set({
+            data: u.data, productId: product.n, owner: C.OWNER,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          }).then(function () { written.push(u.id); });
+        });
+      });
+      chain.then(function () {
+        footNote.textContent = 'Maal save ho raha hai...';
+        return C.save(ctx.db, ctx.auth, product, [], 0);
+      }).then(finish).catch(function (e) {
+        written.forEach(function (id) { try { ctx.db.collection('catalogPhotos').doc(id).delete(); } catch (x) {} });
         state.busy = false;
         pubBtn.disabled = false;
         pubBtn.textContent = 'Publish karo - turant live';
@@ -301,6 +319,14 @@
       pubBtn.textContent = 'Publish karo - turant live';
       q('.ac-foot small').textContent = 'Photo apne aap compress hogi. Galat ho to baad me badal sakte ho.';
       q('.ac-body').scrollTop = 0;
+      if (state.last) {
+        state.cat = state.last.cat || state.cat;
+        var catBtn = q('[data-cat="' + state.cat + '"]');
+        if (catBtn) qa('[data-cat]').forEach(function (c) { c.classList.toggle('on', c === catBtn); });
+        var mo = q('[data-f="mrp"]'), of = q('[data-f="offer"]');
+        if (mo && state.last.mrp) { mo.value = rupees(state.last.mrp) || ''; state.mrp = mo.value; }
+        if (of && state.last.offer) { of.value = rupees(state.last.offer) || ''; state.offer = of.value; }
+      }
       drawThumbs(); drawPreview();
     }
     function open() {
