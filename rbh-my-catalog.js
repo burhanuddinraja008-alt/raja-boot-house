@@ -35,7 +35,7 @@
     function q(sel) { return box.querySelector(sel); }
 
     function rows() {
-      var all = ((ctx.products && ctx.products()) || []).slice();
+      var all = (ctx.products ? ctx.products() : []).slice();
       if (state.onlyNew) all = all.filter(function (p) { return Number(p.n) > 120; });
       if (state.query) {
         var qq = state.query.toLowerCase();
@@ -86,31 +86,20 @@
       m.className = 'mc-msg' + (bad ? ' mc-bad' : '');
     }
 
-    function byN(n) {
-      return ((ctx.products && ctx.products()) || []).filter(function (x) { return Number(x.n) === Number(n); })[0];
-    }
-
-    /* One-document catalog first; the old collections stay as a fallback. */
     function patchOverride(n, patch) {
       if (!ctx.db || ctx.preview) return Promise.resolve();
-      return C.updateDocItem(ctx.db, byN(n), patch).catch(function (err) {
-        if (!/NO_DOC/.test((err && err.message) || '')) throw err;
-        return ctx.db.collection('overrides').doc(String(n)).set(patch, { merge: true });
-      });
+      return ctx.db.collection('overrides').doc(String(n)).set(patch, { merge: true });
     }
 
     function hideProduct(p, hidden) {
       if (!ctx.db || ctx.preview) return Promise.resolve();
-      return C.updateDocItem(ctx.db, p, { hidden: !!hidden }).catch(function (err) {
-        if (!/NO_DOC/.test((err && err.message) || '')) throw err;
-        var ref = ctx.db.collection('catalogProducts').doc(String(p.n));
-        return ref.get({ source: 'server' }).then(function (snap) {
-          if (!snap.exists) throw new Error('This product is not in Firestore.');
-          var data = snap.data();
-          var product = Object.assign({}, data, { hidden: !!hidden });
-          delete product.updatedAt; delete product.actor;
-          return C.save(ctx.db, ctx.auth, product, [], data.revision || 0);
-        });
+      var ref = ctx.db.collection('catalogProducts').doc(String(p.n));
+      return ref.get({ source: 'server' }).then(function (snap) {
+        if (!snap.exists) throw new Error('This product is not in Firestore.');
+        var data = snap.data();
+        var product = Object.assign({}, data, { hidden: !!hidden });
+        delete product.updatedAt; delete product.actor;
+        return C.save(ctx.db, ctx.auth, product, [], data.revision || 0);
       });
     }
 
@@ -119,7 +108,7 @@
       if (!b) return;
       var n = Number(b.getAttribute('data-n'));
       var act = b.getAttribute('data-act');
-      var p = ((ctx.products && ctx.products()) || []).filter(function (x) { return Number(x.n) === n; })[0];
+      var p = (ctx.products ? ctx.products() : []).filter(function (x) { return Number(x.n) === n; })[0];
       if (!p) return;
       if (act === 'price') { state.edit = (state.edit === n ? null : n); draw(); return; }
       if (act === 'cancel') { state.edit = null; draw(); return; }
