@@ -2445,6 +2445,33 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
     sSet.appendChild(saveB); sSet.appendChild(saveMsg);
     adminBody.appendChild(sSet);
 
+    /* Catalog storage: keep the whole catalog in one document (one read per visit). */
+    var sDoc = adminSec('🗂️ Catalog storage');
+    sDoc.appendChild(h('p', 'adm-load', 'Keeps the whole catalog in one document so every visit reads it once instead of reading 68 documents. Nothing is deleted - the old files stay as a backup and can be used again any time.'));
+    var buildB = h('button', 'btn pdp-cta', 'Build catalog doc'); buildB.type = 'button';
+    var docMsg = h('p', 'adm-load', 'Checking...');
+    sDoc.appendChild(buildB); sDoc.appendChild(docMsg);
+    function readDocState() {
+      if (!db) return;
+      db.collection('catalog').doc('live').get({ source: 'server' }).then(function (snap) {
+        if (snap.exists) { var d = snap.data() || {}; docMsg.textContent = 'Ready: ' + ((d.items || []).length) + ' products in one document. The site is reading it.'; }
+        else docMsg.textContent = 'Not built yet. The site is using the old files.';
+      }).catch(function () { docMsg.textContent = 'Could not check the catalog document.'; });
+    }
+    buildB.addEventListener('click', function () {
+      buildB.disabled = true; docMsg.textContent = 'Building... please wait.';
+      var list = (typeof catalogAll !== 'undefined' && catalogAll ? catalogAll : items).map(function (p) { return Object.assign({}, p); });
+      window.RBHCatalog.buildDoc(db, list).then(function (count) {
+        buildB.disabled = false;
+        docMsg.textContent = 'Done - ' + count + ' products. The site is now reading one document.';
+      }).catch(function (err) {
+        buildB.disabled = false;
+        docMsg.textContent = 'Failed: ' + ((err && err.message) || err);
+      });
+    });
+    readDocState();
+    adminBody.appendChild(sDoc);
+
     /* Dated shop closure: expires automatically after the last date in India. */
     var sHours = adminSec('Shop hours & closures');
     sHours.appendChild(h('p', 'adm-load', 'Usual hours: ' + HOURS.range + ' · India time. No weekly closure has been set.'));
@@ -2513,9 +2540,9 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
     }
     pSearch.addEventListener('input', function () { drawProds(pSearch.value.trim().toLowerCase()); });
     drawProds('');
-    if(window.RBHBulkEdit)window.RBHBulkEdit.mount(sProd,{products:function(){return items;},overrides:function(){return OVR;},db:db,auth:auth,owner:OWNER_UID,secureStock:function(){return !!(window.RBHClub&&window.RBHClub.backendReady());},refresh:function(){applyOverrides();renderHomeRows();drawProds(pSearch.value.trim().toLowerCase());}});
-    if(window.RBHMyCatalog)window.RBHMyCatalog.mount(sProd,{products:function(){return items;},overrides:function(){return OVR;},db:db,auth:auth,owner:OWNER_UID,preview:false,refresh:function(){applyOverrides();renderHomeRows();drawProds(pSearch.value.trim().toLowerCase());}});
-    if(window.RBHAddCatalog)window.RBHAddCatalog.mount(sProd,{products:function(){return items;},overrides:function(){return OVR;},db:db,auth:auth,owner:OWNER_UID,secureStock:function(){return !!(window.RBHClub&&window.RBHClub.backendReady());},refresh:function(){applyOverrides();renderHomeRows();drawProds(pSearch.value.trim().toLowerCase());}});
+    if(window.RBHBulkEdit)window.RBHBulkEdit.mount(sProd,{products:function(){return catalogAll;},overrides:function(){return OVR;},db:db,auth:auth,owner:OWNER_UID,secureStock:function(){return !!(window.RBHClub&&window.RBHClub.backendReady());},refresh:function(){applyOverrides();renderHomeRows();drawProds(pSearch.value.trim().toLowerCase());}});
+    if(window.RBHMyCatalog)window.RBHMyCatalog.mount(sProd,{products:function(){return catalogAll;},overrides:function(){return OVR;},db:db,auth:auth,owner:OWNER_UID,preview:false,refresh:function(){applyOverrides();renderHomeRows();drawProds(pSearch.value.trim().toLowerCase());}});
+    if(window.RBHAddCatalog)window.RBHAddCatalog.mount(sProd,{products:function(){return catalogAll;},overrides:function(){return OVR;},db:db,auth:auth,owner:OWNER_UID,secureStock:function(){return !!(window.RBHClub&&window.RBHClub.backendReady());},refresh:function(){applyOverrides();renderHomeRows();drawProds(pSearch.value.trim().toLowerCase());}});
     adminBody.appendChild(sProd);
 
     /* FAQ editor */
@@ -2592,9 +2619,11 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
   if (window.RBHCatalog && db) {
     var catalogSeed = window.RBH_CATALOG_SEED.map(function(seed){ var p=items.find(function(x){return x.n===seed.n;})||{};return Object.assign({},seed,p,{cat:seed.cat||p.cat,f:seed.f.slice(),c:seed.c,rank:seed.rank,hidden:false,revision:0}); });
     var catalogGeneration = 0;
+    var catalogAll = catalogSeed.slice();
     function paintCatalog(all, visible) {
       /* A complete static-seed paint is the first frame; Firestore only refines it later. */
       all.forEach(function(p){if(!OVR[p.n])OVR[p.n]={};});
+      catalogAll = all;
       var shown = curIt && !pdp.hidden && curIt.n;
       items.splice.apply(items,[0,items.length].concat(visible));
       Object.keys(byN).forEach(function(k){delete byN[k];});
@@ -2613,14 +2642,16 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
     }
     /* Paint every seed product synchronously, before waiting for Firestore listeners or photo hydration. */
     paintCatalog(catalogSeed, catalogSeed.filter(function(p){return !p.hidden;}).map(function(p){return window.RBHCatalog.item(p);}));
-    window.RBHCatalog.watch(db, catalogSeed, async function(all) {
+    var onCatalog = async function(all) {
       var gen = ++catalogGeneration;
       try {
         var visible = await Promise.all(all.filter(function(p){return !p.hidden;}).map(function(p){return window.RBHCatalog.hydrate(db,p);}));
         if(gen!==catalogGeneration)return;
         paintCatalog(all, visible);
       } catch(e) { console.warn('Live catalog unavailable; keeping last good catalog.'); }
-    }, function(){console.warn('Catalog connection unavailable; seeded catalog retained.');});
+    };
+    var legacyCatalog = function(){ window.RBHCatalog.watch(db, catalogSeed, onCatalog, function(){console.warn('Catalog connection unavailable; seeded catalog retained.');}); };
+    window.RBHCatalog.watchDoc(db, catalogSeed, onCatalog, function(){console.warn('Catalog doc listener unavailable.');}, legacyCatalog);
     /* New products need a working link even without generated static share pages. */
     var legacyShare=shareProduct;
     shareProduct=function(p,image){if(catalogSeed.some(function(s){return s.n===p.n;}))return legacyShare(p,image);var link=SITE+'#p'+p.n;var data={title:p.name,text:p.name+' - '+(p.offer||'Price on WhatsApp')+' at Raja Boot House',url:link};if(navigator.share)return navigator.share(data);window.open('https://wa.me/?text='+encodeURIComponent(data.text+' '+link),'_blank','noopener');return Promise.resolve();};
