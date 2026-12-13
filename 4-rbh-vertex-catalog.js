@@ -864,6 +864,7 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
     bagCount.textContent = n;
   }
   function addToBag(it, col, size, q) {
+    if (!it || it.oos) return; /* sold-out products never enter the bag */
     var b = getBag(), found = false;
     b.forEach(function (x) { if (x.n === it.n && x.col === col && x.size === size) { x.qty = Math.min(10, x.qty + q); found = true; } });
     if (!found) b.push({ n: it.n, col: col, size: size, qty: q });
