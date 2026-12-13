@@ -32,7 +32,7 @@
     var s = sizes.slice().sort(function (a, b) { return a - b; });
     if (s.length === 1) return 'Size ' + s[0];
     var contiguous = s.every(function (v, i) { return i === 0 || v === s[i - 1] + 1; });
-    return contiguous ? 'Size ' + s[0] + ' se ' + s[s.length - 1] : 'Size ' + s.join(', ');
+    return contiguous ? 'Size ' + s[0] + ' to ' + s[s.length - 1] : 'Size ' + s.join(', ');
   }
   function uuid() {
     try { if (root.crypto && root.crypto.randomUUID) return root.crypto.randomUUID(); } catch (e) {}
@@ -259,7 +259,7 @@
         colour: state.colour.trim(),
         offer: fmt(offer),
         mrp: mrp ? fmt(mrp) : '',
-        sizes: rangeText(state.sizes).replace(/^Size /, '').replace(' se ', '-'),
+        sizes: rangeText(state.sizes).replace(/^Size /, '').replace(' to ', '-'),
         szarr: state.sizes.slice().sort(function (a, b) { return a - b; }).map(String),
         tag: '',
         tag2: state.newcoll ? 'New Collection' : '',
