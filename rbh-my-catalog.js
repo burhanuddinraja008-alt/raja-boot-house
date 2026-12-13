@@ -35,7 +35,7 @@
     function q(sel) { return box.querySelector(sel); }
 
     function rows() {
-      var all = (ctx.products ? ctx.products() : []).slice();
+      var all = ((ctx.products && ctx.products()) || []).slice();
       if (state.onlyNew) all = all.filter(function (p) { return Number(p.n) > 120; });
       if (state.query) {
         var qq = state.query.toLowerCase();
@@ -87,7 +87,7 @@
     }
 
     function byN(n) {
-      return (ctx.products ? ctx.products() : []).filter(function (x) { return Number(x.n) === Number(n); })[0];
+      return ((ctx.products && ctx.products()) || []).filter(function (x) { return Number(x.n) === Number(n); })[0];
     }
 
     /* One-document catalog first; the old collections stay as a fallback. */
@@ -119,7 +119,7 @@
       if (!b) return;
       var n = Number(b.getAttribute('data-n'));
       var act = b.getAttribute('data-act');
-      var p = (ctx.products ? ctx.products() : []).filter(function (x) { return Number(x.n) === n; })[0];
+      var p = ((ctx.products && ctx.products()) || []).filter(function (x) { return Number(x.n) === n; })[0];
       if (!p) return;
       if (act === 'price') { state.edit = (state.edit === n ? null : n); draw(); return; }
       if (act === 'cancel') { state.edit = null; draw(); return; }
