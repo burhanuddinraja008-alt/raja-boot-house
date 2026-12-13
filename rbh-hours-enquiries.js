@@ -575,7 +575,7 @@
     if (!docs.length) {
       var p = document.createElement('p');
       p.className = 'revempty';
-      p.textContent = 'Abhi site par koi review nahi - pehla review aap likhein!';
+      p.textContent = 'No reviews yet - be the first to write one!';
       revList.appendChild(p);
       return;
     }
@@ -619,22 +619,22 @@
   } catch (e) { db = null; }
 
   if (revSubmit) revSubmit.addEventListener('click', function () {
-    if (revHp.value) { revMsg.textContent = 'Shukriya!'; return; }
+    if (revHp.value) { revMsg.textContent = 'Thank you!'; return; }
     var name = revName.value.trim(), text = revText.value.trim(), prod = revProd.value;
-    if (name.length < 2) { revMsg.textContent = 'Apna naam likhein.'; return; }
-    if (!rating) { revMsg.textContent = 'Stars chunein (1 se 5).'; return; }
-    if (text.length < 10) { revMsg.textContent = 'Review thoda lamba likhein (kam se kam 10 letters).'; return; }
+    if (name.length < 2) { revMsg.textContent = 'Enter your name.'; return; }
+    if (!rating) { revMsg.textContent = 'Choose stars (1 to 5).'; return; }
+    if (text.length < 10) { revMsg.textContent = 'Review is too short (at least 10 letters).'; return; }
     if (!db) { revMsg.textContent = 'Could not save the review right now - try again later.'; return; }
     var last = +(localStorage.getItem('rbh_rev_at') || 0);
-    if (Date.now() - last < 120000) { revMsg.textContent = 'Thoda rukiye - ek review abhi bheja hai.'; return; }
+    if (Date.now() - last < 120000) { revMsg.textContent = 'Please wait - a review was just submitted.'; return; }
     revSubmit.disabled = true;
-    revMsg.textContent = 'Bhej rahe hain...';
+    revMsg.textContent = 'Sending...';
     db.collection('reviews').add({
       name: name, text: text, rating: rating, product: prod,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     }).then(function () {
       localStorage.setItem('rbh_rev_at', Date.now());
-      revMsg.textContent = 'Shukriya! Aapka review site par dikh raha hai.';
+      revMsg.textContent = 'Thank you! Your review is now on the site.';
       revName.value = ''; revText.value = ''; revProd.value = ''; setRating(0);
       setTimeout(loadRevs, 1500);
     }).catch(function () {
@@ -908,7 +908,7 @@
     var s1 = document.createElement('div'); s1.className = 'adm-sec';
     s1.innerHTML = '<h3>Today\'s summary</h3><p class="adm-load">Loading...</p>';
     var s2 = document.createElement('div'); s2.className = 'adm-sec';
-    s2.innerHTML = '<h3>Customers (signed in)</h3><p class="adm-load">Load ho raha hai...</p>';
+    s2.innerHTML = '<h3>Customers (signed in)</h3><p class="adm-load">Loading...</p>';
     var s3 = document.createElement('div'); s3.className = 'adm-sec';
     s3.innerHTML = '<h3>Visitors - daily count</h3><p class="adm-load">Loading...</p>';
     adminBody.appendChild(s1); adminBody.appendChild(s2); adminBody.appendChild(s3);
@@ -1502,17 +1502,17 @@
       var it = m._item, msg = document.getElementById('revm-msg');
       var name = document.getElementById('revm-name').value.trim();
       var text = document.getElementById('revm-text').value.trim();
-      if (name.length < 2) { msg.textContent = 'Apna naam likhein.'; return; }
-      if (!m._rating) { msg.textContent = 'Stars chunein (1 se 5).'; return; }
-      if (text.length < 10) { msg.textContent = 'Review thoda lamba likhein (kam se kam 10 letters).'; return; }
+      if (name.length < 2) { msg.textContent = 'Enter your name.'; return; }
+      if (!m._rating) { msg.textContent = 'Choose stars (1 to 5).'; return; }
+      if (text.length < 10) { msg.textContent = 'Review is too short (at least 10 letters).'; return; }
       if (!db) { msg.textContent = 'No internet - try again later.'; return; }
-      msg.textContent = 'Bhej rahe hain...';
+      msg.textContent = 'Sending...';
       db.collection('reviews').add({
         itemN: it.n, product: it.name + ' (#' + it.n + ')', name: name, text: text,
         rating: m._rating, hidden: false, uid: curUser ? curUser.uid : null,
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       }).then(function () {
-        msg.textContent = 'Shukriya! Aapka review add ho gaya.';
+        msg.textContent = 'Thank you! Your review has been added.';
         delete revCache[it.n];
         document.getElementById('revm-text').value = '';
         setTimeout(function () { m.hidden = true; loadPdpReviews(it); }, 900);
@@ -1540,7 +1540,7 @@
       });
     sr.parentNode.insertBefore(sug, sr.nextSibling);
     noresEl = h('div', 'noresult'); noresEl.hidden = true;
-    noresEl.innerHTML = '<p>Product nahi mila? 💬</p>';
+    noresEl.innerHTML = '<p>Product not found? 💬</p>';
     var waB = h('a', 'btn btn-wa btn-talk', 'Ask RBH on WhatsApp'); waB.target = '_blank'; waB.rel = 'noopener';
     waB.href = WA(encodeURIComponent('Hi Raja Boot House! I searched your app but could not find what I want. Please help:'));
     noresEl.appendChild(waB);
@@ -1979,7 +1979,7 @@
       var blocked = (CFG.blockedPins || []).map(String);
       if (blocked.indexOf(v) !== -1) {
         out.className = 'pin-out no';
-        out.textContent = 'Dharni mein delivery? Arre bhai, shop pe aao na! 😎👟';
+        out.textContent = 'Delivery in Dharni? Just come to the shop! 😎👟';
         return;
       }
       if (!pins.length) {
