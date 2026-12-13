@@ -2619,6 +2619,9 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
     window.RBHCatalog.watch(db, catalogSeed, async function(all) {
       var gen = ++catalogGeneration;
       try {
+        /* First frame: every product at once, with the shop logo standing in for a photo that is still loading. */
+        var quick = all.filter(function(p){return !p.hidden;}).map(function(p){var v=window.RBHCatalog.item(p);if((v.f[0]||'').indexOf('rbhphoto:')===0){v.f=[window.RBHCatalog.BASE+'1-logo-new.webp'];v.c=v.f[0];}return v;});
+        if(gen===catalogGeneration) paintCatalog(all, quick);
         var visible = await Promise.all(all.filter(function(p){return !p.hidden;}).map(function(p){return window.RBHCatalog.hydrate(db,p).catch(function(){return window.RBHCatalog.item(p);});}));
         if(gen!==catalogGeneration)return;
         paintCatalog(all, visible);
