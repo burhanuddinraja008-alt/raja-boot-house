@@ -625,7 +625,7 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
     if (!docs.length) {
       var p = document.createElement('p');
       p.className = 'revempty';
-      p.textContent = 'Abhi site par koi review nahi - pehla review aap likhein!';
+      p.textContent = 'No reviews yet - be the first to write one!';
       revList.appendChild(p);
       return;
     }
@@ -673,20 +673,20 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
   if (revSubmit) revSubmit.addEventListener('click', function () {
     if (revHp.value) { revMsg.textContent = 'Shukriya!'; return; }
     var name = revName.value.trim(), text = revText.value.trim(), prod = revProd.value;
-    if (name.length < 2) { revMsg.textContent = 'Apna naam likhein.'; return; }
+    if (name.length < 2) { revMsg.textContent = 'Enter your name.'; return; }
     if (!rating) { revMsg.textContent = 'Stars chunein (1 to 5).'; return; }
-    if (text.length < 10) { revMsg.textContent = 'Review thoda lamba likhein (kam se kam 10 letters).'; return; }
+    if (text.length < 10) { revMsg.textContent = 'Review is too short (at least 10 letters).'; return; }
     if (!db) { revMsg.textContent = 'Could not save the review right now - try again later.'; return; }
     var last = +(localStorage.getItem('rbh_rev_at') || 0);
-    if (Date.now() - last < 120000) { revMsg.textContent = 'Thoda rukiye - ek review abhi bheja hai.'; return; }
+    if (Date.now() - last < 120000) { revMsg.textContent = 'Please wait - a review was just submitted.'; return; }
     revSubmit.disabled = true;
-    revMsg.textContent = 'Bhej rahe hain...';
+    revMsg.textContent = 'Sending...';
     db.collection('reviews').add({
       name: name, text: text, rating: rating, product: prod,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     }).then(function () {
       localStorage.setItem('rbh_rev_at', Date.now());
-      revMsg.textContent = 'Shukriya! Aapka review site par dikh raha hai.';
+      revMsg.textContent = 'Thank you! Your review is now on the site.';
       revName.value = ''; revText.value = ''; revProd.value = ''; setRating(0);
       setTimeout(loadRevs, 1500);
     }).catch(function () {
@@ -1670,11 +1670,11 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
       var it = m._item, msg = document.getElementById('revm-msg');
       var name = document.getElementById('revm-name').value.trim();
       var text = document.getElementById('revm-text').value.trim();
-      if (name.length < 2) { msg.textContent = 'Apna naam likhein.'; return; }
+      if (name.length < 2) { msg.textContent = 'Enter your name.'; return; }
       if (!m._rating) { msg.textContent = 'Stars chunein (1 to 5).'; return; }
-      if (text.length < 10) { msg.textContent = 'Review thoda lamba likhein (kam se kam 10 letters).'; return; }
+      if (text.length < 10) { msg.textContent = 'Review is too short (at least 10 letters).'; return; }
       if (!db) { msg.textContent = 'No internet - try again later.'; return; }
-      msg.textContent = 'Bhej rahe hain...';
+      msg.textContent = 'Sending...';
       db.collection('reviews').add({
         itemN: it.n, product: it.name + ' (#' + it.n + ')', name: name, text: text,
         rating: m._rating, hidden: false, uid: curUser ? curUser.uid : null,
