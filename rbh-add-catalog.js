@@ -34,6 +34,18 @@
     var contiguous = s.every(function (v, i) { return i === 0 || v === s[i - 1] + 1; });
     return contiguous ? 'Size ' + s[0] + ' se ' + s[s.length - 1] : 'Size ' + s.join(', ');
   }
+  function uuid() {
+    try { if (root.crypto && root.crypto.randomUUID) return root.crypto.randomUUID(); } catch (e) {}
+    var hex = '0123456789abcdef', out = '';
+    for (var i = 0; i < 36; i++) {
+      if (i === 8 || i === 13 || i === 18 || i === 23) { out += '-'; continue; }
+      if (i === 14) { out += '4'; continue; }
+      var r = Math.floor(Math.random() * 16);
+      if (i === 19) r = (r & 0x3) | 0x8;
+      out += hex[r];
+    }
+    return out;
+  }
   function nextId(list) {
     return list.reduce(function (m, p) { return Math.max(m, Number(p.n) || 0); }, 0) + 1;
   }
@@ -220,12 +232,19 @@
       pubBtn.textContent = 'Publish ho raha hai...';
       footNote.textContent = 'Internet band na karo. Photo upload ho rahi hain.';
 
+      var u = (ctx.auth && ctx.auth.currentUser) || null;
+      if (!ctx.preview && (!u || u.uid !== C.OWNER)) {
+        state.busy = false; pubBtn.disabled = false; pubBtn.textContent = 'Publish karo - turant live';
+        footNote.textContent = 'Photo apne aap compress hogi. Galat ho to baad me badal sakte ho.';
+        errBox.innerHTML = 'Sirf owner account se publish hota hai.<br>Abhi sign in: <b>' + esc(u ? (u.email || u.uid) : 'koi nahi') + '</b><br>Owner account: <b>bh4738255@gmail.com</b><br>Isi account se sign in karke phir publish karo.';
+        errBox.scrollIntoView({ block: 'center' });
+        return;
+      }
       var list = ctx.products ? ctx.products() : [];
       var n = nextId(list);
-      var stamp = Date.now().toString(36);
       var uploads = [], f = [];
-      state.photos.forEach(function (ph, i) {
-        var id = 'ap' + n + '-' + i + '-' + stamp;
+      state.photos.forEach(function (ph) {
+        var id = uuid();
         uploads.push({ id: id, data: ph.data });
         f.push('rbhphoto:' + id);
       });
@@ -263,10 +282,10 @@
         pubBtn.textContent = 'Publish karo - turant live';
         footNote.textContent = 'Photo apne aap compress hogi. Galat ho to baad me badal sakte ho.';
         var m = (e && e.message) || '';
-        errBox.textContent = /permission|insufficient/i.test(m)
-          ? 'Publish nahi hua: is account ko catalog likhne ki permission nahi hai. Owner account se sign in karo.'
+        errBox.innerHTML = /permission|insufficient/i.test(m)
+          ? 'Publish nahi hua (permission denied).<br>Sign in: <b>' + esc((ctx.auth.currentUser && (ctx.auth.currentUser.email || ctx.auth.currentUser.uid)) || 'koi nahi') + '</b><br>Owner: <b>bh4738255@gmail.com</b><br>Rules ka jawab: ' + esc(m)
           : /owner/i.test(m) ? 'Sirf owner account se publish ho sakta hai.'
-          : 'Publish nahi hua: ' + (m || 'internet check karke phir try karo.');
+          : 'Publish nahi hua: ' + esc(m || 'internet check karke phir try karo.');
         errBox.scrollIntoView({ block: 'center' });
       });
     }
