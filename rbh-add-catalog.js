@@ -243,7 +243,7 @@
         errBox.scrollIntoView({ block: 'center' });
         return;
       }
-      var list = ctx.products ? ctx.products() : [];
+      var list = (ctx.products && ctx.products()) || [];
       var n = nextId(list);
       var uploads = [], f = [];
       state.photos.forEach(function (ph) {
