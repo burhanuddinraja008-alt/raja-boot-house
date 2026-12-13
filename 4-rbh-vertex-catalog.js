@@ -2446,6 +2446,7 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
     adminBody.appendChild(sSet);
 
     /* Catalog storage: keep the whole catalog in one document (one read per visit). */
+    try {
     var sDoc = adminSec('🗂️ Catalog storage');
     sDoc.appendChild(h('p', 'adm-load', 'Keeps the whole catalog in one document so every visit reads it once instead of reading 68 documents. Nothing is deleted - the old files stay as a backup and can be used again any time.'));
     var buildB = h('button', 'btn pdp-cta', 'Build catalog doc'); buildB.type = 'button';
@@ -2471,6 +2472,7 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
     });
     readDocState();
     adminBody.appendChild(sDoc);
+    } catch (e) { console.warn('Catalog storage card skipped: ' + (e && e.message || e)); }
 
     /* Dated shop closure: expires automatically after the last date in India. */
     var sHours = adminSec('Shop hours & closures');
@@ -2540,9 +2542,9 @@ window.RBH_CATALOG_SEED=window.RBH_CATALOG_SEED.concat([{"n": 68, "brand": "Para
     }
     pSearch.addEventListener('input', function () { drawProds(pSearch.value.trim().toLowerCase()); });
     drawProds('');
-    if(window.RBHBulkEdit)window.RBHBulkEdit.mount(sProd,{products:function(){return catalogAll;},overrides:function(){return OVR;},db:db,auth:auth,owner:OWNER_UID,secureStock:function(){return !!(window.RBHClub&&window.RBHClub.backendReady());},refresh:function(){applyOverrides();renderHomeRows();drawProds(pSearch.value.trim().toLowerCase());}});
-    if(window.RBHMyCatalog)window.RBHMyCatalog.mount(sProd,{products:function(){return catalogAll;},overrides:function(){return OVR;},db:db,auth:auth,owner:OWNER_UID,preview:false,refresh:function(){applyOverrides();renderHomeRows();drawProds(pSearch.value.trim().toLowerCase());}});
-    if(window.RBHAddCatalog)window.RBHAddCatalog.mount(sProd,{products:function(){return catalogAll;},overrides:function(){return OVR;},db:db,auth:auth,owner:OWNER_UID,secureStock:function(){return !!(window.RBHClub&&window.RBHClub.backendReady());},refresh:function(){applyOverrides();renderHomeRows();drawProds(pSearch.value.trim().toLowerCase());}});
+    if(window.RBHBulkEdit)window.RBHBulkEdit.mount(sProd,{products:function(){return catalogAll||items;},overrides:function(){return OVR;},db:db,auth:auth,owner:OWNER_UID,secureStock:function(){return !!(window.RBHClub&&window.RBHClub.backendReady());},refresh:function(){applyOverrides();renderHomeRows();drawProds(pSearch.value.trim().toLowerCase());}});
+    if(window.RBHMyCatalog)window.RBHMyCatalog.mount(sProd,{products:function(){return catalogAll||items;},overrides:function(){return OVR;},db:db,auth:auth,owner:OWNER_UID,preview:false,refresh:function(){applyOverrides();renderHomeRows();drawProds(pSearch.value.trim().toLowerCase());}});
+    if(window.RBHAddCatalog)window.RBHAddCatalog.mount(sProd,{products:function(){return catalogAll||items;},overrides:function(){return OVR;},db:db,auth:auth,owner:OWNER_UID,secureStock:function(){return !!(window.RBHClub&&window.RBHClub.backendReady());},refresh:function(){applyOverrides();renderHomeRows();drawProds(pSearch.value.trim().toLowerCase());}});
     adminBody.appendChild(sProd);
 
     /* FAQ editor */
