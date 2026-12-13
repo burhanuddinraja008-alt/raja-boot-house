@@ -86,20 +86,31 @@
       m.className = 'mc-msg' + (bad ? ' mc-bad' : '');
     }
 
+    function byN(n) {
+      return (ctx.products ? ctx.products() : []).filter(function (x) { return Number(x.n) === Number(n); })[0];
+    }
+
+    /* One-document catalog first; the old collections stay as a fallback. */
     function patchOverride(n, patch) {
       if (!ctx.db || ctx.preview) return Promise.resolve();
-      return ctx.db.collection('overrides').doc(String(n)).set(patch, { merge: true });
+      return C.updateDocItem(ctx.db, byN(n), patch).catch(function (err) {
+        if (!/NO_DOC/.test((err && err.message) || '')) throw err;
+        return ctx.db.collection('overrides').doc(String(n)).set(patch, { merge: true });
+      });
     }
 
     function hideProduct(p, hidden) {
       if (!ctx.db || ctx.preview) return Promise.resolve();
-      var ref = ctx.db.collection('catalogProducts').doc(String(p.n));
-      return ref.get({ source: 'server' }).then(function (snap) {
-        if (!snap.exists) throw new Error('This product is not in Firestore.');
-        var data = snap.data();
-        var product = Object.assign({}, data, { hidden: !!hidden });
-        delete product.updatedAt; delete product.actor;
-        return C.save(ctx.db, ctx.auth, product, [], data.revision || 0);
+      return C.updateDocItem(ctx.db, p, { hidden: !!hidden }).catch(function (err) {
+        if (!/NO_DOC/.test((err && err.message) || '')) throw err;
+        var ref = ctx.db.collection('catalogProducts').doc(String(p.n));
+        return ref.get({ source: 'server' }).then(function (snap) {
+          if (!snap.exists) throw new Error('This product is not in Firestore.');
+          var data = snap.data();
+          var product = Object.assign({}, data, { hidden: !!hidden });
+          delete product.updatedAt; delete product.actor;
+          return C.save(ctx.db, ctx.auth, product, [], data.revision || 0);
+        });
       });
     }
 
