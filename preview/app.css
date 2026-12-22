@@ -27,7 +27,7 @@ h1,h2,h3,p{margin:0}
 .hdr.stuck{border-bottom-color:var(--line)}
 .hdr-in{display:flex;align-items:center;gap:12px;height:62px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand svg{width:34px;height:34px;flex:none}
+.brand .brand-logo{width:36px;height:36px;flex:none;border-radius:50%;object-fit:cover;background:var(--ink)}
 .brand-txt{display:flex;flex-direction:column;line-height:1.05;min-width:0}
 .brand-txt b{font-family:var(--font-d);font-weight:700;font-size:15.5px;letter-spacing:-.2px;white-space:nowrap}
 .brand-txt i{font-style:normal;font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted2);margin-top:3px;white-space:nowrap}
@@ -229,7 +229,7 @@ body{--pad-bottom:calc(var(--tab-h) + 12px)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .foot{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 8px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .foot .lock{display:flex;align-items:center;gap:9px}
-.foot .lock svg{width:26px;height:26px}
+.foot .lock img{width:30px;height:30px;border-radius:50%;object-fit:cover}
 .foot small{font-size:11px;color:var(--muted2);display:block}
 .foot .tag{margin-left:auto;font-size:10.5px;color:var(--muted2)}
 .previewbar{background:var(--ink);color:rgba(247,244,237,.8);font-size:11px;text-align:center;padding:6px 12px;letter-spacing:.2px}
