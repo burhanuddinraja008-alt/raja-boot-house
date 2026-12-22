@@ -1,6 +1,7 @@
 (function(){
 'use strict';
 var D=window.RBH_DATA, ITEMS=D.items.slice(), BASE=D.base, WA='919022150546';
+var STATIC=ITEMS.slice();
 var app=document.getElementById('app'), tabbar=document.getElementById('tabbar'), sheetRoot=document.getElementById('sheet-root');
 var saved=new Set(JSON.parse(localStorage.getItem('rbh3:saved')||'[]'));
 var state={sort:'new',cat:'all',q:''};
@@ -298,6 +299,14 @@ function rebuildCats(){
   Object.keys(counts).forEach(function(k){if(!seen[k])cats.push({k:k,l:k.charAt(0).toUpperCase()+k.slice(1),n:counts[k]});});
   D.cats=cats;
 }
+function mergeWithStatic(live,raw){
+  var map={},out=[];
+  STATIC.forEach(function(p){map[p.n]=p;});
+  live.forEach(function(p){map[p.n]=p;});
+  (raw||[]).forEach(function(p){if(p&&p.hidden)delete map[p.n];});
+  Object.keys(map).forEach(function(k){out.push(map[k]);});
+  return out;
+}
 function setItems(list){
   if(!list||list.length<10)return;
   ITEMS.length=0;
@@ -328,9 +337,9 @@ function startWatch(){
     var conn=C.connect();mark('connected');
     window.__rbhDb=conn.db;
     C.watch(conn.db,(window.RBH_CATALOG_SEED||[]),function(list){
-      var mapped=adaptLive(list);
-      try{document.documentElement.setAttribute('data-live',String(mapped.length));}catch(e){}
-      if(mapped.length>=10)setItems(mapped);
+      var merged=mergeWithStatic(adaptLive(list),list);
+      try{document.documentElement.setAttribute('data-live',String(merged.length));}catch(e){}
+      if(merged.length>=10)setItems(merged);
     },function(e){mark('watchErr:'+((e&&e.message)||'x'));});
   }catch(e){mark('err:'+((e&&e.message)||'x'));}
 }
