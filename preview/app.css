@@ -242,3 +242,11 @@ body{--pad-bottom:calc(var(--tab-h) + 12px)}
 .trust span{display:flex;align-items:center;gap:5px}
 .trust span:before{content:"";width:4px;height:4px;border-radius:50%;background:var(--lime2)}
 .hero-art img{transform:scale(1.1)}
+@media(min-width:760px){
+  #tabbar{left:50%;transform:translateX(-50%);bottom:14px;width:min(560px,calc(100% - 32px));height:62px;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px -18px rgba(12,14,17,.5);padding-bottom:0}
+  #tabbar a.on:after{display:none}
+  #tabbar a.on svg{color:#5C8A00}
+  #app{padding-bottom:110px}
+  .pdp-cta{bottom:0;background:rgba(247,244,237,.96)}
+  .pdp{padding-bottom:120px}
+}
