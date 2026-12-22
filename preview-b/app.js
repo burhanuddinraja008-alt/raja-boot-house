@@ -83,8 +83,12 @@ function viewSaved(){
     (list.length?'<div class="cards">'+list.map(cardMini).join('')+'</div>':'<div class="empty"><b>Nothing saved</b><p>Tap the heart on a product page.</p></div>')+'</div>';
 }
 function viewShop(){
+  var newest=ITEMS.slice().sort(byRank).slice(0,6);
   return header()+'<div class="page"><h1>Index</h1><div class="lbl">'+ITEMS.length+' pairs in stock</div><div class="rows">'+
-    D.cats.map(function(c){return '<a class="rowi" href="#/c/'+c.k+'"><b>'+esc(c.l)+'</b><small>'+c.n+'</small>'+ARROW+'</a>';}).join('')+'</div></div>';
+    D.cats.map(function(c){var pool=ITEMS.filter(function(p){return p.cat===c.k;}).sort(function(a,b){return b.cs-a.cs;});var first=pool[0];
+      return '<a class="rowi" href="#/c/'+c.k+'">'+(first?'<span class="th"><img loading="lazy" src="'+photo(first)+'" alt=""></span>':'')+'<b>'+esc(c.l)+'</b><small>'+c.n+'</small>'+ARROW+'</a>';}).join('')+'</div>'+
+    '<div class="lbl" style="margin-top:30px">Newest six</div><div class="cards">'+newest.map(cardMini).join('')+'</div>'+
+    '<p style="margin-top:26px;font-size:13px"><a href="#/c/all" style="border-bottom:1px solid var(--accent);padding-bottom:2px">See all '+ITEMS.length+' pairs</a></p></div>';
 }
 function viewStore(){
   return header()+'<div class="page"><h1>Visit</h1><div class="lbl">Dharni · Melghat</div><div class="rows">'+
