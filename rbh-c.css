@@ -159,3 +159,23 @@ h1,h2,h3,p{margin:0}
 .instbtn{margin-top:12px}
 .oldlink{display:block;margin-top:22px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);text-decoration:underline}
 .noscript{padding:40px 20px;font-family:system-ui,sans-serif;color:#fff}
+
+/* keep the last block clear of the fixed tabbar */
+#app{padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom) + 14px)}
+
+/* product page actions */
+.acts{display:grid;gap:9px;margin:14px 0 2px}
+.btn.ghost{display:block;text-align:center;background:transparent;color:var(--text);border:2px solid rgba(255,255,255,.35);box-shadow:none;margin-left:0;font-size:11.5px;padding:12px 14px}
+.btn.ghost:active{background:rgba(255,255,255,.08)}
+
+/* reviews */
+.revs{display:grid;gap:10px}
+.revavg{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--acid)}
+.revavg span{color:var(--muted);font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase}
+.rev{border:1.5px solid rgba(255,255,255,.16);border-radius:12px;padding:11px 12px}
+.revh{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.revh b{font-size:12.5px;text-transform:uppercase;letter-spacing:.4px}
+.revh span{color:var(--acid);font-size:12px;letter-spacing:1px}
+.rev p{margin:0;font-size:13px;line-height:1.45;color:#D6D6DA}
+.rev small{display:block;margin-top:6px;font-size:10.5px;color:var(--muted);letter-spacing:.6px}
+.revnone{font-size:12.5px;color:var(--muted);margin:0}

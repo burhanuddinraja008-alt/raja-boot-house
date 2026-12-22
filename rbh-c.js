@@ -151,6 +151,11 @@ function viewProduct(n){
       '<div class="note">'+(p.oos?'Out of stock right now. Ask and we will tell you when it is back.':'Price confirmed on WhatsApp before you pay')+'</div>'+
       (sizes?'<h3>Size</h3><div class="sizes" id="pdp-sizes">'+sizes+'</div>':'')+
       (hl?'<h3>Highlights</h3><ul class="hl">'+hl+'</ul>':'')+
+      '<div class="acts" data-n="'+p.n+'" data-name="'+esc(p.name)+'" data-brand="'+esc(p.brand||'')+'" data-colour="'+esc(p.colour||'')+'" data-price="'+esc((p.offer||price(p)).replace('\u20b9','Rs '))+'">'+
+        (p.oos?'':'<a class="btn ghost" data-hold href="#" target="_blank" rel="noopener">Hold this pair for me</a>')+
+        '<a class="btn ghost" data-talk href="#" target="_blank" rel="noopener">Talk to RBH</a>'+
+      '</div>'+
+      '<h3>Reviews</h3><div class="revs" id="revbox" data-n="'+p.n+'"></div>'+
       '<h3>Order kaise hota hai</h3><div class="steps">'+
         '<div class="step"><b>01</b><div>Pair choose karo, size bolo.</div></div>'+
         '<div class="step"><b>02</b><div>WhatsApp par message jayega, shop confirm karegi.</div></div>'+
@@ -364,7 +369,8 @@ function route(){
   app.innerHTML=header()+view;
   tabbar.innerHTML=tabbarHTML(active);
   if(parts[0]!=='p')window.scrollTo(0,0);
-  if(parts[0]==='p'){var st=document.getElementById('strip');if(st)st.addEventListener('scroll',function(){
+  if(parts[0]==='p'){if(window.RBHX)window.RBHX.init();
+    var st=document.getElementById('strip');if(st)st.addEventListener('scroll',function(){
     var i=Math.round(st.scrollLeft/st.clientWidth),dots=document.querySelectorAll('.pdp .dots i');
     dots.forEach(function(d,j){d.classList.toggle('on',j===i);});},{passive:true});}
   else startReel();
