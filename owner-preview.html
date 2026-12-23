@@ -173,6 +173,8 @@ function render(){
   else if(S.view==='customers')v.innerHTML=viewCustomers();
   else if(S.view==='visitors')v.innerHTML=viewVisitors();
   else if(S.view==='store')v.innerHTML=viewStore();
+  if(S.view==='add')bindAdd();
+  if(S.view==='edit')bindEdit();
 }
 function head(title){return '<h2 class="h">'+esc(title)+'<button class="back" data-go="home" type="button">\u2190 Wapas</button></h2>';}
 

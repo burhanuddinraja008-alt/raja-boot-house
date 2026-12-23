@@ -147,7 +147,11 @@ function viewList(title,sub,list){
 
 function viewProduct(n){
   var p=itemByN(n);
-  if(!p)return '<div class="empty"><b>Not found</b><p><a href="#/">Back home</a></p></div>';
+  if(!p){
+    var lv=document.documentElement.getAttribute('data-live')||'';
+    if(!/^[0-9]+$/.test(lv))return '<div class="empty"><b>Load ho raha hai…</b><p>Ek second.</p></div>';
+    return '<div class="empty"><b>Not found</b><p><a href="#/">Back home</a></p></div>';
+  }
   var imgs=p.f.map(function(_,i){return '<img src="'+photo(p,i)+'" alt="'+esc(p.name+' view '+(i+1))+'">';}).join('');
   var dots=p.f.length>1?'<div class="dots">'+p.f.map(function(_,i){return '<i class="'+(i===0?'on':'')+'"></i>';}).join('')+'</div>':'';
   var hl=(p.hl||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
