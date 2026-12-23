@@ -185,3 +185,8 @@ h1,h2,h3,p{margin:0}
 .ownerrow{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 14px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.04);font-size:12px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:var(--text)}
 .ownerrow small{display:block;margin-top:4px;font-size:10px;font-weight:600;letter-spacing:.3px;text-transform:none;color:var(--muted)}
 .ownerrow svg{width:15px;height:15px;margin-left:auto;color:var(--acid);flex:none}
+/* install pill in header */
+.pill.inst{display:inline-flex;align-items:center;gap:5px;border-color:var(--acid);color:var(--acid)}
+.pill.inst[hidden]{display:none}
+.pill.inst svg{width:13px;height:13px}
+@media(max-width:389px){.pill.inst span{display:none}.pill.inst{padding:7px 9px}}

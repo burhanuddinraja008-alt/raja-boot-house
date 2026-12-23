@@ -34,11 +34,16 @@ var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 var SEARCHI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
 var PHONE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.4a12 12 0 0 0 5.6 5.6l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg>';
 var LOGO=BASE+'1-icon-192.png';
+var DL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>';
+function installed(){try{return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;}catch(e){return false;}}
+function showInstallBtn(){var b=document.getElementById('install-top');if(b)b.hidden=(installed()||!window.__rbhInstall);}
 
 function header(){
   return '<div class="bar">'+
     '<a href="#/" style="display:flex;align-items:center;gap:9px"><img src="'+LOGO+'" alt="Raja Boot House logo" width="30" height="30"><span class="nm">Raja Boot House<i>Dharni · Melghat</i></span></a>'+
-    '<div class="sp"><a class="pill" href="tel:+919022150546" aria-label="Call">'+PHONE+'</a>'+
+    '<div class="sp">'+
+    '<button class="pill inst" id="install-top" type="button" aria-label="Install app"'+(installed()||!window.__rbhInstall?' hidden':'')+'>'+DL_SVG+'<span>Install</span></button>'+
+    '<a class="pill" href="tel:+919022150546" aria-label="Call">'+PHONE+'</a>'+
     '<a class="pill wa" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">'+WA_SVG+'Order</a></div>'+
   '</div>';
 }
@@ -411,14 +416,29 @@ window.__rbhErr=[];
 window.addEventListener('error',function(e){try{window.__rbhErr.push(String(e.message||e.type));}catch(_){}});
 window.addEventListener('unhandledrejection',function(e){try{window.__rbhErr.push('rej:'+String((e.reason&&e.reason.message)||e.reason));}catch(_){}});
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__rbhInstall=e;
-  var b=document.getElementById('install-app');if(b)b.style.display='block';});
+  var b=document.getElementById('install-app');if(b)b.style.display='block';showInstallBtn();});
+window.addEventListener('appinstalled',function(){window.__rbhInstall=null;showInstallBtn();
+  var b=document.getElementById('install-app');if(b)b.style.display='none';toast('App install ho gaya');});
 document.addEventListener('click',function(e){
-  if(e.target.closest('#install-app')&&window.__rbhInstall){window.__rbhInstall.prompt();window.__rbhInstall=null;return;}
+  var ip=e.target.closest('#install-app,#install-top');
+  if(ip&&window.__rbhInstall){var pi=window.__rbhInstall;window.__rbhInstall=null;showInstallBtn();
+    var ib=document.getElementById('install-app');if(ib)ib.style.display='none';
+    pi.prompt();return;}
   var old=e.target.closest('[data-old]');if(old){location.href='classic.html';}
 });
 window.addEventListener('hashchange',route);
 route();
 setTimeout(loadLive,1500);
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=136-c').catch(function(){});});}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){
+  var hadController=!!navigator.serviceWorker.controller, reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(hadController&&!reloaded){reloaded=true;location.reload();}
+  });
+  navigator.serviceWorker.register('sw.js?v=139-c').then(function(reg){
+    setTimeout(function(){try{reg.update();}catch(e){}},2500);
+    setInterval(function(){try{reg.update();}catch(e){}},30*60*1000);
+    document.addEventListener('visibilitychange',function(){if(!document.hidden){try{reg.update();}catch(e){}}});
+  }).catch(function(){});
+});}
 
 })();
