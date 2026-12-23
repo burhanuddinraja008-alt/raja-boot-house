@@ -175,7 +175,7 @@ function xmasHero(){
   '</section>';
 }
 function xmasStrip(){
-  return '<div class="xstrip"><b>Christmas Offer</b><i class="xsep"></i><span>6 pairs</span><i class="xsep"></i><span>₹150 se shuru</span><i class="xsep"></i><span>Limited stock</span></div>';
+  return '<div class="xstrip"><b>Christmas Offer</b><i class="xsep"></i><span>6 pairs</span><i class="xsep"></i><span>₹150 se shuru</span></div>';
 }
 function snowStart(){
   if(!xmasOn())return;
@@ -536,7 +536,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){
   navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(hadController&&!reloaded){reloaded=true;location.reload();}
   });
-  navigator.serviceWorker.register('sw.js?v=145-c').then(function(reg){
+  navigator.serviceWorker.register('sw.js?v=146-c').then(function(reg){
     setTimeout(function(){try{reg.update();}catch(e){}},2500);
     setInterval(function(){try{reg.update();}catch(e){}},30*60*1000);
     document.addEventListener('visibilitychange',function(){if(!document.hidden){try{reg.update();}catch(e){}}});
