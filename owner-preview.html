@@ -134,6 +134,7 @@ auth.onAuthStateChanged(function(u){
   if(!ok){$('gate').hidden=false;$('app').hidden=true;$('gatenote').textContent='Ye account owner nahi hai ('+(u.email||u.uid)+').';return;}
   $('gate').hidden=true;$('app').hidden=false;$('who').textContent=u.email||u.uid;
   if(!S.started){S.started=true;start();}
+  render();
 });
 function start(){
   db.collection('catalogProducts').onSnapshot(function(s){
@@ -149,6 +150,7 @@ function start(){
   db.collection('customers').limit(300).get().then(function(s){S.customers=s.docs.map(function(d){var o=d.data();o.id=d.id;return o;});if(S.view==='customers')render();}).catch(function(){});
   db.collection('visitors').limit(500).get().then(function(s){S.visitors=s.docs.map(function(d){return d.data();});if(S.view==='visitors')render();}).catch(function(){});
   db.collection('config').doc('app').get().then(function(d){S.config=d.exists?d.data():{};if(S.view==='store')render();}).catch(function(){});
+  render();
 }
 
 /* ---------- shell ---------- */
