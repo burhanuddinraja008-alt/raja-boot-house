@@ -167,11 +167,18 @@ function startXmasReel(){
 }
 function xmasHero(){
   return '<section class="xhero">'+
-    '<div class="xrow"><span class="xline"></span><span class="xeyebrow">Christmas Offer</span><span class="xline"></span></div>'+
-    '<h1 class="xh">Christmas <em>Offer</em></h1>'+
-    '<p class="xsub">6 pairs par special price. ₹150 se shuru. MRP par seedha offer, koi jhoota discount nahi.</p>'+
-    '<div class="xcta"><button class="btn" type="button" data-xscroll>Dekho offer</button><a class="xghost" href="#/c/all">Saara maal</a></div>'+
-    '<div class="xmeta">Limited stock · Tingray Road, Dharni</div>'+
+    '<div class="xin">'+
+      '<div class="xrow"><span class="xline"></span><span class="xeyebrow">Christmas Offer</span><span class="xline"></span></div>'+
+      '<h1 class="xh">Christmas <em>Offer</em></h1>'+
+      '<p class="xsub">6 pairs par special price. ₹150 se shuru. MRP par seedha offer, koi jhoota discount nahi.</p>'+
+      '<div class="xcta"><button class="btn" type="button" data-xscroll>Dekho offer</button><a class="xghost" href="#/c/all">Saara maal</a></div>'+
+      '<div class="xmeta">Limited stock · Tingray Road, Dharni</div>'+
+    '</div>'+
+    '<div class="xart" aria-hidden="true">'+
+      '<img src="'+BASE+'rbh-xmas-poster-116.jpg" alt="" loading="lazy">'+
+      '<img src="'+BASE+'rbh-xmas-poster-100.jpg" alt="" loading="lazy">'+
+      '<img src="'+BASE+'rbh-xmas-poster-101a.jpg" alt="" loading="lazy">'+
+    '</div>'+
   '</section>';
 }
 function xmasStrip(){
@@ -536,7 +543,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){
   navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(hadController&&!reloaded){reloaded=true;location.reload();}
   });
-  navigator.serviceWorker.register('sw.js?v=146-c').then(function(reg){
+  navigator.serviceWorker.register('sw.js?v=147-c').then(function(reg){
     setTimeout(function(){try{reg.update();}catch(e){}},2500);
     setInterval(function(){try{reg.update();}catch(e){}},30*60*1000);
     document.addEventListener('visibilitychange',function(){if(!document.hidden){try{reg.update();}catch(e){}}});
