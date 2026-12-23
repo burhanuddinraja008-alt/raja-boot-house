@@ -21,10 +21,10 @@
   .gate img{width:64px;height:64px;border-radius:50%;margin:0 auto 16px}
   .gate h1{font-family:var(--disp);font-size:24px;text-transform:uppercase;margin-bottom:8px}
   .gate p{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:20px}
-  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--acid);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:13px 16px;font-family:var(--disp);font-size:13px;letter-spacing:.5px;text-transform:uppercase;box-shadow:3px 3px 0 rgba(255,46,136,.9);cursor:pointer}
-  .btn[disabled]{opacity:.55;box-shadow:none}
-  .btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line);box-shadow:none}
-  .btn.dark{background:#15151a;color:var(--text);border:1.5px solid var(--line);box-shadow:none}
+  .obtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--acid);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:13px 16px;font-family:var(--disp);font-size:13px;letter-spacing:.5px;text-transform:uppercase;box-shadow:3px 3px 0 rgba(255,46,136,.9);cursor:pointer}
+  .obtn[disabled]{opacity:.55;box-shadow:none}
+  .obtn.oghost{background:transparent;color:var(--text);border:1.5px solid var(--line);box-shadow:none}
+  .obtn.odark{background:#15151a;color:var(--text);border:1.5px solid var(--line);box-shadow:none}
   .act{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#101014;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;color:var(--text);cursor:pointer}
   .act .ic{width:46px;height:46px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(231,255,61,.12);color:var(--acid)}
   .act .ic svg{width:24px;height:24px}
@@ -35,14 +35,14 @@
   .mini a{flex:1 1 calc(50% - 8px);text-align:center;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--text);background:#101014;border:1px solid var(--line);border-radius:12px;padding:12px 8px}
   h2.h{font-family:var(--disp);font-size:16px;text-transform:uppercase;letter-spacing:0;margin:4px 0 12px;display:flex;align-items:center;gap:10px}
   h2.h .back{margin-left:auto;font-family:var(--sans);font-size:10.5px;font-weight:800;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
-  .card{background:#101014;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;color:var(--text)}
+  .ocard{background:#101014;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;color:var(--text)}
   .row{display:flex;align-items:center;gap:10px}
   .grow{flex:1;min-width:0}
-  .nm{font-weight:700;font-size:13.5px;line-height:1.3;color:var(--text)}
-  .meta{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
-  .tag{font-size:9.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border-radius:999px;padding:4px 9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-  .tag.on{background:var(--acid);color:var(--ink);border-color:var(--acid)}
-  .tag.off{background:rgba(255,46,136,.16);color:var(--pink);border-color:rgba(255,46,136,.45)}
+  .onm{font-weight:700;font-size:13.5px;line-height:1.3;color:var(--text)}
+  .ometa{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
+  .otag{font-size:9.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border-radius:999px;padding:4px 9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .otag.on{background:var(--acid);color:var(--ink);border-color:var(--acid)}
+  .otag.off{background:rgba(255,46,136,.16);color:var(--pink);border-color:rgba(255,46,136,.45)}
   .fld{margin-top:12px}
   .fld label{display:block;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   .fld input,.fld select{width:100%;background:#08080A;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:12px 12px;font:inherit;font-size:15px}
@@ -53,9 +53,9 @@
   .fld.err .err{display:block}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .phots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
-  .ph{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#08080A;border:1px solid var(--line)}
-  .ph img{width:100%;height:100%;object-fit:cover}
-  .ph .x{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:rgba(8,8,10,.85);color:#fff;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.3)}
+  .oph{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#08080A;border:1px solid var(--line)}
+  .oph img{width:100%;height:100%;object-fit:cover}
+  .oph .x{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:rgba(8,8,10,.85);color:#fff;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.3)}
   .addph{aspect-ratio:1;border:2px dashed rgba(231,255,61,.45);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--acid);font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;background:rgba(231,255,61,.05);cursor:pointer;text-align:center;padding:6px}
   .addph svg{width:22px;height:22px}
   .addph.busy{opacity:.6}
@@ -72,10 +72,10 @@
   .toggle.on:after{left:23px;background:#08080A}
   .search{width:100%;background:#08080A;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:12px 13px;font:inherit;font-size:15px;margin-bottom:12px}
   .savebar{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,#08080A 70%,rgba(8,8,10,0))}
-  .empty{text-align:center;color:var(--muted);font-size:13px;padding:36px 12px;line-height:1.6}
+  .oempty{text-align:center;color:var(--muted);font-size:13px;padding:36px 12px;line-height:1.6}
   .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);background:var(--acid);color:var(--ink);font-weight:800;font-size:12.5px;padding:11px 16px;border-radius:999px;opacity:0;transition:.2s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
   .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-  .note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:10px}
+  .onote{font-size:11px;color:var(--muted);line-height:1.6;margin-top:10px}
   .warn{border:1px solid rgba(255,176,32,.35);background:rgba(255,176,32,.08);color:#FFD79A;font-size:11.5px;line-height:1.6;border-radius:12px;padding:10px 12px;margin-bottom:12px}
 </style>
 </head>
@@ -85,8 +85,8 @@
   <img src="1-icon-192.png" alt="">
   <h1>Owner</h1>
   <p>Sirf dukaan ke maalik ke liye. Spare Gmail (bh4738255) se sign in karo.</p>
-  <button class="btn" id="signin" type="button">Sign in with Google</button>
-  <p class="note" id="gatenote">Customer login yahan nahi hai.</p>
+  <button class="obtn" id="signin" type="button">Sign in with Google</button>
+  <p class="onote" id="gatenote">Customer login yahan nahi hai.</p>
 </div>
 
 <div id="app" hidden>
@@ -190,7 +190,7 @@ function viewHome(){
     '<a href="#" data-go="visitors">Visitors · '+S.visitors.length+'</a>'+
     '<a href="#" data-go="store">Dukaan settings</a>'+
   '</div>'+
-  '<p class="note">Site: burhanuddinraja008-alt.github.io/raja-boot-house</p>';
+  '<p class="onote">Site: burhanuddinraja008-alt.github.io/raja-boot-house</p>';
 }
 
 /* ---------- add ---------- */
@@ -198,21 +198,21 @@ function viewAdd(){
   if(!S.form)S.form={name:'',price:'',mrp:'',colour:'',brand:'',cat:'grid-shoes',tag:"Men's",hidden:false,oos:false,sizes:['6','7','8','9','10']};
   var f=S.form, n=nextN();
   var h=head('Naya maal');
-  h+='<div class="card">';
+  h+='<div class="ocard">';
   h+='<label style="display:block;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Photos <span style="color:var(--text)">('+S.photos.length+'/6)</span></label>';
   h+='<div class="phots">';
   S.photos.forEach(function(p,i){
-    h+='<div class="ph"><img src="'+p.data+'" alt=""><button class="x" data-delph="'+i+'" type="button" aria-label="Hatao">\u00d7</button></div>';
+    h+='<div class="oph"><img src="'+p.data+'" alt=""><button class="x" data-delph="'+i+'" type="button" aria-label="Hatao">\u00d7</button></div>';
   });
   if(S.photos.length<6)h+='<button class="addph'+(S.busy?' busy':'')+'" id="addph" type="button">'+IC.cam+'<span>'+(S.busy?'Ruk jao…':'Photo lagao')+'</span></button>';
   h+='</div>';
   h+='<input type="file" id="filecam" accept="image/*" capture="environment" hidden>';
   h+='<input type="file" id="filegal" accept="image/*" multiple hidden>';
-  if(S.photos.length<6)h+='<div class="two" style="margin-top:10px"><button class="btn dark" id="pickcam" type="button">Camera</button><button class="btn dark" id="pickgal" type="button">Gallery</button></div>';
-  h+='<div class="note">Photo phone se hi lo — app khud chhota kar deta hai (max 6).</div>';
+  if(S.photos.length<6)h+='<div class="two" style="margin-top:10px"><button class="obtn dark" id="pickcam" type="button">Camera</button><button class="obtn dark" id="pickgal" type="button">Gallery</button></div>';
+  h+='<div class="onote">Photo phone se hi lo — app khud chhota kar deta hai (max 6).</div>';
   h+='</div>';
 
-  h+='<div class="card">';
+  h+='<div class="ocard">';
   h+='<div class="fld'+(S.err.name?' err':'')+'"><label>Naam *</label><input id="f-name" value="'+esc(f.name)+'" placeholder="Paragon Sandal"><div class="err">Naam likho</div></div>';
   h+='<div class="two"><div class="fld'+(S.err.price?' err':'')+'"><label>Price \u20b9 *</label><input id="f-price" inputmode="numeric" value="'+esc(f.price)+'" placeholder="350"><div class="err">Price daalo</div></div>'+
      '<div class="fld"><label>MRP \u20b9</label><input id="f-mrp" inputmode="numeric" value="'+esc(f.mrp)+'" placeholder="699"></div></div>';
@@ -220,11 +220,11 @@ function viewAdd(){
      '<div class="fld"><label>Brand</label><input id="f-brand" value="'+esc(f.brand)+'" placeholder="Paragon"></div></div>';
   h+='<div class="fld"><label>Category</label><select id="f-cat">'+CATS.map(function(c){return '<option value="'+c.k+'"'+(f.cat===c.k?' selected':'')+'>'+esc(c.l)+'</option>';}).join('')+'</select></div>';
   h+='<div class="fld"><label>Size</label><div class="chips">'+['6','7','8','9','10'].map(function(s){return '<button class="chip'+(f.sizes.indexOf(s)>=0?' on':'')+'" data-size="'+s+'" type="button">'+s+'</button>';}).join('')+'</div></div>';
-  h+='<div class="fld"><label>Kiske liye</label><div class="chips">'+["Men's","Women's","Kids"].map(function(t){return '<button class="chip'+(f.tag===t?' on':'')+'" data-tag="'+esc(t)+'" type="button">'+esc(t)+'</button>';}).join('')+'</div></div>';
+  h+='<div class="fld"><label>Kiske liye</label><div class="chips">'+["Men's","Women's","Kids"].map(function(t){return '<button class="chip'+(f.otag===t?' on':'')+'" data-tag="'+esc(t)+'" type="button">'+esc(t)+'</button>';}).join('')+'</div></div>';
   h+='<div class="sw"><div class="grow"><b>Site par dikhaye</b><small>Off rakho to customer ko nahi dikhega</small></div><button class="toggle'+(f.hidden?'':' on')+'" id="t-hide" type="button" aria-label="Site par dikhaye"></button></div>';
   h+='<div class="sw"><div class="grow"><b>Stock khatam</b><small>Sold out dikhega</small></div><button class="toggle'+(f.oos?' on':'')+'" id="t-oos" type="button" aria-label="Stock khatam"></button></div>';
   h+='</div>';
-  h+='<div class="savebar"><button class="btn" id="save-new" type="button">Save karo · #'+n+'</button></div>';
+  h+='<div class="savebar"><button class="obtn" id="save-new" type="button">Save karo · #'+n+'</button></div>';
   return h;
 }
 function bindAdd(){
@@ -296,7 +296,7 @@ function saveNew(){
   chain=chain.then(function(){if(btn)btn.textContent='Product save ho raha hai…';});
   chain.then(function(){
     var doc={n:n,name:name,cat:f.cat,colour:(f.colour||'').trim(),brand:(f.brand||'').trim(),
-      tag:f.tag||"Men's",sizes:f.sizes.join(', '),szarr:f.sizes.slice(),
+      tag:f.otag||"Men's",sizes:f.sizes.join(', '),szarr:f.sizes.slice(),
       offer:rupee(price),mrp:rupee(mrp),oos:!!f.oos,hidden:!!f.hidden,
       rank:50+n,c:fpaths[0],f:fpaths};
     return RBHCatalog.save(db,auth,doc,[],0);
@@ -315,19 +315,19 @@ function viewEdit(){
   var list=S.products.filter(function(p){return !q||(p.name||'').toLowerCase().indexOf(q)>=0||String(p.n)===q;});
   var h=head('Maal badlo');
   h+='<input class="search" id="q" placeholder="Naam ya number" value="'+esc(S.q)+'">';
-  if(!S.products.length)h+='<div class="empty">Maal load ho raha hai…</div>';
-  else if(!list.length)h+='<div class="empty">Is naam se kuch nahi mila.</div>';
+  if(!S.products.length)h+='<div class="oempty">Maal load ho raha hai…</div>';
+  else if(!list.length)h+='<div class="oempty">Is naam se kuch nahi mila.</div>';
   h+=list.map(function(p){
-    return '<div class="card" data-p="'+esc(p.n)+'">'+
-      '<div class="row"><div class="grow"><div class="nm">#'+esc(p.n)+' · '+esc(p.name)+'</div>'+
-      '<div class="meta">'+esc(catLabel(p.cat))+' · '+esc(p.colour||'')+'</div></div>'+
+    return '<div class="ocard" data-p="'+esc(p.n)+'">'+
+      '<div class="row"><div class="grow"><div class="onm">#'+esc(p.n)+' · '+esc(p.name)+'</div>'+
+      '<div class="ometa">'+esc(catLabel(p.cat))+' · '+esc(p.colour||'')+'</div></div>'+
       '<span class="tag'+(p.hidden?' off':' on')+'">'+(p.hidden?'Chhupa':'Live')+'</span></div>'+
       '<div class="two" style="margin-top:10px">'+
       '<div class="fld" style="margin-top:0"><label>Price</label><input data-f="offer" inputmode="numeric" value="'+esc(digits(p.offer))+'"></div>'+
       '<div class="fld" style="margin-top:0"><label>MRP</label><input data-f="mrp" inputmode="numeric" value="'+esc(digits(p.mrp))+'"></div></div>'+
       '<div class="sw"><div class="grow"><b>Stock khatam</b></div><button class="toggle'+(p.oos?' on':'')+'" data-t="oos" type="button"></button></div>'+
       '<div class="sw"><div class="grow"><b>Site par dikhe</b></div><button class="toggle'+(p.hidden?'':' on')+'" data-t="hidden" type="button"></button></div>'+
-      '<button class="btn" data-save type="button" style="margin-top:12px">Save</button>'+
+      '<button class="obtn" data-save type="button" style="margin-top:12px">Save</button>'+
     '</div>';
   }).join('');
   return h;
@@ -344,7 +344,7 @@ $('view').addEventListener('click',function(e){
   var sz=e.target.closest('[data-size]');
   if(sz){var s=sz.getAttribute('data-size');var i=S.form.sizes.indexOf(s);if(i>=0)S.form.sizes.splice(i,1);else S.form.sizes.push(s);render();bindAdd();return;}
   var tg=e.target.closest('[data-tag]');
-  if(tg){S.form.tag=tg.getAttribute('data-tag');render();bindAdd();return;}
+  if(tg){S.form.otag=tg.getAttribute('data-tag');render();bindAdd();return;}
   var tg2=e.target.closest('[data-t]');
   if(tg2){tg2.classList.toggle('on');return;}
   var sv=e.target.closest('[data-save]');
@@ -371,47 +371,47 @@ function saveRow(btn){
 function viewOrders(){
   var h=head('Orders');
   if(S.ordersErr)h+='<div class="warn">Orders load nahi hue: '+esc(S.ordersErr)+'</div>';
-  if(!S.orders.length)h+='<div class="empty">Abhi koi order nahi.</div>';
+  if(!S.orders.length)h+='<div class="oempty">Abhi koi order nahi.</div>';
   h+=S.orders.map(function(o){
     var items=(o.items||[]).map(function(i){return (i.name||i.product||'')+(i.qty?' \u00d7'+i.qty:'');}).join(', ');
-    return '<div class="card"><div class="row"><div class="grow"><div class="nm">'+esc(o.name||o.customerName||'Customer')+'</div>'+
-      '<div class="meta">'+esc(o.phone||'')+' · '+when(o.createdAt)+'</div></div>'+
+    return '<div class="ocard"><div class="row"><div class="grow"><div class="onm">'+esc(o.name||o.customerName||'Customer')+'</div>'+
+      '<div class="ometa">'+esc(o.phone||'')+' · '+when(o.createdAt)+'</div></div>'+
       '<span class="tag'+(String(o.status||'').toLowerCase()==='delivered'?' on':'')+'">'+esc(o.status||'new')+'</span></div>'+
-      (items?'<div class="meta" style="margin-top:8px;color:var(--text)">'+esc(items)+'</div>':'')+
-      (o.total?'<div class="meta">Total \u20b9'+esc(digits(o.total))+'</div>':'')+
-      (o.address?'<div class="meta">'+esc(o.address)+'</div>':'')+'</div>';
+      (items?'<div class="ometa" style="margin-top:8px;color:var(--text)">'+esc(items)+'</div>':'')+
+      (o.total?'<div class="ometa">Total \u20b9'+esc(digits(o.total))+'</div>':'')+
+      (o.address?'<div class="ometa">'+esc(o.address)+'</div>':'')+'</div>';
   }).join('');
   return h;
 }
 function viewReviews(){
   var h=head('Reviews');
-  if(!S.reviews.length)h+='<div class="empty">Abhi koi review nahi.</div>';
+  if(!S.reviews.length)h+='<div class="oempty">Abhi koi review nahi.</div>';
   h+=S.reviews.map(function(r){
-    return '<div class="card"><div class="row"><div class="grow"><div class="nm">'+esc(r.name||'Customer')+'</div>'+
-      '<div class="meta">'+esc(r.product||('#'+r.itemN))+' · '+'\u2605'.repeat(Number(r.rating)||0)+(r.hidden?' · chhupa':'')+'</div></div></div>'+
-      '<div class="meta" style="color:var(--text);margin-top:6px">'+esc(r.text||'')+'</div></div>';
+    return '<div class="ocard"><div class="row"><div class="grow"><div class="onm">'+esc(r.name||'Customer')+'</div>'+
+      '<div class="ometa">'+esc(r.product||('#'+r.itemN))+' · '+'\u2605'.repeat(Number(r.rating)||0)+(r.hidden?' · chhupa':'')+'</div></div></div>'+
+      '<div class="ometa" style="color:var(--text);margin-top:6px">'+esc(r.text||'')+'</div></div>';
   }).join('');
   return h;
 }
 function viewCustomers(){
   var h=head('Customers · '+S.customers.length);
-  if(!S.customers.length)h+='<div class="empty">Abhi koi customer account nahi.</div>';
-  h+=S.customers.map(function(c){return '<div class="card"><div class="nm">'+esc(c.name||c.displayName||'Customer')+'</div><div class="meta">'+esc(c.email||'')+(c.phone?' · '+esc(c.phone):'')+'</div></div>';}).join('');
+  if(!S.customers.length)h+='<div class="oempty">Abhi koi customer account nahi.</div>';
+  h+=S.customers.map(function(c){return '<div class="ocard"><div class="onm">'+esc(c.name||c.displayName||'Customer')+'</div><div class="ometa">'+esc(c.email||'')+(c.phone?' · '+esc(c.phone):'')+'</div></div>';}).join('');
   return h;
 }
 function viewVisitors(){
   var today=new Date();today.setHours(0,0,0,0);var t=0;
   S.visitors.forEach(function(v){var d=v.lastSeen&&v.lastSeen.toDate?v.lastSeen.toDate():(v.ts&&v.ts.toDate?v.ts.toDate():null);if(d&&d>=today)t++;});
-  return head('Visitors')+'<div class="card"><div class="nm">'+S.visitors.length+' log</div><div class="meta">Aaj: '+t+'</div></div>';
+  return head('Visitors')+'<div class="ocard"><div class="onm">'+S.visitors.length+' log</div><div class="ometa">Aaj: '+t+'</div></div>';
 }
 function viewStore(){
   var c=S.config||{};
   return head('Dukaan')+
-  '<div class="card"><div class="fld" style="margin-top:0"><label>Banner text</label><input id="s-banner" value="'+esc(c.banner||'')+'"></div>'+
+  '<div class="ocard"><div class="fld" style="margin-top:0"><label>Banner text</label><input id="s-banner" value="'+esc(c.banner||'')+'"></div>'+
   '<div class="two"><div class="fld"><label>Low stock</label><input id="s-low" inputmode="numeric" value="'+esc(c.lowStock||'')+'"></div>'+
   '<div class="fld"><label>New count</label><input id="s-new" inputmode="numeric" value="'+esc(c.newCount||'')+'"></div></div>'+
-  '<button class="btn" id="s-save" type="button" style="margin-top:12px">Save</button></div>'+
-  '<div class="card"><div class="nm">Shop hours</div><div class="meta">Daily 9:00 AM – 8:00 PM (India)</div></div>';
+  '<button class="obtn" id="s-save" type="button" style="margin-top:12px">Save</button></div>'+
+  '<div class="ocard"><div class="onm">Shop hours</div><div class="ometa">Daily 9:00 AM – 8:00 PM (India)</div></div>';
 }
 $('view').addEventListener('click',function(e){
   if(!e.target.closest('#s-save'))return;
