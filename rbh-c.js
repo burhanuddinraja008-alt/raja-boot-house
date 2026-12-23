@@ -49,7 +49,7 @@ function header(){
 }
 
 var NEWSET=new Set(ITEMS.slice().sort(byRank).slice(0,12).map(function(p){return p.n;}));
-var BADGE={'New Collection':'New','New Arrival':'New','Followers Offer':'Offer','Vertex Offer':'Offer','Limited Sale':'Sale','Limited Stock':'Few left','Kisaan Favourite':'Farmer pick','Christmas Offer':'Christmas'};
+var BADGE={'New Collection':'New','New Arrival':'New','Followers Offer':'Offer','Vertex Offer':'Offer','Limited Sale':'Sale','Limited Stock':'Few left','Farmer favourite':'Farmer pick','Christmas Offer':'Christmas'};
 function badge(p){
   if(p.oos)return '<span class="tag pink">Sold out</span>';
   var b=p.tag2&&BADGE[p.tag2];
@@ -66,7 +66,7 @@ function card(p){
 
 function reelHTML(){
   var newest=ITEMS.slice().sort(byRank).slice(0,10);
-  var h='<div class="reelhead"><span class="dot"></span><b>Reel · Naya maal</b><a href="#/new">See all '+ARROW+'</a></div>';
+  var h='<div class="reelhead"><span class="dot"></span><b>Reel · New arrivals</b><a href="#/new">See all '+ARROW+'</a></div>';
   h+='<div class="prog">'+newest.map(function(_,i){return '<i class="'+(i===0?'on':'')+'"></i>';}).join('')+'</div>';
   h+='<div class="reelwrap"><div class="reel" id="reel">'+newest.map(function(p,i){
     var file=String(p.f[0]||'').split('/').pop();
@@ -112,7 +112,7 @@ function startReel(){
 function stopReel(){if(reelTimer){clearInterval(reelTimer);reelTimer=null;}stopXmasReel();}
 
 function marquee(){
-  var t=(xmasOn()?'<span>★</span> CHRISTMAS OFFER ':'')+'<span>★</span> ₹150 SE SHURU <span>★</span> NAYA MAAL AAYA <span>★</span> WHATSAPP PAR ORDER <span>★</span> DHARNI, MELGHAT <span>★</span> '+ITEMS.length+' PAIRS IN STOCK <span>★</span> ';
+  var t=(xmasOn()?'<span>★</span> CHRISTMAS OFFER ':'')+'<span>★</span> FROM ₹150 <span>★</span> NEW ARRIVALS <span>★</span> ORDER ON WHATSAPP <span>★</span> DHARNI, MELGHAT <span>★</span> '+ITEMS.length+' PAIRS IN STOCK <span>★</span> ';
   return '<div class="marq"><div class="track">'+t+t+'</div></div>';
 }
 /* ---------- Christmas (Dec 2026) ---------- */
@@ -170,8 +170,8 @@ function xmasHero(){
     '<div class="xin">'+
       '<div class="xrow"><span class="xline"></span><span class="xeyebrow">Christmas Offer</span><span class="xline"></span></div>'+
       '<h1 class="xh">Christmas <em>Offer</em></h1>'+
-      '<p class="xsub">6 pairs par special price. ₹150 se shuru. MRP par seedha offer, koi jhoota discount nahi.</p>'+
-      '<div class="xcta"><button class="btn" type="button" data-xscroll>Dekho offer</button><a class="xghost" href="#/c/all">Saara maal</a></div>'+
+      '<p class="xsub">Special prices on 6 pairs, from ₹150. Straight off MRP, no fake discounts.</p>'+
+      '<div class="xcta"><button class="btn" type="button" data-xscroll>View offers</button><a class="xghost" href="#/c/all">See all stock</a></div>'+
       '<div class="xmeta">Limited stock · Tingray Road, Dharni</div>'+
     '</div>'+
     '<div class="xart" aria-hidden="true">'+
@@ -182,7 +182,7 @@ function xmasHero(){
   '</section>';
 }
 function xmasStrip(){
-  return '<div class="xstrip"><b>Christmas Offer</b><i class="xsep"></i><span>6 pairs</span><i class="xsep"></i><span>₹150 se shuru</span></div>';
+  return '<div class="xstrip"><b>Christmas Offer</b><i class="xsep"></i><span>6 pairs</span><i class="xsep"></i><span>from ₹150</span></div>';
 }
 function snowStart(){
   if(!xmasOn())return;
@@ -224,9 +224,9 @@ function viewHome(){
   if(xm)h+='<div id="xmas" style="height:1px"></div>';
   h+='<section class="sec"><div class="sec-h"><h2>Under ₹200</h2><a href="#/u200">All '+ARROW+'</a></div><div class="grid">'+cheap.map(card).join('')+'</div></section>';
   h+='<section class="sec"><div class="sec-h"><h2>Fresh drops</h2><a href="#/new">All '+ARROW+'</a></div><div class="grid">'+fresh.map(card).join('')+'</div></section>';
-  var t2='<span>★</span> SABSE SASTA '+money(low)+' <span>★</span> GHAR PAR DELIVERY <span>★</span> VIDEO CALL PAR MAAL DEKH LO <span>★</span> ';
+  var t2='<span>★</span> LOWEST PRICE '+money(low)+' <span>★</span> HOME DELIVERY <span>★</span> SEE IT ON A VIDEO CALL <span>★</span> ';
   h+='<div class="marq" style="margin-top:22px"><div class="track">'+t2+t2+'</div></div>';
-  h+='<div class="sec" style="padding-bottom:22px"><a class="btn" style="display:block;text-align:center;margin-left:0" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp par order karo</a></div>';
+  h+='<div class="sec" style="padding-bottom:22px"><a class="btn" style="display:block;text-align:center;margin-left:0" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">Order on WhatsApp</a></div>';
   return h;
 }
 
@@ -251,7 +251,7 @@ function viewProduct(n){
   var p=itemByN(n);
   if(!p){
     var lv=document.documentElement.getAttribute('data-live')||'';
-    if(!/^[0-9]+$/.test(lv))return '<div class="empty"><b>Load ho raha hai…</b><p>Ek second.</p></div>';
+    if(!/^[0-9]+$/.test(lv))return '<div class="empty"><b>Loading…</b><p>One moment.</p></div>';
     return '<div class="empty"><b>Not found</b><p><a href="#/">Back home</a></p></div>';
   }
   var imgs=p.f.map(function(_,i){return '<img src="'+photo(p,i)+'" alt="'+esc(p.name+' view '+(i+1))+'">';}).join('');
@@ -274,11 +274,11 @@ function viewProduct(n){
         '<a class="btn ghost" data-talk href="#" target="_blank" rel="noopener">Talk to RBH</a>'+
       '</div>'+
       '<h3>Reviews</h3><div class="revs" id="revbox" data-n="'+p.n+'"></div>'+
-      '<h3>Order kaise hota hai</h3><div class="steps">'+
-        '<div class="step"><b>01</b><div>Pair choose karo, size bolo.</div></div>'+
-        '<div class="step"><b>02</b><div>WhatsApp par message jayega, shop confirm karegi.</div></div>'+
-        '<div class="step"><b>03</b><div>Chaho to video call par maal dekh lo.</div></div>'+
-        '<div class="step"><b>04</b><div>Paisa shop ko, delivery charge alag.</div></div>'+
+      '<h3>How ordering works</h3><div class="steps">'+
+        '<div class="step"><b>01</b><div>Pick a pair and tell us your size.</div></div>'+
+        '<div class="step"><b>02</b><div>The message goes to WhatsApp and the shop confirms.</div></div>'+
+        '<div class="step"><b>03</b><div>Ask for a video call to see the pair first.</div></div>'+
+        '<div class="step"><b>04</b><div>Pay the shop directly. Delivery charge is extra.</div></div>'+
       '</div>'+
     '</div>'+
     '<div class="cta"><div class="in"><div class="p">'+price(p)+(mrp(p)?'<small>MRP '+mrp(p)+'</small>':'<small>'+esc(p.sizes||'')+'</small>')+'</div>'+
@@ -300,7 +300,7 @@ function searchItems(q){
 }
 function viewSearch(){
   var res=searchItems(state.q);
-  var h='<div class="page"><h1>Search</h1><div class="sub">Naam, colour ya size</div>';
+  var h='<div class="page"><h1>Search</h1><div class="sub">Name, colour or size</div>';
   h+='<div class="field">'+SEARCHI+'<input id="q" type="search" placeholder="sandal, school, black…" value="'+esc(state.q)+'" autocomplete="off"></div>';
   if(!state.q){
     h+='<div class="stickrow" style="padding:16px 0 0">'+['Sandals','Slides','School','Ladies','Kids','Puma','Paragon'].map(function(t){return '<button class="stick" data-q="'+esc(t)+'">'+esc(t)+'</button>';}).join('')+'</div>';
@@ -315,7 +315,7 @@ function viewSaved(){
   var list=ITEMS.filter(function(p){return saved.has(p.n);}).sort(byRank);
   var h='<div class="page"><h1>Saved</h1><div class="sub">'+list.length+' pairs</div>';
   if(list.length)h+='<div class="grid" style="margin-top:14px">'+list.map(card).join('')+'</div>';
-  else h+='<div class="empty"><b>Kuch save nahi kiya</b><p>Product par dil ka button dabao.</p></div>';
+  else h+='<div class="empty"><b>Nothing saved yet</b><p>Tap the heart on any product.</p></div>';
   h+='</div>';
   return h;
 }
@@ -327,12 +327,12 @@ function viewShop(){
   return h;
 }
 function viewStore(){
-  var h='<div class="page"><h1>Dukaan</h1><div class="sub">Tingray Road, Dharni · Melghat</div>';
+  var h='<div class="page"><h1>Shop</h1><div class="sub">Tingray Road, Dharni · Melghat</div>';
   h+='<div class="steps" style="margin-top:18px">'+
     '<div class="step"><b>ADR</b><div>Tingray Road, Dharni, Melghat, Maharashtra 444702</div></div>'+
-    '<div class="step"><b>TIM</b><div>Daily, 9:00 AM se 8:00 PM</div></div>'+
+    '<div class="step"><b>TIM</b><div>Daily, 9:00 AM to 8:00 PM</div></div>'+
     '<div class="step"><b>TEL</b><div>+91 90221 50546</div></div>'+
-    '<div class="step"><b>DEL</b><div>Delivery charge alag</div></div>'+
+    '<div class="step"><b>DEL</b><div>Delivery charge is extra</div></div>'+
   '</div>';
   h+='<div style="margin-top:18px;display:grid;gap:10px">'+
     '<a class="btn" style="display:block;text-align:center;margin-left:0" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp the shop</a>'+
@@ -341,7 +341,7 @@ function viewStore(){
   h+='<button class="btn" id="install-app" style="display:'+(window.__rbhInstall?'block':'none')+';width:100%;margin-top:10px;text-align:center" type="button">Install app</button>';
   h+='<a class="oldlink" href="classic.html">Login · my orders</a>';
   h+='<p class="sub" style="margin-top:14px;line-height:1.7">Raja Boot House · Dharni, Melghat</p>';
-  h+='<a class="ownerrow" href="owner.html"><span>Owner panel<small>Sirf Raja bhai · sign-in ke baad</small></span>'+ARROW+'</a></div>';
+  h+='<a class="ownerrow" href="owner.html"><span>Owner panel<small>Owner only · after sign-in</small></span>'+ARROW+'</a></div>';
   return h;
 }
 
@@ -354,7 +354,7 @@ function openSheet(n){
     (p.sz.length?'<h3 style="margin-top:16px;font-size:12px;letter-spacing:1.4px">'+(p.oos?'Notify me':'Size')+'</h3><div class="sizes" id="sheet-sizes">'+
       p.sz.map(function(s){return '<button class="size'+(sheetSize===s?' on':'')+'" data-sheet-size="'+esc(s)+'">'+esc(s)+'</button>';}).join('')+'</div>':'')+
     '<button class="btn send" data-send="'+p.n+'">'+(p.oos?'Notify me on WhatsApp':'Send on WhatsApp')+'</button>'+
-    '<div class="note">WhatsApp khulega, paisa online nahi jayega.</div>'+
+    '<div class="note">WhatsApp will open. No online payment.</div>'+
   '</div>';
   sheetRoot.classList.add('open');
   document.body.style.overflow='hidden';
@@ -479,7 +479,7 @@ function route(){
     view=viewList(catLabel(k),'Category',list);active='#/shop';
   }
   else if(parts[0]==='new'){view=viewList('Fresh drops','Newest first',ITEMS.slice().sort(byRank));active='#/';}
-  else if(parts[0]==='u200'){view=viewList('Under ₹200','Sabse sasta',ITEMS.filter(function(p){return p.p&&p.p<=200;}));active='#/';}
+  else if(parts[0]==='u200'){view=viewList('Under ₹200','Lowest price first',ITEMS.filter(function(p){return p.p&&p.p<=200;}));active='#/';}
   else if(parts[0]==='search'){view=viewSearch();active='#/search';}
   else if(parts[0]==='saved'){view=viewSaved();active='#/saved';}
   else if(parts[0]==='shop'){view=viewShop();active='#/shop';}
@@ -543,7 +543,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){
   navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(hadController&&!reloaded){reloaded=true;location.reload();}
   });
-  navigator.serviceWorker.register('sw.js?v=147-c').then(function(reg){
+  navigator.serviceWorker.register('sw.js?v=148-c').then(function(reg){
     setTimeout(function(){try{reg.update();}catch(e){}},2500);
     setInterval(function(){try{reg.update();}catch(e){}},30*60*1000);
     document.addEventListener('visibilitychange',function(){if(!document.hidden){try{reg.update();}catch(e){}}});

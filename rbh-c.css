@@ -244,7 +244,7 @@ h1,h2,h3,p{margin:0}
 /* desktop hero: text + poster fan so the band is not an empty red block */
 .xart{display:none}
 @media(min-width:760px){
-  .xhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);align-items:center;gap:24px;padding:26px 34px 24px}
+  .xhero{display:grid;grid-template-columns:minmax(0,620px) minmax(0,520px);align-items:center;justify-content:center;gap:28px;padding:24px 34px 22px}
   .xin{min-width:0}
   .xh{font-size:46px;letter-spacing:-1.5px}
   .xsub{max-width:420px;font-size:12.5px;margin-top:12px}
