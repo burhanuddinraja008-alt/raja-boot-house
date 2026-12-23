@@ -62,9 +62,14 @@ function reelHTML(){
   var newest=ITEMS.slice().sort(byRank).slice(0,10);
   var h='<div class="reelhead"><span class="dot"></span><b>Reel · Naya maal</b><a href="#/new">See all '+ARROW+'</a></div>';
   h+='<div class="prog">'+newest.map(function(_,i){return '<i class="'+(i===0?'on':'')+'"></i>';}).join('')+'</div>';
-  h+='<div class="reelwrap"><div class="reel" id="reel">'+newest.map(function(p){
-    return '<a class="story" href="#/p/'+p.n+'">'+
-      '<img src="'+photo(p)+'" alt="'+esc(p.name)+'">'+
+  h+='<div class="reelwrap"><div class="reel" id="reel">'+newest.map(function(p,i){
+    var d=(window.RBH_DIMS||{})[String(p.f[0]||'').split('/').pop()];
+    var ar=d?d[0]/d[1]:0.75;
+    var fit=(ar<0.66||ar>0.86)?' fit':'';
+    var src=photo(p);
+    var attrs=d?' width="'+d[0]+'" height="'+d[1]+'" sizes="(max-width:760px) calc(100vw - 32px), 430px" srcset="'+src+' '+d[0]+'w"':'';
+    return '<a class="story'+fit+'" href="#/p/'+p.n+'">'+
+      '<img src="'+src+'"'+attrs+(i?' loading="lazy"':' fetchpriority="high"')+' decoding="async" alt="'+esc(p.name)+'">'+
       '<span class="grad"></span>'+
       '<span class="price">'+price(p)+'</span>'+
       (p.oos?'<span class="sold">Sold out</span>':'')+
@@ -221,8 +226,9 @@ function viewStore(){
     '<a class="btn" style="display:block;text-align:center;margin-left:0" href="tel:+919022150546">Call shop</a>'+
     '<a class="btn" style="display:block;text-align:center;margin-left:0" href="https://www.google.com/maps/search/?api=1&query=Raja+Boot+House+Dharni" target="_blank" rel="noopener">Directions</a></div>';
   h+='<button class="btn" id="install-app" style="display:'+(window.__rbhInstall?'block':'none')+';width:100%;margin-top:10px;text-align:center" type="button">Install app</button>';
-  h+='<a class="oldlink" href="classic.html">Login · my orders · owner panel</a>';
-  h+='<p class="sub" style="margin-top:18px;line-height:1.7">Raja Boot House · Dharni, Melghat</p></div>';
+  h+='<a class="oldlink" href="classic.html">Login · my orders</a>';
+  h+='<p class="sub" style="margin-top:14px;line-height:1.7">Raja Boot House · Dharni, Melghat</p>';
+  h+='<a class="ownerrow" href="classic.html#admin"><span>Owner panel<small>Sirf Raja bhai · sign-in ke baad</small></span>'+ARROW+'</a></div>';
   return h;
 }
 
