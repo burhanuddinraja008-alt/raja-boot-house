@@ -49,10 +49,11 @@ function header(){
 }
 
 var NEWSET=new Set(ITEMS.slice().sort(byRank).slice(0,12).map(function(p){return p.n;}));
-var BADGE={'New Collection':'New','New Arrival':'New','Followers Offer':'Offer','Vertex Offer':'Offer','Limited Sale':'Sale','Limited Stock':'Few left','Kisaan Favourite':'Farmer pick'};
+var BADGE={'New Collection':'New','New Arrival':'New','Followers Offer':'Offer','Vertex Offer':'Offer','Limited Sale':'Sale','Limited Stock':'Few left','Kisaan Favourite':'Farmer pick','Christmas Offer':'Christmas'};
 function badge(p){
   if(p.oos)return '<span class="tag pink">Sold out</span>';
   var b=p.tag2&&BADGE[p.tag2];
+  if(b==='Christmas')return '<span class="tag xmas">Christmas</span>';
   if(b&&(b!=='New'||NEWSET.has(p.n)))return '<span class="tag'+(b==='New'?'':' pink')+'">'+esc(b)+'</span>';
   return '';
 }
@@ -111,15 +112,63 @@ function startReel(){
 function stopReel(){if(reelTimer){clearInterval(reelTimer);reelTimer=null;}}
 
 function marquee(){
-  var t='<span>★</span> ₹150 SE SHURU <span>★</span> NAYA MAAL AAYA <span>★</span> WHATSAPP PAR ORDER <span>★</span> DHARNI, MELGHAT <span>★</span> 126 PAIRS IN STOCK <span>★</span> ';
+  var t=(xmasOn()?'<span>★</span> CHRISTMAS OFFER ':'')+'<span>★</span> ₹150 SE SHURU <span>★</span> NAYA MAAL AAYA <span>★</span> WHATSAPP PAR ORDER <span>★</span> DHARNI, MELGHAT <span>★</span> '+ITEMS.length+' PAIRS IN STOCK <span>★</span> ';
   return '<div class="marq"><div class="track">'+t+t+'</div></div>';
+}
+/* ---------- Christmas (Dec 2026) ---------- */
+function xmasOn(){try{return Date.now()<new Date('2026-12-27T00:00:00+05:30').getTime();}catch(e){return false;}}
+function xmasItems(){return ITEMS.filter(function(p){return p.tag2==='Christmas Offer';}).sort(byRank);}
+function xmasHero(){
+  return '<section class="xhero">'+
+    '<div class="xrow"><span class="xline"></span><span class="xeyebrow">Christmas Offer</span><span class="xline"></span></div>'+
+    '<h1 class="xh">Christmas <em>Drop</em></h1>'+
+    '<p class="xsub">6 naye pairs. ₹150 se shuru. MRP par seedha offer, koi jhoota discount nahi.</p>'+
+    '<div class="xcta"><a class="btn" href="#/new">Dekho drop</a><a class="xghost" href="#/c/shoes">Sneakers</a></div>'+
+    '<div class="xmeta">Limited stock · Tingray Road, Dharni</div>'+
+  '</section>';
+}
+function xmasStrip(){
+  return '<div class="xstrip"><b>Christmas Offer</b><i class="xsep"></i><span>6 naye pairs</span><i class="xsep"></i><span>₹150 se</span><i class="xsep"></i><span>Limited stock</span></div>';
+}
+function snowStart(){
+  if(!xmasOn())return;
+  try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}
+  var cv=document.createElement('canvas');cv.id='snow';cv.setAttribute('aria-hidden','true');
+  document.body.insertBefore(cv,document.body.firstChild);
+  var ctx=cv.getContext('2d');if(!ctx)return;
+  var dpr=Math.min(2,window.devicePixelRatio||1),W=0,H=0,fl=[],raf=null;
+  function size(){
+    W=window.innerWidth;H=window.innerHeight;
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=W<520?48:80;fl=[];
+    for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:0.6+Math.random()*1.8,s:0.2+Math.random()*0.5,d:(Math.random()-0.5)*0.35,a:0.18+Math.random()*0.45,p:Math.random()*6.283});
+  }
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<fl.length;i++){var f=fl[i];
+      f.y+=f.s;f.p+=0.008;f.x+=Math.sin(f.p)*0.35+f.d;
+      if(f.y>H+6){f.y=-6;f.x=Math.random()*W;}
+      if(f.x<-6)f.x=W+6;if(f.x>W+6)f.x=-6;
+      ctx.beginPath();ctx.globalAlpha=f.a;ctx.fillStyle='#ffffff';ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();
+    }
+    ctx.globalAlpha=1;raf=requestAnimationFrame(frame);
+  }
+  function start(){if(!raf)raf=requestAnimationFrame(frame);}
+  function stop(){if(raf){cancelAnimationFrame(raf);raf=null;}}
+  size();window.addEventListener('resize',size);
+  document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});
+  start();
 }
 function viewHome(){
   var low=Math.min.apply(null,ITEMS.map(function(p){return p.p||99999;}));
   var cheap=ITEMS.filter(function(p){return p.p&&p.p<=200;}).sort(byRank).slice(0,8);
   var fresh=ITEMS.slice().sort(byRank).slice(10,22);
-  var h=reelHTML()+marquee();
+  var xm=xmasOn();
+  var h=(xm?xmasHero():'')+reelHTML()+(xm?xmasStrip():'')+marquee();
   h+='<div class="stickrow">'+D.cats.map(function(c){return '<a class="stick" href="#/c/'+c.k+'">'+esc(c.l)+'</a>';}).join('')+'</div>';
+  if(xm){var xs=xmasItems();
+    if(xs.length)h+='<section class="sec xsec"><div class="sec-h"><h2>Christmas drop</h2><a href="#/new">All '+ARROW+'</a></div><div class="grid">'+xs.map(card).join('')+'</div></section>';}
   h+='<section class="sec"><div class="sec-h"><h2>Under ₹200</h2><a href="#/u200">All '+ARROW+'</a></div><div class="grid">'+cheap.map(card).join('')+'</div></section>';
   h+='<section class="sec"><div class="sec-h"><h2>Fresh drops</h2><a href="#/new">All '+ARROW+'</a></div><div class="grid">'+fresh.map(card).join('')+'</div></section>';
   var t2='<span>★</span> SABSE SASTA '+money(low)+' <span>★</span> GHAR PAR DELIVERY <span>★</span> VIDEO CALL PAR MAAL DEKH LO <span>★</span> ';
@@ -432,13 +481,14 @@ document.addEventListener('click',function(e){
 });
 window.addEventListener('hashchange',route);
 route();
+if(xmasOn()){try{document.documentElement.className=(document.documentElement.className+' xmas').trim();}catch(e){} snowStart();}
 setTimeout(loadLive,1500);
 if('serviceWorker' in navigator){window.addEventListener('load',function(){
   var hadController=!!navigator.serviceWorker.controller, reloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(hadController&&!reloaded){reloaded=true;location.reload();}
   });
-  navigator.serviceWorker.register('sw.js?v=139-c').then(function(reg){
+  navigator.serviceWorker.register('sw.js?v=140-c').then(function(reg){
     setTimeout(function(){try{reg.update();}catch(e){}},2500);
     setInterval(function(){try{reg.update();}catch(e){}},30*60*1000);
     document.addEventListener('visibilitychange',function(){if(!document.hidden){try{reg.update();}catch(e){}}});
