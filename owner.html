@@ -80,6 +80,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="rbh-c-data.js?v=2"></script>
 <script>
 /* Raja Boot House — owner panel (naya design). Data: wahi Firestore, kuch migrate nahi. */
 var CFG = {
@@ -260,7 +261,10 @@ $('oview').addEventListener('click', function(e){
 
 /* ---------- add product ---------- */
 function nextN(){
-  var max=0; state.products.forEach(function(p){ var n=Number(p.n)||0; if(n>max) max=n; });
+  var max=0;
+  state.products.forEach(function(p){ var n=Number(p.n)||0; if(n>max) max=n; });
+  var base=(window.RBH_DATA&&window.RBH_DATA.items)||[];
+  base.forEach(function(p){ var n=Number(p.n)||0; if(n>max) max=n; });
   return max+1;
 }
 function viewAdd(){
