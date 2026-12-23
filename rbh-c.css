@@ -201,33 +201,42 @@ h1,h2,h3,p{margin:0}
 }
 @media(min-width:392px) and (max-width:430px){.pill.inst span{display:inline}}
 
-/* ================= Christmas (Dec 2026) ================= */
+/* ================= Christmas (Dec 2026) — red + white ================= */
 /* snow sits behind the app content, above the page background */
 #snow{position:fixed;inset:0;z-index:0;pointer-events:none}
 #app{position:relative;z-index:1}
-.xmas .bar{border-bottom-color:rgba(233,201,127,.38)}
-.xmas .reelhead .dot{background:#E9C97F;box-shadow:0 0 0 3px rgba(233,201,127,.2)}
-.xmas .marq .track span{color:#E9C97F}
-.xhero{position:relative;overflow:hidden;padding:24px 18px 22px;border-bottom:1px solid rgba(233,201,127,.32);
-  background:radial-gradient(130% 100% at 12% 0%,rgba(20,70,54,.82) 0%,rgba(12,34,28,.9) 46%,rgba(8,8,10,.94) 100%)}
+.xmas .bar{border-bottom-color:rgba(193,18,31,.6)}
+.xmas .reelhead .dot{background:#C1121F;box-shadow:0 0 0 3px rgba(193,18,31,.25)}
+.xmas .marq .track span{color:#fff}
+.xmas .marq{background:#8E1119;border-color:rgba(255,255,255,.25)}
+.xhero{position:relative;overflow:hidden;padding:24px 18px 22px;border-bottom:1px solid rgba(255,255,255,.35);
+  background:radial-gradient(125% 100% at 18% 0%,#C1121F 0%,#8E1119 46%,#4A0508 100%)}
 .xhero:before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(58% 46% at 88% 6%,rgba(233,201,127,.20),rgba(233,201,127,0) 72%)}
+  background:radial-gradient(60% 48% at 88% 4%,rgba(255,255,255,.22),rgba(255,255,255,0) 70%)}
 .xrow{position:relative;display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.xline{flex:1;height:1px;background:linear-gradient(90deg,rgba(233,201,127,0),rgba(233,201,127,.8),rgba(233,201,127,0))}
-.xeyebrow{font-size:9.5px;font-weight:800;letter-spacing:3.2px;text-transform:uppercase;color:#E9C97F;white-space:nowrap}
-.xh{position:relative;font-family:var(--disp);font-size:35px;line-height:.94;text-transform:uppercase;letter-spacing:-1.1px;color:#fff}
-.xh em{font-style:normal;color:#E9C97F}
-.xsub{position:relative;margin-top:10px;max-width:310px;font-size:11.5px;line-height:1.65;letter-spacing:.3px;color:#C6CFC9}
+.xline{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0))}
+.xeyebrow{font-size:9.5px;font-weight:800;letter-spacing:3.2px;text-transform:uppercase;color:#fff;white-space:nowrap}
+.xh{position:relative;font-family:var(--disp);font-size:34px;line-height:.96;text-transform:uppercase;letter-spacing:-1px;color:#fff}
+.xh em{font-style:normal;display:inline-block;background:#fff;color:#8E1119;padding:0 8px;border-radius:4px;transform:rotate(-1.5deg)}
+.xsub{position:relative;margin-top:11px;max-width:315px;font-size:11.5px;line-height:1.65;letter-spacing:.3px;color:rgba(255,255,255,.9)}
 .xcta{position:relative;display:flex;align-items:center;gap:16px;margin-top:17px}
-.xcta .btn{margin-left:0;background:#E9C97F;color:#0A1512;border-color:#0A1512;box-shadow:4px 4px 0 rgba(233,201,127,.26)}
-.xghost{font-size:10px;font-weight:800;letter-spacing:1.9px;text-transform:uppercase;color:#E9C97F;border-bottom:1px solid rgba(233,201,127,.45);padding-bottom:3px}
-.xmeta{position:relative;margin-top:15px;font-size:9px;font-weight:700;letter-spacing:2.1px;text-transform:uppercase;color:#78867F}
-.xstrip{display:flex;align-items:center;gap:9px;overflow:hidden;white-space:nowrap;padding:11px 16px;
-  background:linear-gradient(90deg,#0C241E,#143A2E 52%,#0C241E);
-  border-top:1px solid rgba(233,201,127,.3);border-bottom:1px solid rgba(233,201,127,.3)}
-.xstrip b{font-family:var(--disp);font-size:11.5px;letter-spacing:.5px;text-transform:uppercase;color:#E9C97F}
-.xstrip span{font-size:9.5px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase;color:#AEBBB4}
-.xstrip .xsep{flex:none;width:3px;height:3px;border-radius:50%;background:rgba(233,201,127,.65)}
-.card .tag.xmas{background:#0E2A22;color:#E9C97F;border:1px solid rgba(233,201,127,.55)}
+.xcta .btn{margin-left:0;background:#fff;color:#8E1119;border-color:#fff;box-shadow:4px 4px 0 rgba(0,0,0,.28)}
+.xghost{font-size:10px;font-weight:800;letter-spacing:1.9px;text-transform:uppercase;color:#fff;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:3px}
+.xmeta{position:relative;margin-top:15px;font-size:9px;font-weight:700;letter-spacing:2.1px;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.xstrip{display:flex;align-items:center;gap:9px;overflow:hidden;white-space:nowrap;padding:11px 16px;background:#C1121F;
+  border-top:1px solid rgba(255,255,255,.45);border-bottom:1px solid rgba(255,255,255,.45)}
+.xstrip b{font-family:var(--disp);font-size:11.5px;letter-spacing:.5px;text-transform:uppercase;color:#fff}
+.xstrip span{font-size:9.5px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase;color:rgba(255,255,255,.92)}
+.xstrip .xsep{flex:none;width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.8)}
+.card .tag.xmas{background:#C1121F;color:#fff;border:1px solid #fff}
+.card.xcard .ph{aspect-ratio:3/4;background:#F7F7F7}
+.card.xcard .ph img{object-fit:cover;object-position:center top}
 .xsec .sec-h h2{color:#fff}
 @media(prefers-reduced-motion:reduce){#snow{display:none}}
+
+/* Christmas poster carousel */
+.xcard{position:relative;flex:none;width:calc(100vw - 64px);max-width:360px;aspect-ratio:3/4;scroll-snap-align:center;
+  border-radius:18px;overflow:hidden;background:#fff;border:2px solid #fff;box-shadow:6px 6px 0 rgba(193,18,31,.42)}
+.xcard img{width:100%;height:100%;object-fit:cover;object-position:center}
+.xcard .xcap{position:absolute;left:9px;bottom:9px;background:rgba(255,255,255,.95);color:#8E1119;font-size:9.5px;font-weight:800;
+  letter-spacing:1.1px;text-transform:uppercase;padding:5px 9px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.18)}

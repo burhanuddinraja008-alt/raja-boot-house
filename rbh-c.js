@@ -109,7 +109,7 @@ function startReel(){
     reel.scrollTo({left:next.offsetLeft-16,behavior:'smooth'});
   },4500);
 }
-function stopReel(){if(reelTimer){clearInterval(reelTimer);reelTimer=null;}}
+function stopReel(){if(reelTimer){clearInterval(reelTimer);reelTimer=null;}stopXmasReel();}
 
 function marquee(){
   var t=(xmasOn()?'<span>★</span> CHRISTMAS OFFER ':'')+'<span>★</span> ₹150 SE SHURU <span>★</span> NAYA MAAL AAYA <span>★</span> WHATSAPP PAR ORDER <span>★</span> DHARNI, MELGHAT <span>★</span> '+ITEMS.length+' PAIRS IN STOCK <span>★</span> ';
@@ -117,18 +117,65 @@ function marquee(){
 }
 /* ---------- Christmas (Dec 2026) ---------- */
 function xmasOn(){try{return Date.now()<new Date('2026-12-27T00:00:00+05:30').getTime();}catch(e){return false;}}
-function xmasItems(){return ITEMS.filter(function(p){return p.tag2==='Christmas Offer';}).sort(byRank);}
+var XMAS_CARDS=[
+  {n:101,img:'rbh-xmas-poster-101a.jpg',label:'Lancer Running - White'},
+  {n:101,img:'rbh-xmas-poster-101b.jpg',label:'Lancer Running - Black'},
+  {n:100,img:'rbh-xmas-poster-100.jpg',label:'Sparx Auto Lacing'},
+  {n:117,img:'rbh-xmas-poster-117.jpg',label:'Sparx Sports Shoes'},
+  {n:120,img:'rbh-xmas-poster-120.jpg',label:'Daily Use Slide'},
+  {n:116,img:'rbh-xmas-poster-116.jpg',label:'Kolhapuri Chappal'}
+];
+function xmasCard(c){
+  var p=itemByN(c.n); if(!p)return '';
+  return '<a class="card xcard" href="#/p/'+p.n+'">'+
+    '<div class="ph"><span class="tag xmas">Christmas</span><img loading="lazy" src="'+BASE+c.img+'" alt="'+esc(c.label)+' Christmas offer"></div>'+
+    '<div class="b"><b class="nm">'+esc(c.label)+'</b><div class="cl">'+esc(p.colour||'')+'</div>'+
+    '<div class="pr"><b>'+price(p)+'</b>'+(mrp(p)?'<s>'+mrp(p)+'</s>':'')+'</div></div></a>';
+}
+function xmasItems(){return XMAS_CARDS.filter(function(c){return !!itemByN(c.n);});}
+function xmasCarousel(){
+  var list=xmasItems(); if(!list.length)return '';
+  var h='<div class="reelhead"><span class="dot"></span><b>Christmas offer</b><a href="#/c/all">'+list.length+' posters '+ARROW+'</a></div>';
+  h+='<div class="prog" id="xprog">'+list.map(function(_,i){return '<i class="'+(i===0?'on':'')+'"></i>';}).join('')+'</div>';
+  h+='<div class="reelwrap"><div class="reel" id="xreel">'+list.map(function(c,i){
+    var p=itemByN(c.n);
+    return '<a class="xcard" href="#/p/'+p.n+'"><img src="'+BASE+c.img+'" alt="'+esc(c.label)+' Christmas offer"'+(i?' loading="lazy"':' fetchpriority="high"')+' decoding="async">'+
+      '<span class="xcap">'+esc(c.label)+' · '+price(p)+'</span></a>';
+  }).join('')+'</div></div>';
+  return h;
+}
+var xTimer=null;
+function stopXmasReel(){if(xTimer){clearInterval(xTimer);xTimer=null;}}
+function startXmasReel(){
+  stopXmasReel();
+  var r=document.getElementById('xreel'); if(!r)return;
+  var slides=r.querySelectorAll('.xcard'), segs=document.querySelectorAll('#xprog i'), paused=false;
+  if(!slides.length)return;
+  function mark(i){segs.forEach(function(s,j){s.classList.remove('on','done');if(j<i)s.classList.add('done');if(j===i)s.classList.add('on');});}
+  r.addEventListener('scroll',function(){
+    var w=slides[0].offsetWidth+10; var i=Math.round(r.scrollLeft/w);
+    if(i<0)i=0; if(i>slides.length-1)i=slides.length-1;
+    if(i!==r._i){r._i=i;mark(i);}
+  },{passive:true});
+  ['pointerdown','touchstart','wheel'].forEach(function(ev){r.addEventListener(ev,function(){paused=true;clearTimeout(r._p);r._p=setTimeout(function(){paused=false;},9000);},{passive:true});});
+  xTimer=setInterval(function(){
+    if(paused)return;
+    var i=(r._i||0);
+    if(i>=slides.length-1){r.scrollTo({left:0,behavior:'smooth'});return;}
+    var nx=slides[i+1]; r.scrollTo({left:nx.offsetLeft-16,behavior:'smooth'});
+  },4200);
+}
 function xmasHero(){
   return '<section class="xhero">'+
     '<div class="xrow"><span class="xline"></span><span class="xeyebrow">Christmas Offer</span><span class="xline"></span></div>'+
-    '<h1 class="xh">Christmas <em>Drop</em></h1>'+
-    '<p class="xsub">6 naye pairs. ₹150 se shuru. MRP par seedha offer, koi jhoota discount nahi.</p>'+
-    '<div class="xcta"><a class="btn" href="#/new">Dekho drop</a><a class="xghost" href="#/c/shoes">Sneakers</a></div>'+
+    '<h1 class="xh">Christmas <em>Offer</em></h1>'+
+    '<p class="xsub">6 pairs par special price. ₹150 se shuru. MRP par seedha offer, koi jhoota discount nahi.</p>'+
+    '<div class="xcta"><button class="btn" type="button" data-xscroll>Dekho offer</button><a class="xghost" href="#/c/all">Saara maal</a></div>'+
     '<div class="xmeta">Limited stock · Tingray Road, Dharni</div>'+
   '</section>';
 }
 function xmasStrip(){
-  return '<div class="xstrip"><b>Christmas Offer</b><i class="xsep"></i><span>6 naye pairs</span><i class="xsep"></i><span>₹150 se shuru</span></div>';
+  return '<div class="xstrip"><b>Christmas Offer</b><i class="xsep"></i><span>6 pairs</span><i class="xsep"></i><span>₹150 se shuru</span><i class="xsep"></i><span>Limited stock</span></div>';
 }
 function snowStart(){
   if(!xmasOn())return;
@@ -165,10 +212,9 @@ function viewHome(){
   var cheap=ITEMS.filter(function(p){return p.p&&p.p<=200;}).sort(byRank).slice(0,8);
   var fresh=ITEMS.slice().sort(byRank).slice(10,22);
   var xm=xmasOn();
-  var h=(xm?xmasHero():'')+reelHTML()+(xm?xmasStrip():'')+marquee();
+  var h=(xm?xmasHero():'')+(xm?xmasCarousel():'')+(xm?xmasStrip():'')+(xm?'':reelHTML())+marquee();
   h+='<div class="stickrow">'+D.cats.map(function(c){return '<a class="stick" href="#/c/'+c.k+'">'+esc(c.l)+'</a>';}).join('')+'</div>';
-  if(xm){var xs=xmasItems();
-    if(xs.length)h+='<section class="sec xsec"><div class="sec-h"><h2>Christmas drop</h2><a href="#/new">All '+ARROW+'</a></div><div class="grid">'+xs.map(card).join('')+'</div></section>';}
+  if(xm)h+='<div id="xmas" style="height:1px"></div>';
   h+='<section class="sec"><div class="sec-h"><h2>Under ₹200</h2><a href="#/u200">All '+ARROW+'</a></div><div class="grid">'+cheap.map(card).join('')+'</div></section>';
   h+='<section class="sec"><div class="sec-h"><h2>Fresh drops</h2><a href="#/new">All '+ARROW+'</a></div><div class="grid">'+fresh.map(card).join('')+'</div></section>';
   var t2='<span>★</span> SABSE SASTA '+money(low)+' <span>★</span> GHAR PAR DELIVERY <span>★</span> VIDEO CALL PAR MAAL DEKH LO <span>★</span> ';
@@ -439,7 +485,7 @@ function route(){
     var st=document.getElementById('strip');if(st)st.addEventListener('scroll',function(){
     var i=Math.round(st.scrollLeft/st.clientWidth),dots=document.querySelectorAll('.pdp .dots i');
     dots.forEach(function(d,j){d.classList.toggle('on',j===i);});},{passive:true});}
-  else startReel();
+  else {startReel();startXmasReel();}
   var q=document.getElementById('q');
   if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}
 }
@@ -453,6 +499,8 @@ document.addEventListener('click',function(e){
   if(back){e.preventDefault();history.length>1?history.back():location.hash='#/';return;}
   var sz=e.target.closest('[data-size]');
   if(sz){document.querySelectorAll('#pdp-sizes .size').forEach(function(b){b.classList.remove('on');});sz.classList.add('on');return;}
+  var xsc=e.target.closest('[data-xscroll]');
+  if(xsc){var el=document.getElementById('xreel');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});return;}
   var ord=e.target.closest('[data-order]');
   if(ord){e.preventDefault();openSheet(+ord.dataset.order);return;}
   var ss=e.target.closest('[data-sheet-size]');
@@ -488,7 +536,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){
   navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(hadController&&!reloaded){reloaded=true;location.reload();}
   });
-  navigator.serviceWorker.register('sw.js?v=142-c').then(function(reg){
+  navigator.serviceWorker.register('sw.js?v=145-c').then(function(reg){
     setTimeout(function(){try{reg.update();}catch(e){}},2500);
     setInterval(function(){try{reg.update();}catch(e){}},30*60*1000);
     document.addEventListener('visibilitychange',function(){if(!document.hidden){try{reg.update();}catch(e){}}});
