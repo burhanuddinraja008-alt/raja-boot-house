@@ -235,7 +235,7 @@ function viewStore(){
   h+='<button class="btn" id="install-app" style="display:'+(window.__rbhInstall?'block':'none')+';width:100%;margin-top:10px;text-align:center" type="button">Install app</button>';
   h+='<a class="oldlink" href="classic.html">Login · my orders</a>';
   h+='<p class="sub" style="margin-top:14px;line-height:1.7">Raja Boot House · Dharni, Melghat</p>';
-  h+='<a class="ownerrow" href="classic.html#admin"><span>Owner panel<small>Sirf Raja bhai · sign-in ke baad</small></span>'+ARROW+'</a></div>';
+  h+='<a class="ownerrow" href="owner.html"><span>Owner panel<small>Sirf Raja bhai · sign-in ke baad</small></span>'+ARROW+'</a></div>';
   return h;
 }
 

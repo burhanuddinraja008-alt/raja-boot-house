@@ -81,6 +81,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="rbh-c-data.js?v=2"></script>
+<script src="rbh-catalog.js?v=31-c-live"></script>
 <script>
 /* Raja Boot House — owner panel (naya design). Data: wahi Firestore, kuch migrate nahi. */
 var CFG = {
@@ -248,14 +249,14 @@ $('oview').addEventListener('click', function(e){
   var mrp=card.querySelector('[data-f="mrp"]').value.trim();
   var oos=card.querySelector('[data-f="oos"]').checked;
   var hidden=card.querySelector('[data-f="hidden"]').checked;
+  var merged={};
+  for(var k in p){ if(Object.prototype.hasOwnProperty.call(p,k)) merged[k]=p[k]; }
+  merged.offer='\u20b9'+money(offer); merged.mrp='\u20b9'+money(mrp);
+  merged.oos=oos; merged.hidden=hidden; merged.n=Number(n); merged.rank=Number(p.rank)||0;
   b.disabled=true;
-  db.collection('catalogProducts').doc(String(n)).set({
-    offer: offer, mrp: mrp, oos: oos, hidden: hidden,
-    actor: auth.currentUser.uid,
-    revision: String((Number(p.revision)||1)+1),
-    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-  }, {merge:true}).then(function(){ toast('Saved · #'+n); })
-    .catch(function(err){ toast('Save nahi hua: '+err.code); })
+  RBHCatalog.save(db, auth, merged, [], Number(p.revision)||0)
+    .then(function(){ toast('Saved \u00b7 #'+n); })
+    .catch(function(err){ toast('Save nahi hua: '+(err.code||err.message)); })
     .then(function(){ b.disabled=false; });
 });
 
@@ -294,23 +295,21 @@ $('oview').addEventListener('click', function(e){
   if(!name || !n){ toast('Naam aur number chahiye'); return; }
   var sizes=$('a-sizes').value.split(',').map(function(s){ return s.trim(); }).filter(Boolean);
   var photo=$('a-photo').value.trim();
+  if(!money($('a-offer').value)){ toast('Price daalo'); return; }
+  if(!photo){ toast('Photo ka file naam daalo'); return; }
   var doc={
-    n: String(n), name: name, cat: $('a-cat').value, colour: $('a-colour').value.trim(),
+    n: Number(n), name: name, cat: $('a-cat').value, colour: $('a-colour').value.trim(),
     brand: $('a-brand').value.trim(), tag: $('a-tag').value.trim() || "Men's",
     sizes: sizes.join(', '), szarr: sizes,
-    offer: '₹'+money($('a-offer').value), mrp: '₹'+money($('a-mrp').value),
+    offer: '\u20b9'+money($('a-offer').value), mrp: '\u20b9'+money($('a-mrp').value),
     oos: $('a-oos').checked, hidden: $('a-hidden').checked,
-    rank: String(50 + (Number(n)||0)),
-    c: photo, f: photo ? [photo] : [],
-    actor: auth.currentUser.uid, revision: '1',
-    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    rank: 50 + (Number(n)||0),
+    c: photo, f: [photo]
   };
-  if(!money($('a-offer').value)){ toast('Price daalo'); return; }
-  db.collection('catalogProducts').doc(String(n)).set(doc).then(function(){
+  RBHCatalog.save(db, auth, doc, [], 0).then(function(){
     toast('Product #'+n+' save hua'+(doc.hidden?' (hidden)':''));
     state.tab='products'; state.q=String(n); render();
-  }).catch(function(err){ toast('Save nahi hua: '+err.code); });
+  }).catch(function(err){ toast('Save nahi hua: '+(err.code||err.message)); });
 });
 
 /* ---------- orders ---------- */
