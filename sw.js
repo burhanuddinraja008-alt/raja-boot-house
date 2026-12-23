@@ -1,5 +1,5 @@
-var CACHE = 'rbh-v142-install3-20261223e';
-var CORE = ['./', 'index.html', 'classic.html', 'rbh-c.css?v=6', 'rbh-c.js?v=6', 'rbh-c-product.js?v=1', 'rbh-c-data.js?v=2', 'rbh-c-dims.js?v=2', 'manifest.json', '1-icon-192.png', '2-icon-512.png', '1-logo-new.webp', 'terms.html', 'privacy.html', 'rbh-catalog.js?v=31-c-live', 'rbh-catalog-seed.js?v=25-c-live'];
+var CACHE = 'rbh-v143-install4-20261223f';
+var CORE = ['./', 'index.html', 'classic.html', 'rbh-c.css?v=7', 'rbh-c.js?v=6', 'rbh-c-product.js?v=1', 'rbh-c-data.js?v=2', 'rbh-c-dims.js?v=2', 'manifest.json', '1-icon-192.png', '2-icon-512.png', '1-logo-new.webp', 'terms.html', 'privacy.html', 'rbh-catalog.js?v=31-c-live', 'rbh-catalog-seed.js?v=25-c-live'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE.map(function (url) { return new Request(url, { cache: "reload" }); })); }).then(function () { return self.skipWaiting(); }));
 });
