@@ -141,8 +141,8 @@ function snowStart(){
     W=window.innerWidth;H=window.innerHeight;
     cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px';
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    var n=W<520?70:110;fl=[];
-    for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:0.9+Math.random()*1.6,s:0.22+Math.random()*0.55,d:(Math.random()-0.5)*0.35,a:0.3+Math.random()*0.4,p:Math.random()*6.283});
+    var n=W<520?95:140;fl=[];
+    for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:1.1+Math.random()*1.9,s:0.25+Math.random()*0.6,d:(Math.random()-0.5)*0.4,a:0.35+Math.random()*0.5,p:Math.random()*6.283});
   }
   function frame(){
     ctx.clearRect(0,0,W,H);
@@ -488,7 +488,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){
   navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(hadController&&!reloaded){reloaded=true;location.reload();}
   });
-  navigator.serviceWorker.register('sw.js?v=141-c').then(function(reg){
+  navigator.serviceWorker.register('sw.js?v=142-c').then(function(reg){
     setTimeout(function(){try{reg.update();}catch(e){}},2500);
     setInterval(function(){try{reg.update();}catch(e){}},30*60*1000);
     document.addEventListener('visibilitychange',function(){if(!document.hidden){try{reg.update();}catch(e){}}});
