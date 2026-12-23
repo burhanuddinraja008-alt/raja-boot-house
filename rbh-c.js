@@ -63,10 +63,12 @@ function reelHTML(){
   var h='<div class="reelhead"><span class="dot"></span><b>Reel · Naya maal</b><a href="#/new">See all '+ARROW+'</a></div>';
   h+='<div class="prog">'+newest.map(function(_,i){return '<i class="'+(i===0?'on':'')+'"></i>';}).join('')+'</div>';
   h+='<div class="reelwrap"><div class="reel" id="reel">'+newest.map(function(p,i){
-    var d=(window.RBH_DIMS||{})[String(p.f[0]||'').split('/').pop()];
+    var file=String(p.f[0]||'').split('/').pop();
+    var st=(window.RBH_STORY||{})[file];
+    var d=st?[st.w,st.h]:(window.RBH_DIMS||{})[file];
     var ar=d?d[0]/d[1]:0.75;
     var fit=(ar<0.66||ar>0.86)?' fit':'';
-    var src=photo(p);
+    var src=st?BASE+st.p:photo(p);
     var attrs=d?' width="'+d[0]+'" height="'+d[1]+'" sizes="(max-width:760px) calc(100vw - 32px), 430px" srcset="'+src+' '+d[0]+'w"':'';
     return '<a class="story'+fit+'" href="#/p/'+p.n+'">'+
       '<img src="'+src+'"'+attrs+(i?' loading="lazy"':' fetchpriority="high"')+' decoding="async" alt="'+esc(p.name)+'">'+
