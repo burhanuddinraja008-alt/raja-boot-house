@@ -68,12 +68,12 @@
 </script>
 <meta name="theme-color" content="#000000">
 <script>/* Speed fix: if a .webp photo is missing, show the original .jpg instead */document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG'||t.dataset.jpgFallback)return;var s=t.getAttribute('src')||'';if(/\.webp(\?|$)/.test(s)){t.dataset.jpgFallback='1';t.src=s.replace(/\.webp(\?|$)/,'.jpg$1');}},true);</script>
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RBH">
-<link rel="icon" href="rbh-icon-192.png">
-<link rel="apple-touch-icon" href="rbh-icon-180.png">
+<link rel="icon" href="rbh-favicon-v2.png">
+<link rel="apple-touch-icon" href="rbh-icon-180-v2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -93,7 +93,7 @@
 
 </head>
 <body>
-<div id="splash" aria-hidden="true"><img class="lg" src="rbh-icon-mark.png" alt="" width="104" height="104"><div class="nm">RAJA BOOT HOUSE</div><div class="bar"><i></i></div></div>
+<div id="splash" aria-hidden="true"><img class="lg" src="rbh-icon-mark-v2.png" alt="" width="104" height="104"><div class="nm">RAJA BOOT HOUSE</div><div class="bar"><i></i></div></div>
 <noscript><style>#splash{display:none}</style></noscript>
 <script>
 (function(){

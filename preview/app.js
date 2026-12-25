@@ -27,7 +27,7 @@ var BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 var SEARCHI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
 var PHONE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.4a12 12 0 0 0 5.6 5.6l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg>';
 var TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
-var LOGO='<img class="brand-logo" src="'+BASE+'rbh-icon-mark.png" alt="Raja Boot House logo" width="36" height="36">';
+var LOGO='<img class="brand-logo" src="'+BASE+'rbh-icon-mark-v2.png" alt="Raja Boot House logo" width="36" height="36">';
 
 /* ---------- header ---------- */
 function header(){
