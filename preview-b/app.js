@@ -14,7 +14,7 @@ function prodLink(n){return n<=120?BASE+'p/'+n+'.html':BASE+'#p'+n;}
 function byRank(a,b){return a.rank-b.rank||a.n-b.n;}
 function catLabel(k){for(var i=0;i<D.cats.length;i++)if(D.cats[i].k===k)return D.cats[i].l;return 'All pairs';}
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on');},2000);}
-var LOGO='<img src="'+BASE+'1-icon-192.png" alt="Raja Boot House logo">';
+var LOGO='<img src="'+BASE+'rbh-icon-mark.png" alt="Raja Boot House logo">';
 var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
 var DOWN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg>';
 var BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>';

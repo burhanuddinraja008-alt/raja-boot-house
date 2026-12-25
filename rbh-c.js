@@ -17,7 +17,7 @@ var PH={},PHPEND={};
 function livePhoto(u){if(PH[u])return PH[u];
   if(!PHPEND[u]&&window.RBHCatalog&&window.__rbhDb){PHPEND[u]=1;
     window.RBHCatalog.photo(window.__rbhDb,u).then(function(d){PH[u]=d;route();}).catch(function(){});}
-  return BASE+'1-icon-192.png';}
+  return BASE+'rbh-icon-192.png';}
 function photo(p,i){var f=p.f[i||0];if(!f)return '';
   if(f.indexOf('rbhphoto:')===0)return livePhoto(f);
   return /^https?:/.test(f)?f:BASE+f;}
@@ -33,7 +33,7 @@ var BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
 var SEARCHI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
 var PHONE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.4a12 12 0 0 0 5.6 5.6l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg>';
-var LOGO=BASE+'1-icon-192.png';
+var LOGO=BASE+'rbh-icon-mark.png';
 var DL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>';
 function installed(){try{return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;}catch(e){return false;}}
 function showInstallBtn(){var b=document.getElementById('install-top');if(b)b.hidden=(installed()||!window.__rbhInstall);}
