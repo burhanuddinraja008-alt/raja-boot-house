@@ -49,11 +49,10 @@ function header(){
 }
 
 var NEWSET=new Set(ITEMS.slice().sort(byRank).slice(0,12).map(function(p){return p.n;}));
-var BADGE={'New Collection':'New','New Arrival':'New','Followers Offer':'Offer','Vertex Offer':'Offer','Limited Sale':'Sale','Limited Stock':'Few left','Farmer favourite':'Farmer pick','Christmas Offer':'Christmas'};
+var BADGE={'New Collection':'New','New Arrival':'New','Followers Offer':'Offer','Vertex Offer':'Offer','Limited Sale':'Sale','Limited Stock':'Few left','Farmer favourite':'Farmer pick'};
 function badge(p){
   if(p.oos)return '<span class="tag pink">Sold out</span>';
   var b=p.tag2&&BADGE[p.tag2];
-  if(b==='Christmas')return '<span class="tag xmas">Christmas</span>';
   if(b&&(b!=='New'||NEWSET.has(p.n)))return '<span class="tag'+(b==='New'?'':' pink')+'">'+esc(b)+'</span>';
   return '';
 }
@@ -109,119 +108,18 @@ function startReel(){
     reel.scrollTo({left:next.offsetLeft-16,behavior:'smooth'});
   },4500);
 }
-function stopReel(){if(reelTimer){clearInterval(reelTimer);reelTimer=null;}stopXmasReel();}
+function stopReel(){if(reelTimer){clearInterval(reelTimer);reelTimer=null;}}
 
 function marquee(){
-  var t=(xmasOn()?'<span>★</span> CHRISTMAS OFFER ':'')+'<span>★</span> FROM ₹150 <span>★</span> NEW ARRIVALS <span>★</span> ORDER ON WHATSAPP <span>★</span> DHARNI, MELGHAT <span>★</span> '+ITEMS.length+' PAIRS IN STOCK <span>★</span> ';
+  var t='<span>★</span> FROM ₹150 <span>★</span> NEW ARRIVALS <span>★</span> ORDER ON WHATSAPP <span>★</span> DHARNI, MELGHAT <span>★</span> '+ITEMS.length+' PAIRS IN STOCK <span>★</span> ';
   return '<div class="marq"><div class="track">'+t+t+'</div></div>';
-}
-/* ---------- Christmas (Dec 2026) ---------- */
-function xmasOn(){try{return Date.now()<new Date('2026-12-27T00:00:00+05:30').getTime();}catch(e){return false;}}
-var XMAS_CARDS=[
-  {n:101,img:'rbh-xmas-poster-101a.jpg',label:'Lancer Running - White'},
-  {n:101,img:'rbh-xmas-poster-101b.jpg',label:'Lancer Running - Black'},
-  {n:100,img:'rbh-xmas-poster-100.jpg',label:'Sparx Auto Lacing'},
-  {n:117,img:'rbh-xmas-poster-117.jpg',label:'Sparx Sports Shoes'},
-  {n:120,img:'rbh-xmas-poster-120.jpg',label:'Daily Use Slide'},
-  {n:116,img:'rbh-xmas-poster-116.jpg',label:'Kolhapuri Chappal'}
-];
-function xmasCard(c){
-  var p=itemByN(c.n); if(!p)return '';
-  return '<a class="card xcard" href="#/p/'+p.n+'">'+
-    '<div class="ph"><span class="tag xmas">Christmas</span><img loading="lazy" src="'+BASE+c.img+'" alt="'+esc(c.label)+' Christmas offer"></div>'+
-    '<div class="b"><b class="nm">'+esc(c.label)+'</b><div class="cl">'+esc(p.colour||'')+'</div>'+
-    '<div class="pr"><b>'+price(p)+'</b>'+(mrp(p)?'<s>'+mrp(p)+'</s>':'')+'</div></div></a>';
-}
-function xmasItems(){return XMAS_CARDS.filter(function(c){return !!itemByN(c.n);});}
-function xmasCarousel(){
-  var list=xmasItems(); if(!list.length)return '';
-  var h='<div class="reelhead"><span class="dot"></span><b>Christmas offer</b><a href="#/c/all">'+list.length+' posters '+ARROW+'</a></div>';
-  h+='<div class="prog" id="xprog">'+list.map(function(_,i){return '<i class="'+(i===0?'on':'')+'"></i>';}).join('')+'</div>';
-  h+='<div class="reelwrap"><div class="reel" id="xreel">'+list.map(function(c,i){
-    var p=itemByN(c.n);
-    return '<a class="xcard" href="#/p/'+p.n+'"><img src="'+BASE+c.img+'" alt="'+esc(c.label)+' Christmas offer"'+(i?' loading="lazy"':' fetchpriority="high"')+' decoding="async">'+
-      '<span class="xcap">'+esc(c.label)+' · '+price(p)+'</span></a>';
-  }).join('')+'</div></div>';
-  return h;
-}
-var xTimer=null;
-function stopXmasReel(){if(xTimer){clearInterval(xTimer);xTimer=null;}}
-function startXmasReel(){
-  stopXmasReel();
-  var r=document.getElementById('xreel'); if(!r)return;
-  var slides=r.querySelectorAll('.xcard'), segs=document.querySelectorAll('#xprog i'), paused=false;
-  if(!slides.length)return;
-  function mark(i){segs.forEach(function(s,j){s.classList.remove('on','done');if(j<i)s.classList.add('done');if(j===i)s.classList.add('on');});}
-  r.addEventListener('scroll',function(){
-    var w=slides[0].offsetWidth+10; var i=Math.round(r.scrollLeft/w);
-    if(i<0)i=0; if(i>slides.length-1)i=slides.length-1;
-    if(i!==r._i){r._i=i;mark(i);}
-  },{passive:true});
-  ['pointerdown','touchstart','wheel'].forEach(function(ev){r.addEventListener(ev,function(){paused=true;clearTimeout(r._p);r._p=setTimeout(function(){paused=false;},9000);},{passive:true});});
-  xTimer=setInterval(function(){
-    if(paused)return;
-    var i=(r._i||0);
-    if(i>=slides.length-1){r.scrollTo({left:0,behavior:'smooth'});return;}
-    var nx=slides[i+1]; r.scrollTo({left:nx.offsetLeft-16,behavior:'smooth'});
-  },4200);
-}
-function xmasHero(){
-  return '<section class="xhero">'+
-    '<div class="xin">'+
-      '<div class="xrow"><span class="xline"></span><span class="xeyebrow">Christmas Offer</span><span class="xline"></span></div>'+
-      '<h1 class="xh">Christmas <em>Offer</em></h1>'+
-      '<p class="xsub">Special prices on 6 pairs, from ₹150. Straight off MRP, no fake discounts.</p>'+
-      '<div class="xcta"><button class="btn" type="button" data-xscroll>View offers</button><a class="xghost" href="#/c/all">See all stock</a></div>'+
-      '<div class="xmeta">Limited stock · Tingray Road, Dharni</div>'+
-    '</div>'+
-    '<div class="xart" aria-hidden="true">'+
-      '<img src="'+BASE+'rbh-xmas-poster-116.jpg" alt="" loading="lazy">'+
-      '<img src="'+BASE+'rbh-xmas-poster-100.jpg" alt="" loading="lazy">'+
-      '<img src="'+BASE+'rbh-xmas-poster-101a.jpg" alt="" loading="lazy">'+
-    '</div>'+
-  '</section>';
-}
-function xmasStrip(){
-  return '<div class="xstrip"><b>Christmas Offer</b><i class="xsep"></i><span>6 pairs</span><i class="xsep"></i><span>from ₹150</span></div>';
-}
-function snowStart(){
-  if(!xmasOn())return;
-  try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}
-  var cv=document.createElement('canvas');cv.id='snow';cv.setAttribute('aria-hidden','true');
-  document.body.insertBefore(cv,document.body.firstChild);
-  var ctx=cv.getContext('2d');if(!ctx)return;
-  var dpr=Math.min(2,window.devicePixelRatio||1),W=0,H=0,fl=[],raf=null;
-  function size(){
-    W=window.innerWidth;H=window.innerHeight;
-    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px';
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    var n=W<520?95:140;fl=[];
-    for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:1.1+Math.random()*1.9,s:0.25+Math.random()*0.6,d:(Math.random()-0.5)*0.4,a:0.35+Math.random()*0.5,p:Math.random()*6.283});
-  }
-  function frame(){
-    ctx.clearRect(0,0,W,H);
-    for(var i=0;i<fl.length;i++){var f=fl[i];
-      f.y+=f.s;f.p+=0.008;f.x+=Math.sin(f.p)*0.35+f.d;
-      if(f.y>H+6){f.y=-6;f.x=Math.random()*W;}
-      if(f.x<-6)f.x=W+6;if(f.x>W+6)f.x=-6;
-      ctx.beginPath();ctx.globalAlpha=f.a;ctx.fillStyle='#ffffff';ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();
-    }
-    ctx.globalAlpha=1;raf=requestAnimationFrame(frame);
-  }
-  function start(){if(!raf)raf=requestAnimationFrame(frame);}
-  function stop(){if(raf){cancelAnimationFrame(raf);raf=null;}}
-  size();window.addEventListener('resize',size);
-  document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});
-  start();
 }
 function viewHome(){
   var low=Math.min.apply(null,ITEMS.map(function(p){return p.p||99999;}));
   var cheap=ITEMS.filter(function(p){return p.p&&p.p<=200;}).sort(byRank).slice(0,8);
   var fresh=ITEMS.slice().sort(byRank).slice(10,22);
-  var xm=xmasOn();
-  var h=(xm?xmasHero():'')+(xm?xmasCarousel():'')+(xm?xmasStrip():'')+(xm?'':reelHTML())+marquee();
+  var h=reelHTML()+marquee();
   h+='<div class="stickrow">'+D.cats.map(function(c){return '<a class="stick" href="#/c/'+c.k+'">'+esc(c.l)+'</a>';}).join('')+'</div>';
-  if(xm)h+='<div id="xmas" style="height:1px"></div>';
   h+='<section class="sec"><div class="sec-h"><h2>Under ₹200</h2><a href="#/u200">All '+ARROW+'</a></div><div class="grid">'+cheap.map(card).join('')+'</div></section>';
   h+='<section class="sec"><div class="sec-h"><h2>Fresh drops</h2><a href="#/new">All '+ARROW+'</a></div><div class="grid">'+fresh.map(card).join('')+'</div></section>';
   var t2='<span>★</span> LOWEST PRICE '+money(low)+' <span>★</span> HOME DELIVERY <span>★</span> SEE IT ON A VIDEO CALL <span>★</span> ';
@@ -492,7 +390,7 @@ function route(){
     var st=document.getElementById('strip');if(st)st.addEventListener('scroll',function(){
     var i=Math.round(st.scrollLeft/st.clientWidth),dots=document.querySelectorAll('.pdp .dots i');
     dots.forEach(function(d,j){d.classList.toggle('on',j===i);});},{passive:true});}
-  else {startReel();startXmasReel();}
+  else {startReel();}
   var q=document.getElementById('q');
   if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}
 }
@@ -536,7 +434,6 @@ document.addEventListener('click',function(e){
 });
 window.addEventListener('hashchange',route);
 route();
-if(xmasOn()){try{document.documentElement.className=(document.documentElement.className+' xmas').trim();}catch(e){} snowStart();}
 setTimeout(loadLive,1500);
 if('serviceWorker' in navigator){window.addEventListener('load',function(){
   var hadController=!!navigator.serviceWorker.controller, reloaded=false;
