@@ -33,14 +33,33 @@ var BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
 var SEARCHI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
 var PHONE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.4a12 12 0 0 0 5.6 5.6l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg>';
+var SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>';
 var LOGO=BASE+'rbh-icon-mark-v2.png';
 var DL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>';
 function installed(){try{return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;}catch(e){return false;}}
 function showInstallBtn(){var b=document.getElementById('install-top');if(b)b.hidden=(installed()||!window.__rbhInstall);}
 
+function copyShareLink(){
+  function legacyCopy(){
+    var field=document.createElement('textarea'),ok=false;
+    field.value=BASE;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';field.style.pointerEvents='none';
+    document.body.appendChild(field);field.select();
+    try{ok=document.execCommand('copy');}catch(e){}
+    if(field.parentNode)field.parentNode.removeChild(field);toast(ok?'Link copy ho gaya':'Link copy nahi ho paya');
+  }
+  try{if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){Promise.resolve(navigator.clipboard.writeText(BASE)).then(function(){toast('Link copy ho gaya');}).catch(legacyCopy);return;}}catch(e){}
+  legacyCopy();
+}
+function shareApp(){
+  var data={title:'Raja Boot House',text:'Raja Boot House - Dharni, Melghat. Chappal, shoes aur slides ka catalogue.',url:BASE};
+  if(typeof navigator.share!=='function'){copyShareLink();return;}
+  try{var result=navigator.share(data);if(result&&typeof result.catch==='function')result.catch(function(e){if(!e||e.name!=='AbortError')copyShareLink();});}
+  catch(e){copyShareLink();}
+}
 function header(){
   return '<div class="bar">'+
     '<a href="#/" style="display:flex;align-items:center;gap:9px"><img src="'+LOGO+'" alt="Raja Boot House logo" width="30" height="30"><span class="nm">Raja Boot House<i>Dharni · Melghat</i></span></a>'+
+    '<button class="pill share" id="share-app" type="button" aria-label="Share this app with friends and family" title="Share this app">'+SHARE+'</button>'+
     '<div class="sp">'+
     '<button class="pill inst" id="install-top" type="button" aria-label="Install app"'+(installed()||!window.__rbhInstall?' hidden':'')+'>'+DL_SVG+'<span>Install</span></button>'+
     '<a class="pill" href="tel:+919022150546" aria-label="Call">'+PHONE+'</a>'+
@@ -396,6 +415,8 @@ function route(){
 }
 
 document.addEventListener('click',function(e){
+  var share=e.target.closest('#share-app');
+  if(share){e.preventDefault();shareApp();return;}
   var so=e.target.closest('[data-sort]');
   if(so){state.sort=so.dataset.sort;route();return;}
   var qq=e.target.closest('[data-q]');
