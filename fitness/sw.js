@@ -1,5 +1,5 @@
-const CACHE = "rajafit-v3";
-const FILES = ["./", "./index.html", "./app.js", "./data.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+const CACHE = "bfits-v6";
+const FILES = ["./", "./index.html", "./app.js", "./data.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./img/chestpress.jpg", "./img/latpulldown.jpg", "./img/row.jpg", "./img/hipthrust.jpg", "./img/plank.jpg", "./img/calf.jpg", "./img/walk.jpg"];
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();
