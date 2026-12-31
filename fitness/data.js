@@ -23,15 +23,15 @@ const ICONS = {
 
 const EX = {
   legpress:{n:"Leg Press",p:null,ic:"legpress",st:["Sit, feet on plate","Push away slowly","Bend knees back down","Never lock your knees"]},
-  chestpress:{n:"Chest Press",p:"img/chestpress.jpg",ic:"chestpress",st:["Sit, back on pad","Handles at chest height","Push forward, almost straight","Come back slow"]},
+  chestpress:{n:"Chest Press",p:null,ic:"chestpress",st:["Sit, back on pad","Handles at chest height","Push forward, almost straight","Come back slow"]},
   latpulldown:{n:"Lat Pulldown",p:"img/latpulldown.jpg",ic:"latpulldown",st:["Grip wider than shoulders","Pull bar to chest","Elbows down and back","Let it rise slow"]},
-  row:{n:"Seated Row",p:"img/row.jpg",ic:"row",st:["Sit, knees slightly bent","Pull handle to stomach","Squeeze shoulder blades","Go back slow"]},
+  row:{n:"Seated Row",p:null,ic:"row",st:["Sit, knees slightly bent","Pull handle to stomach","Squeeze shoulder blades","Go back slow"]},
   shoulderpress:{n:"Shoulder Press",p:null,ic:"shoulderpress",st:["Sit against back pad","Handles at shoulder height","Push up, almost straight","Lower slow"]},
   legcurl:{n:"Leg Curl",p:null,ic:"legcurl",st:["Lie face down","Roller above heels","Curl heels to hips","Hips stay flat"]},
   legextension:{n:"Leg Extension",p:null,ic:"legextension",st:["Sit, roller on shins","Straighten legs almost fully","Pause, lower slow","Hold side handles"]},
   squat:{n:"Goblet Squat",p:null,ic:"squat",st:["Dumbbell at your chest","Feet a little wide","Sit down between heels","Stand, squeeze hips"]},
   incline:{n:"Dumbbell Press",p:null,ic:"incline",st:["Bench on low slope","Dumbbells at your chest","Push both up together","Lower slow"]},
-  hipthrust:{n:"Glute Bridge",p:"img/hipthrust.jpg",ic:"hipthrust",st:["Lie down, knees bent","Push hips up high","Squeeze at the top","Lower slow"]},
+  hipthrust:{n:"Glute Bridge",p:null,ic:"hipthrust",st:["Lie down, knees bent","Push hips up high","Squeeze at the top","Lower slow"]},
   calf:{n:"Calf Raise",p:"img/calf.jpg",ic:"calf",st:["Toes on a step","Rise on toes, high","Pause, lower slow","Hold for balance"]},
   deadbug:{n:"Dead Bug",p:null,ic:"deadbug",st:["On back, arms up","One arm, other leg out","Back pressed to floor","Slow, change sides"]},
   plank:{n:"Plank",p:"img/plank.jpg",ic:"plank",st:["Forearms and toes","Body in one straight line","Breathe and hold","Stop if hips drop"]},
@@ -40,7 +40,7 @@ const EX = {
   pushup:{n:"Bench Push-up",p:null,ic:"pushup",st:["Hands on a bench","Body straight","Lower chest to bench","Push back up"]},
   facepull:{n:"Face Pull",p:null,ic:"facepull",st:["Rope set high","Pull rope to your face","Elbows stay high","Light weight only"]},
   arms:{n:"Curl + Pushdown",p:null,ic:"arms",st:["Curl dumbbells up","Elbows stay still","Push cable down","One after the other"]},
-  walk:{n:"Walk",p:"img/walk.jpg",ic:"walk",st:["Start slow, 2 minutes","Speed you can talk at","Back straight, no leaning","Slow down at the end"]}
+  walk:{n:"Walk",p:null,ic:"walk",st:["Start slow, 2 minutes","Speed you can talk at","Back straight, no leaning","Slow down at the end"]}
 };
 
 const PLAN_DAYS = [
