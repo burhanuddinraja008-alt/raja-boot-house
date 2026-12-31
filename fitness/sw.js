@@ -1,4 +1,4 @@
-const CACHE = "bfits-v8";
+const CACHE = "bfits-v9";
 const FILES = ["./", "./index.html", "./app.js", "./data.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./img/latpulldown.jpg"];
 
 self.addEventListener("install", (e) => {
