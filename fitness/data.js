@@ -74,6 +74,13 @@ const MEALS = [
 
 const DIET = {kcal:1800,protein:115};
 
+const HABITS = [
+  {id:"walk",t:"Walk done",e:"🚶"},
+  {id:"water",t:"Water 3 litres",e:"💧"},
+  {id:"nosugar",t:"No sugar drink",e:"🥤"},
+  {id:"sleep",t:"Sleep 7 hours",e:"😴"}
+];
+
 const GUIDE = [
   {b:"How it works",p:"Open it before the gym. Tap a move to see the machine. Tick what you finish."},
   {b:"Rest days",p:"Walk. 15 minutes now, up to 30 by week 7."},
