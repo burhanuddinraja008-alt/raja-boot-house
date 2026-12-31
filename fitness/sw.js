@@ -1,5 +1,5 @@
-const CACHE = "bfits-v6";
-const FILES = ["./", "./index.html", "./app.js", "./data.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./img/chestpress.jpg", "./img/latpulldown.jpg", "./img/row.jpg", "./img/hipthrust.jpg", "./img/plank.jpg", "./img/calf.jpg", "./img/walk.jpg"];
+const CACHE = "bfits-v7";
+const FILES = ["./", "./index.html", "./app.js", "./data.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./img/latpulldown.jpg", "./img/plank.jpg", "./img/calf.jpg"];
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();
