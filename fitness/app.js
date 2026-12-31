@@ -18,6 +18,7 @@
     if (!s.done) s.done = {};
     if (!s.meals) s.meals = {};
     if (!s.weights) s.weights = [];
+    if (!s.waist) s.waist = [];
     return s;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
@@ -32,7 +33,7 @@
   function blockFor(w) { for (var i = 0; i < BLOCKS.length; i++) { if (w >= BLOCKS[i].from && w <= BLOCKS[i].to) return BLOCKS[i]; } return BLOCKS[BLOCKS.length - 1]; }
   function dayFor(n) { var c = ((n % 7) + 7) % 7; if (c === 0) return PLAN_DAYS[0]; if (c === 2) return PLAN_DAYS[1]; if (c === 4) return PLAN_DAYS[2]; return null; }
 
-  function isActive(k) { var d = state.done[k]; return !!(d && (d.fin || d.walk)); }
+  function isActive(k) { var d = state.done[k]; return !!(d && (d.fin || d.walk || (d.habits && d.habits.length >= 2))); }
   function streak() {
     var today = ymd(new Date()); var d = parseYmd(today); var c = 0;
     if (!isActive(today)) d.setDate(d.getDate() - 1);
@@ -90,9 +91,16 @@
       html += '<h1>Today</h1>';
       html += moveRow({ id: "walk", s: 1, r: b.walk + " min" }, k);
     }
-    html += '<h1>Walk</h1>';
-    html += '<button class="btn ' + (d.walk ? "done" : "ghost") + '" data-act="walk">' +
-      (d.walk ? "WALK DONE ✓" : "TICK TODAY'S WALK") + '</button>';
+    html += '<h1>Today\'s habits</h1>';
+    var hab = d.habits || [];
+    HABITS.forEach(function (h) {
+      var on = hab.indexOf(h.id) >= 0;
+      html += '<div class="meal" data-habit="' + h.id + '" style="padding:12px 14px">' +
+        '<div class="ic" style="background:transparent;font-size:21px">' + h.e + '</div>' +
+        '<div class="tx"><b style="font-size:15.5px">' + h.t + '</b></div>' +
+        '<button class="tick' + (on ? " on" : "") + '" data-habitbtn="' + h.id + '" aria-label="Tick">' +
+        '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button></div>';
+    });
     return html;
   }
 
@@ -136,33 +144,44 @@
 
   function chartHTML() {
     var ws = state.weights.slice(-30);
-    if (ws.length < 2) return '<div class="move" style="justify-content:center;color:#878D97;font-weight:700;font-size:14px;padding:26px">Add two days to start the line</div>';
-    var vals = ws.map(function (x) { return x.w; });
-    var min = Math.min.apply(null, vals) - 0.6, max = Math.max.apply(null, vals) + 0.6;
+    var ms = (state.waist || []).slice(-30);
+    if (ws.length < 2 && ms.length < 2) return '<div class="move" style="justify-content:center;color:#878D97;font-weight:700;font-size:14px;padding:26px">Add two days to start the lines</div>';
     var W = 320, H = 170, p = 10;
-    var pts = ws.map(function (x, i) {
-      return [Math.round(p + (i * (W - p * 2)) / (ws.length - 1)), Math.round(H - p - ((x.w - min) / (max - min)) * (H - p * 2))];
-    });
-    var line = pts.map(function (q) { return q[0] + "," + q[1]; }).join(" ");
-    var last = pts[pts.length - 1];
-    var area = line + " " + last[0] + "," + H + " " + pts[0][0] + "," + H;
+    function pts(arr) {
+      if (arr.length < 2) return null;
+      var v = arr.map(function (x) { return x.w; });
+      var mn = Math.min.apply(null, v) - 0.8, mx = Math.max.apply(null, v) + 0.8;
+      return arr.map(function (x, i) {
+        return [Math.round(p + (i * (W - p * 2)) / (arr.length - 1)), Math.round(H - p - ((x.w - mn) / (mx - mn)) * (H - p * 2))];
+      });
+    }
+    function line(arr, col) {
+      var q = pts(arr); if (!q) return "";
+      var s = q.map(function (r) { return r[0] + "," + r[1]; }).join(" ");
+      return '<polyline points="' + s + '" fill="none" stroke="' + col + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' +
+        '<circle cx="' + q[q.length - 1][0] + '" cy="' + q[q.length - 1][1] + '" r="4.5" fill="' + col + '"/>';
+    }
     return '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none">' +
-      '<polygon points="' + area + '" fill="rgba(203,255,60,.10)"/>' +
-      '<polyline points="' + line + '" fill="none" stroke="#CBFF3C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' +
-      '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="5" fill="#CBFF3C"/></svg>';
+      line(ws, "#CBFF3C") + line(ms, "#7FB3FF") + '</svg>' +
+      '<div style="display:flex;gap:14px;font-size:11.5px;font-weight:900;letter-spacing:.08em;color:#878D97;padding:2px 4px 0">' +
+      '<span style="color:#CBFF3C">■ WEIGHT</span><span style="color:#7FB3FF">■ WAIST</span></div>';
   }
 
   function progressScreen() {
     var ws = state.weights;
+    var ms = state.waist || [];
     var last = ws.length ? ws[ws.length - 1].w : null;
+    var lastW = ms.length ? ms[ms.length - 1].w : null;
     var first = ws.length ? ws[0].w : null;
     var diff = (first && last) ? (last - first) : 0;
-    var html = '<div class="hero"><div class="kicker">Weight now</div>' +
-      '<div class="bigno">' + (last || "--") + '<small> kg</small></div>' +
-      '<div class="meta">' + (ws.length > 1 ? (diff > 0 ? "+" : "") + diff.toFixed(1) + " KG SINCE START" : "ADD TODAY'S WEIGHT") + '</div></div>';
+    var html = '<div class="hero"><div class="kicker">Now</div>' +
+      '<div class="bigno">' + (last || "--") + '<small> kg</small>' +
+      '<span style="font-size:26px;font-weight:900;color:#7FB3FF;margin-left:14px">' + (lastW || "--") + '<small style="font-size:14px"> cm</small></span></div>' +
+      '<div class="meta">' + (ws.length > 1 ? (diff > 0 ? "+" : "") + diff.toFixed(1) + " KG SINCE START" : "ADD TODAY\'S NUMBERS") + '</div></div>';
     html += chartHTML();
-    html += '<h1>Add weight</h1><div class="row">' +
+    html += '<h1>Add today</h1><div class="row" style="margin-bottom:9px">' +
       '<input type="number" inputmode="decimal" step="0.1" id="wIn" placeholder="65.0">' +
+      '<input type="number" inputmode="decimal" step="0.5" id="mIn" placeholder="waist cm">' +
       '<button class="btn" data-act="saveW">SAVE</button></div>';
     html += '<h1>Photos</h1><div class="move" style="display:block;padding:14px">' +
       '<label class="btn ghost" style="display:block;text-align:center;cursor:pointer">ADD PHOTO' +
@@ -266,6 +285,16 @@
       document.getElementById("streakN").textContent = streak();
       return;
     }
+    var hb = e.target.closest("[data-habit]");
+    if (hb) {
+      var kh = ymd(new Date()); var dh = state.done[kh] || {};
+      var hl = dh.habits || []; var hi = hl.indexOf(hb.dataset.habit);
+      if (hi >= 0) hl.splice(hi, 1); else hl.push(hb.dataset.habit);
+      dh.habits = hl; state.done[kh] = dh; save();
+      var bt = hb.querySelector(".tick"); if (bt) bt.classList.toggle("on", hi < 0);
+      document.getElementById("streakN").textContent = streak();
+      return;
+    }
     var meal = e.target.closest("[data-meal]");
     if (meal) {
       var kk = ymd(new Date()); var l = state.meals[kk] || []; var i = l.indexOf(meal.dataset.meal);
@@ -298,12 +327,22 @@
         document.getElementById("streakN").textContent = streak();
       } else if (a === "saveW") {
         var inp = document.getElementById("wIn"); var v = parseFloat(inp && inp.value);
-        if (!v || v < 30 || v > 200) { toast("Enter weight in kg"); return; }
+        var mi = document.getElementById("mIn"); var mv = parseFloat(mi && mi.value);
+        if (!v && !mv) { toast("Enter weight or waist"); return; }
         var k4 = ymd(new Date());
-        state.weights = state.weights.filter(function (x) { return x.d !== k4; });
-        state.weights.push({ d: k4, w: Math.round(v * 10) / 10 });
-        state.weights.sort(function (x, y) { return x.d < y.d ? -1 : 1; });
-        save(); render(); toast("Weight saved");
+        if (v) {
+          if (v < 30 || v > 200) { toast("Weight in kg please"); return; }
+          state.weights = state.weights.filter(function (x) { return x.d !== k4; });
+          state.weights.push({ d: k4, w: Math.round(v * 10) / 10 });
+          state.weights.sort(function (x, y) { return x.d < y.d ? -1 : 1; });
+        }
+        if (mv) {
+          if (mv < 40 || mv > 200) { toast("Waist in cm please"); return; }
+          state.waist = (state.waist || []).filter(function (x) { return x.d !== k4; });
+          state.waist.push({ d: k4, w: Math.round(mv * 10) / 10 });
+          state.waist.sort(function (x, y) { return x.d < y.d ? -1 : 1; });
+        }
+        save(); render(); toast("Saved");
       }
       return;
     }
