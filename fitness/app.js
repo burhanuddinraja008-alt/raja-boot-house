@@ -12,7 +12,11 @@
     var s = null;
     try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { s = null; }
     if (!s || typeof s !== "object") s = {};
-    if (!s.start) s.start = ymd(new Date());
+    if (!s.start) {
+      var now = new Date();
+      var startDay = (now.getHours() >= 17) ? new Date(now.getTime() + 86400000) : now;
+      s.start = ymd(startDay);
+    }
     if (!s.done) s.done = {};
     if (!s.meals) s.meals = {};
     if (!s.weights) s.weights = [];
@@ -126,14 +130,24 @@
     var n = dayNo(state.start);
     var w = weekNow();
     var b = blockFor(w);
-    var day = dayFor(n);
+    var upcoming = n < 0;
+    var day = upcoming ? DAYS_PLAN[0] : dayFor(n);
     var d = state.done[k] || {};
     var html = "";
 
-    html += '<div class="between" style="margin-bottom:10px">' +
-      '<div><div class="pill">Week ' + w + ' · ' + b.name + '</div>' +
-      '<h1 style="margin-top:10px">' + (day ? "Gym day" : "Walk day") + '</h1>' +
-      '<p class="sub">' + prettyDate(today) + '</p></div></div>';
+    if (upcoming) {
+      html += '<div class="between" style="margin-bottom:10px">' +
+        '<div><div class="pill">Starts tomorrow</div>' +
+        '<h1 style="margin-top:10px">Your first day</h1>' +
+        '<p class="sub">' + prettyDate(parseYmd(state.start)) + ' · Day A preview</p></div></div>';
+      html += '<div class="card gold"><b style="font-size:18px">Read this tonight, not tomorrow</b>' +
+        '<p class="small" style="margin:6px 0 0;color:#DCE2EC">Tomorrow you start with Day A. Open each exercise below, look at the machine picture and read the 4 steps. In the gym, find that machine and do it. Nothing here needs heavy weight.</p></div>';
+    } else {
+      html += '<div class="between" style="margin-bottom:10px">' +
+        '<div><div class="pill">Week ' + w + ' · ' + b.name + '</div>' +
+        '<h1 style="margin-top:10px">' + (day ? "Gym day" : "Walk day") + '</h1>' +
+        '<p class="sub">' + prettyDate(today) + '</p></div></div>';
+    }
 
     if (day) {
       var doneCount = day.items.filter(function (it) { return exDone(k).indexOf(it.id) >= 0; }).length;
