@@ -382,6 +382,7 @@ const DIET = {
 };
 
 const GUIDE = [
+  { h: "Put it on your phone", p: "Open the link in Chrome, tap the three dots at the top right, then Add to Home screen. On iPhone use Safari, tap Share, then Add to Home Screen. After that open it from that icon. It works without internet too." },
   { h: "How to use this app", p: "Open it before the gym. Tap today's workout, look at each machine picture and read the how-to. Tick every exercise you finish. Then tap Finish workout. That is all you have to do." },
   { h: "What to do on non-gym days", p: "Walk. Start with 15 minutes and add 5 minutes every two weeks. On the app, tick the walk and your streak keeps going." },
   { h: "Your leg pain, please read", p: "Tired legs after walking is normal in the start. But see a doctor before you train hard if: the pain stays even when you rest, there is swelling, numbness or tingling, the knee locks or clicks with pain, or the pain gets worse every week instead of better. If walking starts to hurt more, stop the walking and get checked. This app is not a doctor and cannot examine you." },
