@@ -24,7 +24,7 @@ const ICONS = {
 const EX = {
   legpress:{n:"Leg Press",p:null,ic:"legpress",st:["Sit, feet on plate","Push away slowly","Bend knees back down","Never lock your knees"]},
   chestpress:{n:"Chest Press",p:null,ic:"chestpress",st:["Sit, back on pad","Handles at chest height","Push forward, almost straight","Come back slow"]},
-  latpulldown:{n:"Lat Pulldown",p:"img/latpulldown.jpg",ic:"latpulldown",st:["Grip wider than shoulders","Pull bar to chest","Elbows down and back","Let it rise slow"]},
+  latpulldown:{n:"Lat Pulldown",p:null,ic:"latpulldown",st:["Grip wider than shoulders","Pull bar to chest","Elbows down and back","Let it rise slow"]},
   row:{n:"Seated Row",p:null,ic:"row",st:["Sit, knees slightly bent","Pull handle to stomach","Squeeze shoulder blades","Go back slow"]},
   shoulderpress:{n:"Shoulder Press",p:null,ic:"shoulderpress",st:["Sit against back pad","Handles at shoulder height","Push up, almost straight","Lower slow"]},
   legcurl:{n:"Leg Curl",p:null,ic:"legcurl",st:["Lie face down","Roller above heels","Curl heels to hips","Hips stay flat"]},
