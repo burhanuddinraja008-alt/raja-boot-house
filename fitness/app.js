@@ -155,7 +155,7 @@
       html += '<div class="card gold">' +
         '<div class="between"><div><b style="font-size:19px">' + day.title + '</b>' +
         '<div class="small muted" style="margin-top:3px">' + day.focus + '</div></div>' +
-        '<div style="text-align:right"><div class="big">' + pct + '%</div><div class="small muted">done</div></div></div>' +
+        '<div style="text-align:right"><div class="big" id="pctVal">' + pct + '%</div><div class="small muted">done</div></div></div>' +
         '<div class="divider"></div>' +
         '<div class="small" style="color:#DCE2EC"><b style="color:var(--gold2)">Today\'s weight rule:</b> ' + b.weight + '</div>' +
         '</div>';
@@ -254,7 +254,7 @@
     html += '<div class="stats">' +
       '<div class="stat"><b>' + DIET.kcal + '</b><span>kcal</span></div>' +
       '<div class="stat"><b>' + DIET.protein + 'g</b><span>protein</span></div>' +
-      '<div class="stat"><b>' + done.length + '/5</b><span>eaten</span></div>' +
+      '<div class="stat"><b id="eatVal">' + done.length + '/5</b><span>eaten</span></div>' +
       '</div>';
 
     DIET.meals.forEach(function (m) {
@@ -396,6 +396,12 @@
       var on = exDone(k).indexOf(tick.dataset.ex) >= 0;
       tick.classList.toggle("on", on);
       document.getElementById("streakN").textContent = streak();
+      var pv = document.getElementById("pctVal");
+      if (pv) {
+        var pd = dayFor(dayNo(state.start)) || DAYS_PLAN[0];
+        var dn = pd.items.filter(function (it) { return exDone(k).indexOf(it.id) >= 0; }).length;
+        pv.textContent = Math.round((dn / pd.items.length) * 100) + "%";
+      }
       return;
     }
     var meal = e.target.closest(".tick[data-meal]");
@@ -407,6 +413,8 @@
       state.meals[kk] = list;
       save();
       meal.classList.toggle("on", i < 0);
+      var ev = document.getElementById("eatVal");
+      if (ev) ev.textContent = list.length + "/5";
       return;
     }
     var head = e.target.closest(".ex-head");
