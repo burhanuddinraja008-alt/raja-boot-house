@@ -1,5 +1,5 @@
-var CACHE = 'rbh-v159-share-button-20261227';
-var CORE = ['./', 'index.html', 'classic.html', 'rbh-c.css?v=12', 'rbh-c.js?v=20', 'rbh-c-product.js?v=1', 'rbh-c-data.js?v=6', 'rbh-c-dims.js?v=2', 'manifest.json', 'rbh-icon-192-v2.png', 'rbh-icon-512-v2.png', 'rbh-icon-mark-v2.png', 'rbh-logo.webp', 'terms.html', 'privacy.html', 'rbh-catalog.js?v=31-c-live', 'rbh-catalog-seed.js?v=25-c-live'];
+var CACHE = 'rbh-v160-fashion-sports-20261231';
+var CORE = ['./', 'index.html', 'classic.html', 'rbh-c.css?v=12', 'rbh-c.js?v=20', 'rbh-c-product.js?v=1', 'rbh-c-data.js?v=7', 'rbh-c-dims.js?v=2', 'manifest.json', 'rbh-icon-192-v2.png', 'rbh-icon-512-v2.png', 'rbh-icon-mark-v2.png', 'rbh-logo.webp', 'terms.html', 'privacy.html', 'rbh-catalog.js?v=31-c-live', 'rbh-catalog-seed.js?v=25-c-live'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE.map(function (url) { return new Request(url, { cache: "reload" }); })); }).then(function () { return self.skipWaiting(); }));
 });
