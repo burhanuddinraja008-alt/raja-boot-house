@@ -1,4 +1,4 @@
-const CACHE = "rajafit-v1";
+const CACHE = "rajafit-v2";
 const FILES = ["./", "./index.html", "./app.js", "./data.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
