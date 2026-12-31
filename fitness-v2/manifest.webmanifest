@@ -1,0 +1,17 @@
+{
+  "name": "RAJA FITNESS CLUB",
+  "short_name": "RAJA FIT",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080b09",
+  "theme_color": "#080b09",
+  "description": "Free workout planner and progress tracker",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
