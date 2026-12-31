@@ -1,4 +1,4 @@
-const CACHE = "rajafit-v2";
+const CACHE = "rajafit-v3";
 const FILES = ["./", "./index.html", "./app.js", "./data.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -30,11 +30,17 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
+  // stale-while-revalidate: instant from cache, refreshed in the background
   e.respondWith(
-    caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
-      return res;
-    }).catch(() => hit))
+    caches.match(req).then((hit) => {
+      const net = fetch(req).then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() => hit);
+      return hit || net;
+    })
   );
 });
